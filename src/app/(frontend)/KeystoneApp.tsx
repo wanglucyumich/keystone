@@ -350,6 +350,9 @@ function Shell({
               {t('Language help')}
             </button>
           </nav>
+          <p className="us-notice">
+            <Icon name="globe" size={16} /> {t('Keystone is for people in the United States. Phone numbers, programs and laws shown here apply only in the U.S.')}
+          </p>
           <p>
             {t('Keystone is not a medical provider and does not give medical advice. In an emergency, call 911.')}
           </p>

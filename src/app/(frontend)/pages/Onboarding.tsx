@@ -93,6 +93,9 @@ export function Onboarding({
             <button className="primary-action" onClick={() => setStep(1)} type="button">
               {t('Get Started')} <Icon name="arrow" size={18} />
             </button>
+            <p className="us-notice">
+              <Icon name="globe" size={16} /> {t('Keystone is for people in the United States. Phone numbers, programs and laws shown here apply only in the U.S.')}
+            </p>
           </section>
         )}
 

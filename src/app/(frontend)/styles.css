@@ -4466,3 +4466,22 @@ html.contrast-high .text-link {
 .application-steps ol {
   list-style: decimal;
 }
+
+/* U.S.-only notice */
+.us-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 560px;
+  margin: 18px auto 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--sky, #eef6f8);
+  color: var(--navy, #102c3b);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+}
+.us-notice svg { flex: none; margin-top: 2px; }
+.app-footer .us-notice { margin: 12px 0 0; max-width: none; }
