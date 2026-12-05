@@ -4567,3 +4567,11 @@ html.contrast-high .text-link {
 .welcome-greeting-toggle:focus-visible {
   opacity: 1;
 }
+/* Let the notice span the full width of the welcome card. */
+.onboarding-card .us-notice {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
