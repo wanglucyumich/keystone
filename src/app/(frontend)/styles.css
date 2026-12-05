@@ -4485,3 +4485,12 @@ html.contrast-high .text-link {
 }
 .us-notice svg { flex: none; margin-top: 2px; }
 .app-footer .us-notice { margin: 12px 0 0; max-width: none; }
+.onboarding-card .us-notice,
+.app-footer .us-notice {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--navy, #102c3b);
+}
+.onboarding-card .us-notice { margin-top: 26px; }
