@@ -27,7 +27,7 @@ const locale: CuratedLocale = {
     'May karapatan ka sa libreng interpreter',
     'Ang mga ospital at klinikang tumatanggap ng Medicare o Medicaid ay dapat magbigay ng libreng tulong sa wika. Humingi ng interpreter.',
     'Maaaring awtomatikong naisalin ang pahinang ito. Kung may pagkakaiba sa bersyong Ingles, ang bersyong Ingles ang masusunod.',
-    "Ang Keystone ay para sa mga tao sa Estados Unidos. Ang mga numero ng telepono, programa, at batas na nakalista rito ay para lamang sa U.S.",
+    "Narito ang Keystone para tumulong sa mga tao sa Estados Unidos, kaya ang mga numero ng telepono, programa, at batas na makikita mo rito ay para sa U.S.",
     "I-pause ang animation",
     "I-play ang animation",
   ],

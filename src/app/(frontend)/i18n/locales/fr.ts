@@ -27,7 +27,7 @@ const locale: CuratedLocale = {
     'Vous avez droit à un interprète gratuit',
     'Les hôpitaux et cliniques qui acceptent Medicare ou Medicaid doivent offrir une aide linguistique gratuite. Demandez un interprète.',
     'Cette page a peut-être été traduite automatiquement. En cas de différence avec la version anglaise, c’est la version anglaise qui s’applique.',
-    "Keystone s’adresse aux personnes qui se trouvent aux États-Unis. Les numéros de téléphone, programmes et lois indiqués ici ne s’appliquent qu’aux États-Unis.",
+    "Keystone est là pour aider les personnes aux États-Unis : les numéros de téléphone, programmes et lois que vous trouverez ici concernent donc les États-Unis.",
     "Mettre l’animation en pause",
     "Lire l’animation",
   ],

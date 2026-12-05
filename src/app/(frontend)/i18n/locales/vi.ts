@@ -27,7 +27,7 @@ const locale: CuratedLocale = {
     'Bạn có quyền được thông dịch viên miễn phí',
     'Bệnh viện và phòng khám nhận Medicare hoặc Medicaid phải hỗ trợ ngôn ngữ miễn phí. Hãy yêu cầu thông dịch viên.',
     'Trang này có thể được dịch tự động. Nếu bản dịch khác với bản tiếng Anh, bản tiếng Anh sẽ được áp dụng.',
-    "Keystone dành cho người ở Hoa Kỳ. Các số điện thoại, chương trình và luật được nêu ở đây chỉ áp dụng tại Hoa Kỳ.",
+    "Keystone được tạo ra để giúp mọi người ở Hoa Kỳ, vì vậy các số điện thoại, chương trình và luật bạn thấy ở đây đều dành cho Hoa Kỳ.",
     "Tạm dừng hoạt ảnh",
     "Phát hoạt ảnh",
   ],

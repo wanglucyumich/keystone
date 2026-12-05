@@ -95,7 +95,7 @@ export function Onboarding({
               {t('Get Started')} <Icon name="arrow" size={18} />
             </button>
             <p className="us-notice">
-              <Icon name="globe" size={16} /> {t('Keystone is for people in the United States. Phone numbers, programs and laws shown here apply only in the U.S.')}
+              <Icon name="globe" size={16} /> {t("Keystone is here to help people in the United States, so the phone numbers, programs and laws you'll find here are for the U.S.")}
             </p>
           </section>
         )}

@@ -29,7 +29,7 @@ export const curatedKeys = {
     'You have the right to a free interpreter',
     'Hospitals and clinics that accept Medicare or Medicaid must offer free language help. Ask for an interpreter.',
     'This page may have been translated automatically. If the translation differs from the English version, the English version applies.',
-    "Keystone is for people in the United States. Phone numbers, programs and laws shown here apply only in the U.S.",
+    "Keystone is here to help people in the United States, so the phone numbers, programs and laws you'll find here are for the U.S.",
     "Pause animation",
     "Play animation",
   ],

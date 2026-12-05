@@ -351,7 +351,7 @@ function Shell({
             </button>
           </nav>
           <p className="us-notice">
-            <Icon name="globe" size={16} /> {t('Keystone is for people in the United States. Phone numbers, programs and laws shown here apply only in the U.S.')}
+            <Icon name="globe" size={16} /> {t("Keystone is here to help people in the United States, so the phone numbers, programs and laws you'll find here are for the U.S.")}
           </p>
           <p>
             {t('Keystone is not a medical provider and does not give medical advice. In an emergency, call 911.')}
