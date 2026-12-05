@@ -28,6 +28,8 @@ const locale: CuratedLocale = {
     '接受 Medicare 或 Medicaid 的医院和诊所必须提供免费语言帮助。请主动要求口译员。',
     '本页面可能是自动翻译的。如译文与英文版本不一致，以英文版本为准。',
     "Keystone 面向身在美国的人士。此处列出的电话号码、项目和法律仅适用于美国。",
+    "暂停动画",
+    "播放动画",
   ],
   onboarding: [
     '欢迎使用 Keystone',

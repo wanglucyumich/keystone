@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { languages, type LanguageCode } from '@/lib/languages'
 import { Brand, Icon } from '../components/Icon'
+import { WelcomeGreeting } from '../components/WelcomeGreeting'
 import { useI18n } from '../i18n/I18nProvider'
 import { msg } from '../i18n/msg'
 import type { Page } from './types'
@@ -87,7 +88,7 @@ export function Onboarding({
               <i />
               <b />
             </div>
-            <p>{t('Welcome to Keystone')}</p>
+            <WelcomeGreeting />
             <h1>{t('Healthcare that puts people first.')}</h1>
             <h2>{t('Understand your care. Find your options. Feel empowered.')}</h2>
             <button className="primary-action" onClick={() => setStep(1)} type="button">

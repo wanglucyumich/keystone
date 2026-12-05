@@ -28,6 +28,8 @@ const locale: CuratedLocale = {
     'Lopital ak klinik ki aksepte Medicare oswa Medicaid dwe ofri èd ak lang gratis. Mande yon entèprèt.',
     'Paj sa a ka te tradui otomatikman. Si tradiksyon an pa dakò ak vèsyon angle a, se vèsyon angle a ki valab.',
     "Keystone se pou moun ki nan Etazini. Nimewo telefòn, pwogram ak lwa ou wè la a aplike sèlman nan Etazini.",
+    "Kanpe animasyon an",
+    "Jwe animasyon an",
   ],
   onboarding: [
     'Byenveni nan Keystone',

@@ -4494,3 +4494,77 @@ html.contrast-high .text-link {
   color: var(--navy, #102c3b);
 }
 .onboarding-card .us-notice { margin-top: 26px; }
+
+/* Welcome greeting that floats through every language (onboarding step 1) */
+.welcome-greeting {
+  position: relative;
+  margin: -4px auto 6px;
+  max-width: 520px;
+}
+.welcome-greeting-stage {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  overflow: hidden;
+}
+.welcome-word {
+  grid-area: 1 / 1;
+  color: var(--teal-text);
+  font-family: var(--font-serif), var(--font-sans);
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  animation: welcome-float 2200ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.welcome-word:is([lang='zh-CN'], [lang='ja'], [lang='ko'], [lang='ar'], [lang='ur'], [lang='hi'], [lang='bn'], [lang='ru']) {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 38px;
+}
+.welcome-word.is-still {
+  animation: none;
+}
+@keyframes welcome-float {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+  20%,
+  78% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px);
+    filter: blur(8px);
+  }
+}
+.welcome-greeting-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+}
+.welcome-greeting-toggle:hover {
+  color: var(--navy);
+}
+@media (max-width: 560px) {
+  .welcome-greeting-stage { height: 52px; }
+  .welcome-word { font-size: 28px; }
+  .welcome-word:is([lang='zh-CN'], [lang='ja'], [lang='ko'], [lang='ar'], [lang='ur'], [lang='hi'], [lang='bn'], [lang='ru']) { font-size: 27px; }
+  /* Move the pause button up beside the illustration so long greetings have the full width. */
+  .welcome-greeting-toggle { top: -40px; right: 0; margin-top: 0; }
+}
