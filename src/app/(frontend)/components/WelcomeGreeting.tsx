@@ -6,21 +6,21 @@ import { useI18n } from '../i18n/I18nProvider'
 // "Welcome" in every language Keystone offers, shown one after another like
 // Apple's "hello" screen. Screen readers hear the line once in the chosen language.
 const greetings: { lang: string; text: string; dir?: 'rtl' }[] = [
-  { lang: 'en', text: 'Welcome' },
-  { lang: 'es', text: 'Bienvenidos' },
-  { lang: 'zh-CN', text: '欢迎' },
-  { lang: 'vi', text: 'Chào mừng' },
-  { lang: 'ar', text: 'أهلاً وسهلاً', dir: 'rtl' },
-  { lang: 'fr', text: 'Bienvenue' },
-  { lang: 'ko', text: '환영합니다' },
-  { lang: 'fil', text: 'Maligayang pagdating' },
-  { lang: 'ru', text: 'Добро пожаловать' },
-  { lang: 'ht', text: 'Byenveni' },
-  { lang: 'pt', text: 'Boas-vindas' },
-  { lang: 'hi', text: 'स्वागत है' },
-  { lang: 'ur', text: 'خوش آمدید', dir: 'rtl' },
-  { lang: 'bn', text: 'স্বাগতম' },
-  { lang: 'ja', text: 'ようこそ' },
+  { lang: 'en', text: 'Welcome to Keystone' },
+  { lang: 'es', text: 'Le damos la bienvenida a Keystone' },
+  { lang: 'zh-CN', text: '欢迎使用 Keystone' },
+  { lang: 'vi', text: 'Chào mừng bạn đến với Keystone' },
+  { lang: 'ar', text: 'مرحبًا بك في Keystone', dir: 'rtl' },
+  { lang: 'fr', text: 'Bienvenue sur Keystone' },
+  { lang: 'ko', text: 'Keystone에 오신 것을 환영합니다' },
+  { lang: 'fil', text: 'Maligayang pagdating sa Keystone' },
+  { lang: 'ru', text: 'Добро пожаловать в Keystone' },
+  { lang: 'ht', text: 'Byenveni nan Keystone' },
+  { lang: 'pt', text: 'Boas-vindas ao Keystone' },
+  { lang: 'hi', text: 'Keystone में आपका स्वागत है' },
+  { lang: 'ur', text: 'Keystone میں خوش آمدید', dir: 'rtl' },
+  { lang: 'bn', text: 'Keystone-এ স্বাগতম' },
+  { lang: 'ja', text: 'Keystone へようこそ' },
 ]
 
 const STEP_MS = 2200
@@ -74,7 +74,7 @@ export function WelcomeGreeting() {
           onClick={() => setPaused((p) => !p)}
           type="button"
         >
-          <svg aria-hidden="true" height="12" viewBox="0 0 12 12" width="12">
+          <svg aria-hidden="true" height="9" viewBox="0 0 12 12" width="9">
             {paused ? (
               <path d="M3 1.5v9l7.5-4.5z" fill="currentColor" />
             ) : (
