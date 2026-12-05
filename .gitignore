@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.env
+.env.*
+*.tsbuildinfo
+AGENTS.md
+.figma/entity_refs.json

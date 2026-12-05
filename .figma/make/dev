@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export NODE_OPTIONS="${NODE_OPTIONS:-} --no-deprecation"
+exec pnpm exec next dev --port "$PORT" --hostname "${FIGMA_DEV_SERVER_HOST:-0.0.0.0}"

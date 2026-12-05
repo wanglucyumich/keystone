@@ -1,0 +1,427 @@
+'use client'
+
+import { useCallback, useEffect, useState } from 'react'
+import { getLanguage, isLanguageCode, languages, type LanguageCode } from '@/lib/languages'
+import { deleteAllKeystoneData, readStored, writeStored } from '@/lib/storage'
+import { EmergencyModal } from './components/EmergencyModal'
+import { Brand, Icon, type IconName } from './components/Icon'
+import { Tour, tourStops } from './components/Tour'
+import { I18nProvider, useI18n } from './i18n/I18nProvider'
+import { msg } from './i18n/msg'
+import { HomePage } from './pages/HomePage'
+import {
+  AccessibilityPage,
+  HealthDataPolicyPage,
+  LanguageHelpPage,
+  PrivacyPolicyPage,
+  TermsPage,
+} from './pages/LegalPages'
+import { Onboarding, type OnboardingAnswers } from './pages/Onboarding'
+import { FinancialPage, FindCarePage, PrescriptionsPage } from './pages/ResourcePages'
+import { SettingsPage } from './pages/SettingsPage'
+import { TranslationPage } from './pages/TranslationPage'
+import { isPage, legalPages, type Page } from './pages/types'
+
+const navItems: { page: Page; label: string; icon: IconName }[] = [
+  { page: 'home', label: msg('Home'), icon: 'home' },
+  { page: 'translate', label: msg('Translate'), icon: 'translate' },
+  { page: 'care', label: msg('Find Care'), icon: 'care' },
+  { page: 'financial', label: msg('Paying for Care'), icon: 'insurance' },
+  { page: 'settings', label: msg('Settings'), icon: 'settings' },
+]
+
+function pageFromHash(): Page | null {
+  const value = window.location.hash.replace(/^#\/?/, '')
+  return isPage(value) ? value : null
+}
+
+type Preferences = {
+  largeText: boolean
+  highContrast: boolean
+}
+
+export default function App() {
+  const [hydrated, setHydrated] = useState(false)
+  const [language, setLanguage] = useState<LanguageCode>('en')
+  const [onboarded, setOnboarded] = useState(false)
+  const [priority, setPriority] = useState<Page>('translate')
+  const [page, setPage] = useState<Page>('home')
+  const [preferences, setPreferences] = useState<Preferences>({ largeText: false, highContrast: false })
+
+  useEffect(() => {
+    const savedLanguage = readStored('language')
+    if (isLanguageCode(savedLanguage)) setLanguage(savedLanguage)
+    else {
+      // First visit: suggest the browser's language when Keystone supports it.
+      const browser = navigator.language?.toLowerCase() ?? 'en'
+      const match = languages.find(
+        (item) => item.code !== 'asl' && browser.startsWith(item.bcp47.split('-')[0].toLowerCase()),
+      )
+      if (match) setLanguage(match.code)
+    }
+    setOnboarded(readStored('onboarding-complete') === 'true')
+    const savedPriority = readStored('priority')
+    if (savedPriority && isPage(savedPriority)) setPriority(savedPriority)
+    setPreferences({
+      largeText: readStored('large-text') === 'true',
+      highContrast: readStored('high-contrast') === 'true',
+    })
+    setPage(pageFromHash() ?? 'home')
+    setHydrated(true)
+
+    const onHashChange = () => setPage(pageFromHash() ?? 'home')
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  useEffect(() => {
+    const root = document.documentElement
+    const info = getLanguage(language)
+    root.lang = info.bcp47
+    root.dir = info.rtl ? 'rtl' : 'ltr'
+    root.classList.toggle('text-large', preferences.largeText)
+    root.classList.toggle('contrast-high', preferences.highContrast)
+  }, [language, preferences])
+
+  const go = useCallback((next: Page) => {
+    setPage(next)
+    const hash = next === 'home' ? '' : `#/${next}`
+    if (window.location.hash !== hash) {
+      window.history.pushState(null, '', hash || window.location.pathname + window.location.search)
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    requestAnimationFrame(() => document.getElementById('main-content')?.focus({ preventScroll: true }))
+  }, [])
+
+  const changeLanguage = (next: LanguageCode) => {
+    setLanguage(next)
+    writeStored('language', next)
+  }
+
+  const setPreference = (key: keyof Preferences, value: boolean) => {
+    setPreferences((current) => ({ ...current, [key]: value }))
+    writeStored(key === 'largeText' ? 'large-text' : 'high-contrast', String(value))
+  }
+
+  const deleteAll = () => {
+    deleteAllKeystoneData()
+    setLanguage('en')
+    setOnboarded(false)
+    setPriority('translate')
+    setPreferences({ largeText: false, highContrast: false })
+    go('home')
+  }
+
+  if (!hydrated) {
+    return (
+      <div className="app-loading" aria-busy="true">
+        <Brand />
+      </div>
+    )
+  }
+
+  return (
+    <I18nProvider language={language}>
+      {!onboarded && !legalPages.includes(page) ? (
+        <Onboarding
+          onLanguage={changeLanguage}
+          openLegal={go}
+          onComplete={(nextPriority: Page, answers: OnboardingAnswers) => {
+            setPriority(nextPriority)
+            setOnboarded(true)
+            writeStored('priority', nextPriority)
+            writeStored('onboarding-answers', JSON.stringify(answers))
+            writeStored('onboarding-complete', 'true')
+            writeStored('terms-accepted', new Date().toISOString())
+            go('home')
+          }}
+        />
+      ) : (
+        <Shell
+          page={page}
+          go={go}
+          onboarded={onboarded}
+          priority={priority}
+          onLanguage={changeLanguage}
+          preferences={preferences}
+          setPreference={setPreference}
+          onDeleteAll={deleteAll}
+        />
+      )}
+    </I18nProvider>
+  )
+}
+
+function Shell({
+  page,
+  go,
+  onboarded,
+  priority,
+  onLanguage,
+  preferences,
+  setPreference,
+  onDeleteAll,
+}: {
+  page: Page
+  go: (page: Page) => void
+  onboarded: boolean
+  priority: Page
+  onLanguage: (language: LanguageCode) => void
+  preferences: Preferences
+  setPreference: (key: keyof Preferences, value: boolean) => void
+  onDeleteAll: () => void
+}) {
+  const { t, language, dir, machineStatus } = useI18n()
+  const [emergencyOpen, setEmergencyOpen] = useState(false)
+  const [tourStep, setTourStep] = useState<number | null>(null)
+
+  useEffect(() => {
+    if (onboarded && readStored('tour-complete') !== 'true' && page === 'home') setTourStep(0)
+    // Only on first arrival after the welcome steps.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onboarded])
+
+  const closeTour = () => {
+    writeStored('tour-complete', 'true')
+    setTourStep(null)
+    go('home')
+  }
+  const moveTour = (step: number) => {
+    setTourStep(step)
+    go(tourStops[step].page)
+  }
+
+  const languageSelect = (compact: boolean) => (
+    <select
+      aria-label={t('Interface language')}
+      value={language}
+      onChange={(event) => onLanguage(event.target.value as LanguageCode)}
+    >
+      {languages.map((item) => (
+        <option value={item.code} key={item.code}>
+          {compact ? item.short : item.native}
+        </option>
+      ))}
+    </select>
+  )
+
+  // Before the welcome steps are finished, legal pages open in a simple reading view.
+  if (!onboarded) {
+    return (
+      <div className="app standalone" dir={dir}>
+        <a className="skip-link" href="#main-content">
+          {t('Skip to main content')}
+        </a>
+        <header className="standalone-header">
+          <Brand tagline={t('Healthcare that puts people first.')} />
+          <button className="secondary-action" onClick={() => go('home')} type="button">
+            <Icon name="arrow" size={16} /> {t('Back')}
+          </button>
+        </header>
+        <main className="app-main" id="main-content" tabIndex={-1}>
+          <PageContent page={page} go={go} />
+        </main>
+      </div>
+    )
+  }
+
+  return (
+    <div className={`app ${tourStep !== null ? 'tour-active' : ''} ${language === 'asl' ? 'asl-access-mode' : ''}`} dir={dir}>
+      <a className="skip-link" href="#main-content">
+        {t('Skip to main content')}
+      </a>
+      <aside className="sidebar">
+        <div className="sidebar-head">
+          <Brand tagline={t('Healthcare that puts people first.')} />
+        </div>
+        <nav aria-label={t('Primary navigation')}>
+          {navItems.map((item) => (
+            <button
+              aria-current={page === item.page ? 'page' : undefined}
+              className={page === item.page ? 'active' : ''}
+              data-tour={item.page}
+              onClick={() => go(item.page)}
+              type="button"
+              key={item.page}
+            >
+              <Icon name={item.icon} size={18} />
+              <span>{t(item.label)}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="sidebar-bottom">
+          <button
+            aria-label={t('Emergency help')}
+            className="emergency-button"
+            onClick={() => setEmergencyOpen(true)}
+            type="button"
+          >
+            <Icon name="phone" size={16} />
+            <span>{t('Emergency help')}</span>
+          </button>
+          <label className="sidebar-language">
+            <Icon name="globe" size={17} />
+            {languageSelect(false)}
+          </label>
+        </div>
+      </aside>
+
+      <header className="mobile-header">
+        <Brand />
+        <div className="mobile-header-actions">
+          <button
+            aria-label={t('Emergency help')}
+            className="mobile-emergency-button"
+            onClick={() => setEmergencyOpen(true)}
+            type="button"
+          >
+            <Icon name="phone" size={17} />
+            <span>911</span>
+          </button>
+          <label>
+            <Icon name="globe" size={17} />
+            {languageSelect(true)}
+          </label>
+        </div>
+      </header>
+      <nav className="mobile-tabs" aria-label={t('Mobile navigation')}>
+        {navItems.map((item) => (
+          <button
+            aria-current={page === item.page ? 'page' : undefined}
+            className={page === item.page ? 'active' : ''}
+            data-tour={item.page}
+            onClick={() => go(item.page)}
+            type="button"
+            key={item.page}
+          >
+            <Icon name={item.icon} size={19} />
+            <span>{t(item.label)}</span>
+          </button>
+        ))}
+      </nav>
+
+      <main className="app-main" id="main-content" tabIndex={-1}>
+        {language === 'asl' && (
+          <div className="asl-mode-banner">
+            <Icon name="person" size={17} />
+            <span>
+              <strong>{t('ASL access mode')}</strong>{' '}
+              {t(
+                'Keystone shows clear written English and links to relay services. It does not produce sign language. Use a qualified interpreter for medical conversations.',
+              )}
+            </span>
+          </div>
+        )}
+        {machineStatus === 'unavailable' && (
+          <div className="machine-banner" role="status">
+            <Icon name="globe" size={16} />
+            <span>{t('Some parts of Keystone are not translated into your language yet, so they appear in English.')}</span>
+          </div>
+        )}
+        <PageContent
+          page={page}
+          go={go}
+          priority={priority}
+          onLanguage={onLanguage}
+          preferences={preferences}
+          setPreference={setPreference}
+          startTour={() => moveTour(0)}
+          onDeleteAll={onDeleteAll}
+        />
+        <footer className="app-footer">
+          <div>
+            <Brand compact />
+            <span>{t('Healthcare that puts people first.')}</span>
+          </div>
+          <nav aria-label={t('Legal and help')}>
+            <button onClick={() => go('privacy')} type="button">
+              {t('Privacy Policy')}
+            </button>
+            <button onClick={() => go('health-data')} type="button">
+              {t('Consumer Health Data Privacy Policy')}
+            </button>
+            <button onClick={() => go('terms')} type="button">
+              {t('Terms of Use')}
+            </button>
+            <button onClick={() => go('accessibility')} type="button">
+              {t('Accessibility')}
+            </button>
+            <button onClick={() => go('language-help')} type="button">
+              {t('Language help')}
+            </button>
+          </nav>
+          <p>
+            {t('Keystone is not a medical provider and does not give medical advice. In an emergency, call 911.')}
+          </p>
+        </footer>
+      </main>
+
+      {tourStep !== null && (
+        <Tour
+          step={tourStep}
+          close={closeTour}
+          back={() => moveTour(Math.max(0, tourStep - 1))}
+          next={() => moveTour(Math.min(tourStops.length - 1, tourStep + 1))}
+        />
+      )}
+      {emergencyOpen && <EmergencyModal onClose={() => setEmergencyOpen(false)} />}
+    </div>
+  )
+}
+
+function PageContent({
+  page,
+  go,
+  priority = 'translate',
+  onLanguage,
+  preferences,
+  setPreference,
+  startTour,
+  onDeleteAll,
+}: {
+  page: Page
+  go: (page: Page) => void
+  priority?: Page
+  onLanguage?: (language: LanguageCode) => void
+  preferences?: Preferences
+  setPreference?: (key: keyof Preferences, value: boolean) => void
+  startTour?: () => void
+  onDeleteAll?: () => void
+}) {
+  switch (page) {
+    case 'translate':
+      return <TranslationPage go={go} />
+    case 'care':
+      return <FindCarePage go={go} />
+    case 'financial':
+      return <FinancialPage go={go} />
+    case 'prescriptions':
+      return <PrescriptionsPage />
+    case 'settings':
+      return (
+        <SettingsPage
+          onLanguage={onLanguage ?? (() => undefined)}
+          largeText={preferences?.largeText ?? false}
+          onLargeText={(value) => setPreference?.('largeText', value)}
+          highContrast={preferences?.highContrast ?? false}
+          onHighContrast={(value) => setPreference?.('highContrast', value)}
+          startTour={startTour ?? (() => undefined)}
+          go={go}
+          onDeleteAll={onDeleteAll ?? (() => undefined)}
+        />
+      )
+    case 'privacy':
+      return <PrivacyPolicyPage go={go} />
+    case 'health-data':
+      return <HealthDataPolicyPage />
+    case 'terms':
+      return <TermsPage />
+    case 'accessibility':
+      return <AccessibilityPage go={go} />
+    case 'language-help':
+      return <LanguageHelpPage />
+    default:
+      return <HomePage go={go} priority={priority} />
+  }
+}
+
