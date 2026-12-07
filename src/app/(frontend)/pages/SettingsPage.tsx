@@ -120,11 +120,6 @@ export function SettingsPage({
                 </option>
               ))}
             </select>
-            <small>
-              {t(
-                'ASL is not a written language, so it cannot be a translation target. ASL access mode shows plain English for use with an interpreter.',
-              )}
-            </small>
           </label>
         </section>
 

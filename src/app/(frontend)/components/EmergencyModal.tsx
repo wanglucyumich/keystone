@@ -3,169 +3,450 @@
 import { useEffect, useState } from 'react'
 import { useI18n } from '../i18n/I18nProvider'
 import { msg } from '../i18n/msg'
+import { CprArt, type ArtKind } from './CprArt'
 import { Icon, type IconName } from './Icon'
 import { useDialog } from './useDialog'
 
-// CPR steps follow the 2025 American Heart Association / American Academy of Pediatrics
-// guidelines and American Red Cross lay-rescuer guidance (checked December 2026):
-// 100–120 pushes a minute; adults and children about 2 in (5 cm), babies about 1½ in (4 cm);
-// 30 pushes then 2 breaths for children and babies; babies get two thumbs or the heel of
-// one hand (the two-finger method is no longer recommended).
+// CPR and choking steps follow the 2025 American Heart Association / American Academy of
+// Pediatrics guidelines and American Red Cross lay-rescuer guidance (checked December 2026):
+// - 100–120 pushes a minute, full recoil, as few pauses as possible, switch every 2 minutes.
+// - Adults: at least 2 in (5 cm), not more than 2.4 in (6 cm). Children: about 2 in (5 cm).
+//   Babies: about 1½ in (4 cm). Children and babies: at least one third of the chest depth.
+// - 30 pushes : 2 breaths. Hands-only CPR is fine for untrained rescuers of adults; children
+//   and babies should get breaths when the rescuer is willing and able.
+// - Babies: two thumbs (hands around the chest) or the heel of one hand; no two-finger method.
+// - Choking: alternate 5 back blows and 5 abdominal thrusts (adults and children) or
+//   5 back blows and 5 chest thrusts with the heel of one hand (babies).
 
-export type EmergencyView = 'numbers' | 'cpr'
+export type EmergencyView = 'numbers' | 'cpr' | 'choking'
 type Age = 'adult' | 'child' | 'baby'
 
-type CprStep = { icon: IconName; title: string; detail: string; cues?: string[]; rhythm?: boolean }
-
-const checkAdult: CprStep = {
-  icon: 'person',
-  title: msg('Check for a response'),
-  detail: msg('Tap their shoulders and shout. If they do not respond and are not breathing normally, start CPR now.'),
-}
-const callAdult: CprStep = {
-  icon: 'phone',
-  title: msg('Call 911'),
-  detail: msg('Put the phone on speaker next to you. Ask someone to bring an AED (defibrillator) if one is nearby.'),
-}
-const callChild: CprStep = {
-  icon: 'phone',
-  title: msg('Call 911'),
-  detail: msg(
-    'Shout for help and call 911 on speaker. If you are alone with no phone, give 2 minutes of CPR first, then go call 911 and get an AED.',
-  ),
+type GuideStep = {
+  art?: ArtKind
+  icon: IconName
+  title: string
+  detail: string
+  /** Captions for the numbered markers in the drawing. */
+  legend?: string[]
+  cues?: string[]
+  rhythm?: boolean
+  breathsOnly?: boolean
 }
 
-const cprSteps: Record<Age, { hands: CprStep[]; breaths: CprStep[]; tail: CprStep[] }> = {
-  adult: {
-    hands: [
-      checkAdult,
-      callAdult,
-      {
-        icon: 'heart',
-        title: msg('Place your hands'),
-        detail: msg(
-          'Lay the person on their back on a firm surface. Put the heel of one hand in the center of the chest and your other hand on top.',
-        ),
-      },
-      {
-        icon: 'heart',
-        title: msg('Push hard and fast'),
-        detail: msg('Keep your arms straight. Push down at least 2 inches, then let the chest rise all the way.'),
-        cues: [msg('2 in / 5 cm deep'), msg('100–120 a minute')],
-        rhythm: true,
-      },
-    ],
-    breaths: [
-      {
-        icon: 'sparkle',
-        title: msg('Give 2 breaths (only if trained)'),
-        detail: msg(
-          'After every 30 pushes: tilt the head back and lift the chin. Pinch the nose, seal your mouth over theirs, and give 2 breaths of 1 second each, just enough to make the chest rise. Then push again.',
-        ),
-        cues: [msg('30 pushes : 2 breaths')],
-      },
-    ],
-    tail: [
-      {
-        icon: 'care',
-        title: msg('Keep going'),
-        detail: msg(
-          'Do not stop until help takes over, the person starts breathing, or an AED tells you what to do. If you are not trained, pushing alone is enough.',
-        ),
-      },
-    ],
-  },
-  child: {
-    hands: [
-      {
-        icon: 'person',
-        title: msg('Check for a response'),
-        detail: msg('Tap the child and shout their name. If they do not respond and are not breathing normally, start CPR.'),
-      },
-      callChild,
-      {
-        icon: 'heart',
-        title: msg('Place your hand'),
-        detail: msg(
-          'Lay the child on their back on a firm surface. Put the heel of one hand in the center of the chest. For a bigger child, use two hands.',
-        ),
-      },
-      {
-        icon: 'heart',
-        title: msg('Give 30 pushes'),
-        detail: msg('Push down about 2 inches, about one third of the chest, then let it rise all the way.'),
-        cues: [msg('2 in / 5 cm deep'), msg('100–120 a minute')],
-        rhythm: true,
-      },
-    ],
-    breaths: [
-      {
-        icon: 'sparkle',
-        title: msg('Give 2 breaths'),
-        detail: msg(
-          'Tilt the head back slightly and lift the chin. Pinch the nose, seal your mouth over the child’s mouth, and give 2 breaths of 1 second each. Watch the chest rise.',
-        ),
-        cues: [msg('30 pushes : 2 breaths')],
-      },
-    ],
-    tail: [
-      {
-        icon: 'care',
-        title: msg('Keep going'),
-        detail: msg(
-          'Repeat 30 pushes and 2 breaths until help takes over, the child starts breathing, or an AED is ready. Use child pads if the AED has them.',
-        ),
-      },
-    ],
-  },
-  baby: {
-    hands: [
-      {
-        icon: 'person',
-        title: msg('Check for a response'),
-        detail: msg('Tap the bottom of the baby’s foot and shout. If the baby does not respond and is not breathing normally, start CPR.'),
-      },
-      callChild,
-      {
-        icon: 'heart',
-        title: msg('Place your thumbs'),
-        detail: msg(
-          'Lay the baby on their back on a firm, flat surface. Wrap your hands around the chest and put both thumbs in the center, just below the nipple line. If your hands do not fit around, use the heel of one hand.',
-        ),
-      },
-      {
-        icon: 'heart',
-        title: msg('Give 30 pushes'),
-        detail: msg('Push down about 1½ inches, about one third of the chest, then let it rise all the way.'),
-        cues: [msg('1½ in / 4 cm deep'), msg('100–120 a minute')],
-        rhythm: true,
-      },
-    ],
-    breaths: [
-      {
-        icon: 'sparkle',
-        title: msg('Give 2 gentle breaths'),
-        detail: msg(
-          'Tilt the head back only a little and lift the chin. Cover the baby’s mouth and nose with your mouth and give 2 small puffs of 1 second each, just enough to make the chest rise.',
-        ),
-        cues: [msg('30 pushes : 2 breaths')],
-      },
-    ],
-    tail: [
-      {
-        icon: 'care',
-        title: msg('Keep going'),
-        detail: msg(
-          'Repeat 30 pushes and 2 breaths until help takes over, the baby starts breathing, or an AED is ready. Use baby or child pads if the AED has them.',
-        ),
-      },
-    ],
-  },
+const cprFacts: Record<Age, { label: string; value: string }[]> = {
+  adult: [
+    { label: msg('Hands'), value: msg('Two hands, center of the chest') },
+    { label: msg('How deep'), value: msg('At least 2 in (5 cm), no more than 2.4 in (6 cm)') },
+    { label: msg('How fast'), value: msg('100–120 pushes a minute') },
+    { label: msg('Breaths'), value: msg('30 pushes : 2 breaths, or pushes only') },
+  ],
+  child: [
+    { label: msg('Hands'), value: msg('One hand, or two for a bigger child') },
+    { label: msg('How deep'), value: msg('About 2 in (5 cm), one third of the chest') },
+    { label: msg('How fast'), value: msg('100–120 pushes a minute') },
+    { label: msg('Breaths'), value: msg('30 pushes : 2 breaths') },
+  ],
+  baby: [
+    { label: msg('Hands'), value: msg('Two thumbs, or the heel of one hand') },
+    { label: msg('How deep'), value: msg('About 1½ in (4 cm), one third of the chest') },
+    { label: msg('How fast'), value: msg('100–120 pushes a minute') },
+    { label: msg('Breaths'), value: msg('30 pushes : 2 small puffs') },
+  ],
+}
+
+const checkLegend = [msg('Tap both shoulders firmly'), msg('Watch the chest for breathing')]
+const callLegend = [msg('911 on speaker'), msg('AED (defibrillator)')]
+const postureLegend = [msg('Your shoulders right above your hands'), msg('Arms straight, elbows locked')]
+const handsLegend = [msg('Center of the chest, lower half of the breastbone'), msg('Nipple line')]
+const breathLegend = [msg('Seal your mouth over theirs'), msg('Pinch the nose closed'), msg('Watch the chest rise')]
+const recoveryLegend = [
+  msg('Head tilted back so fluid can drain'),
+  msg('Top knee bent to stop rolling'),
+  msg('Hand under the cheek'),
+]
+const switchLegend = [msg('Switch every 2 minutes')]
+const backPadLegend = [msg('Center of the chest'), msg('Center of the back')]
+
+const cprSteps: Record<Age, GuideStep[]> = {
+  adult: [
+    {
+      art: 'check',
+      icon: 'person',
+      title: msg('Check the person'),
+      detail: msg(
+        'Make sure the area is safe. Tap their shoulders and shout “Are you OK?” Look at the chest for no more than 10 seconds. Gasping is not normal breathing.',
+      ),
+      legend: checkLegend,
+    },
+    {
+      art: 'call',
+      icon: 'phone',
+      title: msg('Call 911 and get an AED'),
+      detail: msg(
+        'Call 911 on speaker so your hands are free. Send someone for an AED (defibrillator). If you are alone, call first, then start CPR.',
+      ),
+      legend: callLegend,
+    },
+    {
+      art: 'position',
+      icon: 'person',
+      title: msg('Get into position'),
+      detail: msg(
+        'Lay them on their back on a firm, flat surface. Kneel beside their chest. Move clothing out of the way if you can do it quickly.',
+      ),
+      legend: postureLegend,
+    },
+    {
+      art: 'hands',
+      icon: 'heart',
+      title: msg('Place your hands'),
+      detail: msg(
+        'Put the heel of one hand on the center of the chest, on the lower half of the breastbone. Put your other hand on top and lace your fingers. Keep your fingers off the ribs.',
+      ),
+      legend: handsLegend,
+    },
+    {
+      art: 'depth',
+      icon: 'heart',
+      title: msg('Push hard and fast'),
+      detail: msg(
+        'Push straight down at least 2 inches (5 cm), but not more than 2.4 inches (6 cm). Let the chest come all the way back up after every push. Count out loud.',
+      ),
+      legend: [msg('Push straight down with your body weight'), msg('Chest goes down 2 in (5 cm)')],
+      cues: [msg('2–2.4 in / 5–6 cm deep'), msg('100–120 a minute')],
+      rhythm: true,
+    },
+    {
+      art: 'airway',
+      icon: 'person',
+      title: msg('Open the airway'),
+      detail: msg(
+        'After 30 pushes, put one hand on the forehead and tilt the head back. Lift the chin with two fingers of your other hand.',
+      ),
+      legend: [msg('Hand on the forehead, tilt the head back'), msg('Two fingers lift the chin')],
+      breathsOnly: true,
+    },
+    {
+      art: 'breaths',
+      icon: 'sparkle',
+      title: msg('Give 2 breaths'),
+      detail: msg(
+        'Pinch the nose, seal your mouth over theirs, and blow for 1 second, just enough to see the chest rise. Give a second breath, then go straight back to pushing. If the chest does not rise, tilt the head again.',
+      ),
+      legend: breathLegend,
+      cues: [msg('30 pushes : 2 breaths')],
+      breathsOnly: true,
+    },
+    {
+      art: 'aed',
+      icon: 'care',
+      title: msg('Use the AED as soon as it arrives'),
+      detail: msg(
+        'Turn it on and follow its voice. Bare and dry the chest. Stick one pad below the right collarbone and the other on the left side below the armpit. Do not touch the person while it checks or shocks. Then start pushing again right away.',
+      ),
+      legend: [msg('Below the right collarbone'), msg('Left side, below the armpit')],
+    },
+    {
+      art: 'continue',
+      icon: 'care',
+      title: msg('Keep going'),
+      detail: msg(
+        'If someone can help, switch every 2 minutes so the pushes stay strong, and keep pauses short. Do not stop until help takes over, the person moves or breathes normally, or you are too exhausted to go on.',
+      ),
+      legend: switchLegend,
+    },
+    {
+      art: 'recovery',
+      icon: 'person',
+      title: msg('If they start breathing normally'),
+      detail: msg(
+        'Roll them onto their side. Bend the top knee, put the top hand under the cheek, and tilt the head back so fluid can drain. Stay with them and watch their breathing until help arrives.',
+      ),
+      legend: recoveryLegend,
+    },
+  ],
+  child: [
+    {
+      art: 'check',
+      icon: 'person',
+      title: msg('Check the child'),
+      detail: msg(
+        'Make sure the area is safe. Tap the child and shout their name. Look at the chest for no more than 10 seconds. Gasping is not normal breathing.',
+      ),
+      legend: checkLegend,
+    },
+    {
+      art: 'call',
+      icon: 'phone',
+      title: msg('Call 911 and get an AED'),
+      detail: msg(
+        'Shout for help and call 911 on speaker. Send someone for an AED. If you are alone with no phone, give 2 minutes of CPR first, then call 911 and get the AED.',
+      ),
+      legend: callLegend,
+    },
+    {
+      art: 'position',
+      icon: 'person',
+      title: msg('Get into position'),
+      detail: msg('Lay the child on their back on a firm, flat surface and kneel beside their chest.'),
+      legend: postureLegend,
+    },
+    {
+      art: 'hands',
+      icon: 'heart',
+      title: msg('Place your hand'),
+      detail: msg(
+        'Put the heel of one hand on the center of the chest, on the lower half of the breastbone. For a bigger child, put your other hand on top.',
+      ),
+      legend: handsLegend,
+    },
+    {
+      art: 'depth',
+      icon: 'heart',
+      title: msg('Give 30 pushes'),
+      detail: msg(
+        'Push straight down about 2 inches (5 cm), about one third of the depth of the chest. Let the chest come all the way back up after every push.',
+      ),
+      legend: [msg('Push straight down with your body weight'), msg('Chest goes down 2 in (5 cm)')],
+      cues: [msg('2 in / 5 cm deep'), msg('100–120 a minute')],
+      rhythm: true,
+    },
+    {
+      art: 'airway',
+      icon: 'person',
+      title: msg('Open the airway'),
+      detail: msg('Tilt the head back slightly, just past level, and lift the chin with two fingers.'),
+      legend: [msg('Hand on the forehead, tilt the head back slightly'), msg('Two fingers lift the chin')],
+    },
+    {
+      art: 'breaths',
+      icon: 'sparkle',
+      title: msg('Give 2 breaths'),
+      detail: msg(
+        'Pinch the nose, seal your mouth over the child’s mouth, and give 2 breaths of 1 second each. Watch the chest rise. Then go straight back to 30 pushes.',
+      ),
+      legend: breathLegend,
+      cues: [msg('30 pushes : 2 breaths')],
+    },
+    {
+      art: 'aed',
+      icon: 'care',
+      title: msg('Use the AED as soon as it arrives'),
+      detail: msg(
+        'Turn it on and follow its voice. Use child pads if it has them; adult pads are OK if not. Put one pad in the center of the chest and one in the center of the back. Do not touch the child while it checks or shocks.',
+      ),
+      legend: backPadLegend,
+    },
+    {
+      art: 'continue',
+      icon: 'care',
+      title: msg('Keep going'),
+      detail: msg(
+        'Repeat 30 pushes and 2 breaths. If someone can help, switch every 2 minutes. Do not stop until help takes over or the child moves or breathes normally.',
+      ),
+      legend: switchLegend,
+    },
+    {
+      art: 'recovery',
+      icon: 'person',
+      title: msg('If they start breathing normally'),
+      detail: msg(
+        'Roll the child onto their side with the top knee bent and the head tilted back. Stay with them and watch their breathing until help arrives.',
+      ),
+      legend: recoveryLegend,
+    },
+  ],
+  baby: [
+    {
+      art: 'check',
+      icon: 'person',
+      title: msg('Check the baby'),
+      detail: msg(
+        'Make sure the area is safe. Tap the bottom of the baby’s foot and shout. Look at the chest for no more than 10 seconds. Gasping is not normal breathing.',
+      ),
+      legend: [msg('Tap the bottom of the foot'), msg('Watch the chest for breathing')],
+    },
+    {
+      art: 'call',
+      icon: 'phone',
+      title: msg('Call 911 and get an AED'),
+      detail: msg(
+        'Shout for help and call 911 on speaker. If you are alone with no phone, give 2 minutes of CPR first, then carry the baby with you to call 911.',
+      ),
+      legend: callLegend,
+    },
+    {
+      art: 'position',
+      icon: 'person',
+      title: msg('Get into position'),
+      detail: msg('Lay the baby on their back on a firm, flat surface, such as a table or the floor.'),
+      legend: [msg('Your hands right above the chest'), msg('Push straight down')],
+    },
+    {
+      art: 'hands',
+      icon: 'heart',
+      title: msg('Place your thumbs'),
+      detail: msg(
+        'Wrap both hands around the chest and put both thumbs side by side in the center of the chest, just below the nipple line. If your hands cannot reach around, use the heel of one hand. Do not use two fingers.',
+      ),
+      legend: [msg('Thumbs side by side, just below the nipple line'), msg('Fingers wrap around the back')],
+    },
+    {
+      art: 'depth',
+      icon: 'heart',
+      title: msg('Give 30 pushes'),
+      detail: msg(
+        'Push straight down about 1½ inches (4 cm), about one third of the depth of the chest. Let the chest come all the way back up after every push.',
+      ),
+      legend: [msg('Push straight down'), msg('Chest goes down 1½ in (4 cm)')],
+      cues: [msg('1½ in / 4 cm deep'), msg('100–120 a minute')],
+      rhythm: true,
+    },
+    {
+      art: 'airway',
+      icon: 'person',
+      title: msg('Open the airway'),
+      detail: msg(
+        'Keep the head level, with the nose pointing up, and gently lift the chin. Tilting a baby’s head too far back can block the airway.',
+      ),
+      legend: [msg('Hand on the forehead, head stays level'), msg('One or two fingers lift the chin')],
+    },
+    {
+      art: 'breaths',
+      icon: 'sparkle',
+      title: msg('Give 2 gentle breaths'),
+      detail: msg(
+        'Cover the baby’s mouth and nose with your mouth. Give 2 small puffs of 1 second each, just enough to make the chest rise. Then go straight back to 30 pushes.',
+      ),
+      legend: [msg('Cover the mouth and nose'), msg('Watch the chest rise')],
+      cues: [msg('30 pushes : 2 small puffs')],
+    },
+    {
+      art: 'aed',
+      icon: 'care',
+      title: msg('Use the AED as soon as it arrives'),
+      detail: msg(
+        'Turn it on and follow its voice. Use baby or child pads if it has them; adult pads are OK if not. Put one pad in the center of the chest and one in the center of the back.',
+      ),
+      legend: backPadLegend,
+    },
+    {
+      art: 'continue',
+      icon: 'care',
+      title: msg('Keep going'),
+      detail: msg(
+        'Repeat 30 pushes and 2 breaths. If someone can help, switch every 2 minutes. Do not stop until help takes over or the baby moves or breathes normally.',
+      ),
+      legend: switchLegend,
+    },
+    {
+      icon: 'person',
+      title: msg('If the baby starts breathing normally'),
+      detail: msg(
+        'Hold the baby in your arms, face down along your forearm with the head a little lower than the body, or on their side. Keep watching their breathing until help arrives.',
+      ),
+    },
+  ],
+}
+
+type ChokeAge = 'older' | 'baby'
+
+const chokingSteps: Record<ChokeAge, GuideStep[]> = {
+  older: [
+    {
+      icon: 'warning',
+      title: msg('Is it severe?'),
+      detail: msg(
+        'If they can cough or speak, let them keep coughing. If they cannot breathe, cough or speak, or they are holding their throat, act now and have someone call 911.',
+      ),
+    },
+    {
+      art: 'back-blows',
+      icon: 'person',
+      title: msg('Give 5 back blows'),
+      detail: msg(
+        'Stand behind and to the side of them. Lean them forward and give 5 firm blows between the shoulder blades with the heel of your hand.',
+      ),
+      legend: [msg('Heel of the hand, between the shoulder blades')],
+    },
+    {
+      art: 'abdominal-thrusts',
+      icon: 'person',
+      title: msg('Give 5 abdominal thrusts'),
+      detail: msg(
+        'Stand behind them and wrap your arms around their waist. Put your fist, thumb side in, just above the belly button and well below the breastbone. Grab your fist with your other hand and pull in and up sharply 5 times.',
+      ),
+      legend: [msg('Fist just above the belly button'), msg('Belly button')],
+    },
+    {
+      icon: 'care',
+      title: msg('Keep alternating'),
+      detail: msg(
+        'Repeat 5 back blows and 5 abdominal thrusts until the object comes out. If the person is pregnant or too large to reach around, push on the center of the chest instead.',
+      ),
+    },
+    {
+      icon: 'heart',
+      title: msg('If they become unresponsive'),
+      detail: msg(
+        'Lower them to the floor, make sure 911 has been called, and start CPR. Before each set of breaths, look in the mouth and remove the object only if you can see it. Never sweep blindly with your fingers.',
+      ),
+    },
+  ],
+  baby: [
+    {
+      icon: 'warning',
+      title: msg('Is it severe?'),
+      detail: msg(
+        'If the baby can cough or cry, let them keep coughing. If the baby cannot breathe, cough or cry, act now and have someone call 911.',
+      ),
+    },
+    {
+      art: 'infant-back-blows',
+      icon: 'person',
+      title: msg('Give 5 back blows'),
+      detail: msg(
+        'Sit or kneel. Lay the baby face down along your forearm with the head lower than the chest, holding the jaw (not the throat). Give 5 firm blows between the shoulder blades with the heel of your other hand.',
+      ),
+      legend: [
+        msg('Head lower than the chest, jaw supported'),
+        msg('Heel of the hand, between the shoulder blades'),
+      ],
+    },
+    {
+      art: 'infant-chest-thrusts',
+      icon: 'heart',
+      title: msg('Give 5 chest thrusts'),
+      detail: msg(
+        'Turn the baby face up on your other forearm, head lower than the chest. Put the heel of one hand in the center of the chest, just below the nipple line, and give 5 quick pushes about 1½ inches (4 cm) deep.',
+      ),
+      legend: [msg('Heel of one hand, just below the nipple line')],
+    },
+    {
+      icon: 'care',
+      title: msg('Keep alternating'),
+      detail: msg(
+        'Repeat 5 back blows and 5 chest thrusts until the object comes out or the baby becomes unresponsive.',
+      ),
+    },
+    {
+      icon: 'heart',
+      title: msg('If the baby becomes unresponsive'),
+      detail: msg(
+        'Make sure 911 has been called and start baby CPR. Before each set of breaths, look in the mouth and remove the object only if you can see it. Never sweep blindly with your fingers.',
+      ),
+    },
+  ],
 }
 
 const ages: { id: Age; label: string; hint: string }[] = [
   { id: 'adult', label: msg('Adult or teen'), hint: msg('Puberty and older') },
   { id: 'child', label: msg('Child'), hint: msg('1 year to puberty') },
+  { id: 'baby', label: msg('Baby'), hint: msg('Under 1 year') },
+]
+
+const chokeAges: { id: ChokeAge; label: string; hint: string }[] = [
+  { id: 'older', label: msg('Adult or child'), hint: msg('1 year and older') },
   { id: 'baby', label: msg('Baby'), hint: msg('Under 1 year') },
 ]
 
@@ -204,6 +485,12 @@ function useMetronome(active: boolean) {
   }, [active])
 }
 
+const tabs: { id: EmergencyView; label: string; icon: IconName }[] = [
+  { id: 'numbers', label: msg('Phone numbers'), icon: 'phone' },
+  { id: 'cpr', label: msg('CPR guide'), icon: 'heart' },
+  { id: 'choking', label: msg('Choking'), icon: 'warning' },
+]
+
 export function EmergencyModal({
   onClose,
   initialView = 'numbers',
@@ -211,10 +498,9 @@ export function EmergencyModal({
   onClose: () => void
   initialView?: EmergencyView
 }) {
-  const { t, language, dir } = useI18n()
+  const { t, dir } = useI18n()
   const [view, setView] = useState<EmergencyView>(initialView)
   const ref = useDialog<HTMLElement>(onClose)
-  const asl = language === 'asl'
 
   return (
     <div className="em-overlay" dir={dir}>
@@ -238,44 +524,28 @@ export function EmergencyModal({
             {t('Call 911')}
           </a>
 
-          <div className="em-tabs" role="tablist" aria-label={t('Emergency help')}>
-            <button
-              aria-controls="emergency-panel"
-              aria-selected={view === 'numbers'}
-              className={view === 'numbers' ? 'active' : ''}
-              id="tab-numbers"
-              onClick={() => setView('numbers')}
-              role="tab"
-              type="button"
-            >
-              <Icon name="phone" size={18} />
-              <span>{t('Phone numbers')}</span>
-            </button>
-            <button
-              aria-controls="emergency-panel"
-              aria-selected={view === 'cpr'}
-              className={view === 'cpr' ? 'active' : ''}
-              id="tab-cpr"
-              onClick={() => setView('cpr')}
-              role="tab"
-              type="button"
-            >
-              <Icon name="heart" size={18} />
-              <span>{t('CPR guide')}</span>
-            </button>
+          <div className="em-tabs count-3" role="tablist" aria-label={t('Emergency help')}>
+            {tabs.map((tab) => (
+              <button
+                aria-controls="emergency-panel"
+                aria-selected={view === tab.id}
+                className={view === tab.id ? 'active' : ''}
+                id={`tab-${tab.id}`}
+                key={tab.id}
+                onClick={() => setView(tab.id)}
+                role="tab"
+                type="button"
+              >
+                <Icon name={tab.icon} size={18} />
+                <span>{t(tab.label)}</span>
+              </button>
+            ))}
           </div>
 
-          <div
-            aria-labelledby={view === 'numbers' ? 'tab-numbers' : 'tab-cpr'}
-            className="em-panel"
-            id="emergency-panel"
-            role="tabpanel"
-          >
-            {view === 'numbers' ? (
-              <NumbersPanel asl={asl} openCpr={() => setView('cpr')} />
-            ) : (
-              <CprGuide />
-            )}
+          <div aria-labelledby={`tab-${view}`} className="em-panel" id="emergency-panel" role="tabpanel">
+            {view === 'numbers' && <NumbersPanel openCpr={() => setView('cpr')} />}
+            {view === 'cpr' && <CprGuide />}
+            {view === 'choking' && <ChokingGuide />}
           </div>
         </div>
       </section>
@@ -283,7 +553,7 @@ export function EmergencyModal({
   )
 }
 
-function NumbersPanel({ asl, openCpr }: { asl: boolean; openCpr: () => void }) {
+function NumbersPanel({ openCpr }: { openCpr: () => void }) {
   const { t } = useI18n()
   return (
     <div className="em-numbers">
@@ -291,17 +561,6 @@ function NumbersPanel({ asl, openCpr }: { asl: boolean; openCpr: () => void }) {
         <Icon name="globe" size={16} />
         <span>{t('Say the name of your language in English, such as “Spanish.” 911 can connect an interpreter.')}</span>
       </p>
-      {asl && (
-        <p className="em-tip">
-          <Icon name="document" size={16} />
-          <span>
-            <strong>{t('Text 911 where available')}</strong>{' '}
-            {t(
-              'Many areas accept texts to 911. If texting is not available, you will get a message back; call 911 or use relay (711) instead.',
-            )}
-          </span>
-        </p>
-      )}
       <button className="em-cpr-shortcut" onClick={openCpr} type="button">
         <span aria-hidden="true">
           <Icon name="heart" size={20} />
@@ -327,20 +586,6 @@ function NumbersPanel({ asl, openCpr }: { asl: boolean; openCpr: () => void }) {
             </a>
           </li>
         ))}
-        {asl && (
-          <li>
-            <a href="tel:711">
-              <span className="em-number-text">
-                <strong>{t('Relay access')}</strong>
-                <small>{t('Dial 711 for telecommunications relay. In an emergency, contact 911 directly.')}</small>
-              </span>
-              <span className="em-number-dial">
-                <b dir="ltr">711</b>
-                <Icon name="phone" size={16} />
-              </span>
-            </a>
-          </li>
-        )}
       </ul>
       <p className="em-footnote">
         {t('These are United States resources. Outside the U.S., call your local emergency number.')}
@@ -349,75 +594,59 @@ function NumbersPanel({ asl, openCpr }: { asl: boolean; openCpr: () => void }) {
   )
 }
 
-function CprGuide() {
+function AgePicker<T extends string>({
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  options: { id: T; label: string; hint: string }[]
+  value: T
+  onChange: (value: T) => void
+  label: string
+}) {
   const { t } = useI18n()
-  const [age, setAge] = useState<Age>('adult')
-  const [adultBreaths, setAdultBreaths] = useState(false)
-  const [stepIndex, setStepIndex] = useState(0)
+  return (
+    <div className={`em-age count-${options.length}`} role="radiogroup" aria-label={label}>
+      {options.map((item) => (
+        <button
+          aria-checked={value === item.id}
+          className={value === item.id ? 'active' : ''}
+          key={item.id}
+          onClick={() => onChange(item.id)}
+          role="radio"
+          type="button"
+        >
+          <strong>{t(item.label)}</strong>
+          <small>{t(item.hint)}</small>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function StepPager({
+  steps,
+  index,
+  onMove,
+  artAge,
+}: {
+  steps: GuideStep[]
+  index: number
+  onMove: (index: number) => void
+  artAge: Age
+}) {
+  const { t } = useI18n()
   const [metronome, setMetronome] = useState(false)
   useMetronome(metronome)
-
-  const plan = cprSteps[age]
-  const withBreaths = age !== 'adult' || adultBreaths
-  const steps = [...plan.hands, ...(withBreaths ? plan.breaths : []), ...plan.tail]
-  const index = Math.min(stepIndex, steps.length - 1)
   const step = steps[index]
-
-  const chooseAge = (next: Age) => {
-    setAge(next)
-    setStepIndex(0)
-    setMetronome(false)
-  }
   const move = (next: number) => {
-    setStepIndex(next)
     setMetronome(false)
+    onMove(next)
   }
 
   return (
-    <div className="em-cpr">
-      <div className="em-age" role="radiogroup" aria-label={t('Who needs CPR?')}>
-        {ages.map((item) => (
-          <button
-            aria-checked={age === item.id}
-            className={age === item.id ? 'active' : ''}
-            key={item.id}
-            onClick={() => chooseAge(item.id)}
-            role="radio"
-            type="button"
-          >
-            <strong>{t(item.label)}</strong>
-            <small>{t(item.hint)}</small>
-          </button>
-        ))}
-      </div>
-
-      {age === 'adult' ? (
-        <label className="em-switch">
-          <input
-            checked={adultBreaths}
-            onChange={(event) => {
-              setAdultBreaths(event.target.checked)
-              setStepIndex(Math.min(stepIndex, 3))
-            }}
-            type="checkbox"
-          />
-          <span aria-hidden="true" />
-          <span>
-            <strong>{t('Include rescue breaths')}</strong>
-            <small>{t('Only if you are trained. Hands-only CPR works well for adults.')}</small>
-          </span>
-        </label>
-      ) : (
-        <p className="em-tip">
-          <Icon name="sparkle" size={16} />
-          <span>
-            {t(
-              'Children and babies need breaths as well as pushes. If you cannot give breaths, keep pushing without stopping.',
-            )}
-          </span>
-        </p>
-      )}
-
+    <>
       <div className="em-progress" aria-hidden="true">
         {steps.map((_, i) => (
           <i className={i <= index ? 'done' : ''} key={i} />
@@ -435,6 +664,20 @@ function CprGuide() {
           </span>
         </div>
         <h3>{t(step.title)}</h3>
+        {step.art && (
+          <figure className="em-figure">
+            <CprArt kind={step.art} age={artAge} label={t(step.title)} />
+            {step.legend && (
+              <figcaption>
+                <ol>
+                  {step.legend.map((item) => (
+                    <li key={item}>{t(item)}</li>
+                  ))}
+                </ol>
+              </figcaption>
+            )}
+          </figure>
+        )}
         <p>{t(step.detail)}</p>
         {step.cues && (
           <div className="em-cues">
@@ -472,10 +715,103 @@ function CprGuide() {
           <Icon name="arrow" size={16} />
         </button>
       </div>
+    </>
+  )
+}
+
+function CprGuide() {
+  const { t } = useI18n()
+  const [age, setAge] = useState<Age>('adult')
+  const [adultBreaths, setAdultBreaths] = useState(false)
+  const [stepIndex, setStepIndex] = useState(0)
+
+  const steps = cprSteps[age].filter((step) => !(age === 'adult' && step.breathsOnly && !adultBreaths))
+  const index = Math.min(stepIndex, steps.length - 1)
+
+  return (
+    <div className="em-cpr">
+      <AgePicker
+        label={t('Who needs CPR?')}
+        onChange={(next) => {
+          setAge(next)
+          setStepIndex(0)
+        }}
+        options={ages}
+        value={age}
+      />
+
+      <dl className="em-facts">
+        {cprFacts[age].map((fact) => (
+          <div key={fact.label}>
+            <dt>{t(fact.label)}</dt>
+            <dd>{t(fact.value)}</dd>
+          </div>
+        ))}
+      </dl>
+
+      {age === 'adult' ? (
+        <label className="em-switch">
+          <input
+            checked={adultBreaths}
+            onChange={(event) => {
+              setAdultBreaths(event.target.checked)
+              setStepIndex(0)
+            }}
+            type="checkbox"
+          />
+          <span aria-hidden="true" />
+          <span>
+            <strong>{t('Include rescue breaths')}</strong>
+            <small>{t('Only if you are trained. Hands-only CPR works well for adults.')}</small>
+          </span>
+        </label>
+      ) : (
+        <p className="em-tip">
+          <Icon name="sparkle" size={16} />
+          <span>
+            {t(
+              'Children and babies need breaths as well as pushes. If you cannot give breaths, keep pushing without stopping.',
+            )}
+          </span>
+        </p>
+      )}
+
+      <StepPager artAge={age} index={index} onMove={setStepIndex} steps={steps} />
 
       <p className="em-footnote">
         <Icon name="care" size={14} />
         {t('The 911 dispatcher can also coach you step by step. This guide does not replace a CPR class.')}
+      </p>
+    </div>
+  )
+}
+
+function ChokingGuide() {
+  const { t } = useI18n()
+  const [age, setAge] = useState<ChokeAge>('older')
+  const [stepIndex, setStepIndex] = useState(0)
+  const steps = chokingSteps[age]
+
+  return (
+    <div className="em-cpr">
+      <AgePicker
+        label={t('Who is choking?')}
+        onChange={(next) => {
+          setAge(next)
+          setStepIndex(0)
+        }}
+        options={chokeAges}
+        value={age}
+      />
+      <StepPager
+        artAge={age === 'baby' ? 'baby' : 'adult'}
+        index={Math.min(stepIndex, steps.length - 1)}
+        onMove={setStepIndex}
+        steps={steps}
+      />
+      <p className="em-footnote">
+        <Icon name="care" size={14} />
+        {t('After choking, the person should be checked by a doctor, even if they seem fine.')}
       </p>
     </div>
   )

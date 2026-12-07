@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { languages, type LanguageCode } from '@/lib/languages'
 import { Brand, Icon } from '../components/Icon'
 import { WelcomeGreeting } from '../components/WelcomeGreeting'
-import { useI18n } from '../i18n/I18nProvider'
+import { useI18n, useLanguageName } from '../i18n/I18nProvider'
 import { msg } from '../i18n/msg'
 import type { Page } from './types'
 
@@ -50,6 +50,7 @@ export function Onboarding({
   openEmergency: () => void
 }) {
   const { t, language, dir } = useI18n()
+  const languageName = useLanguageName()
   const [step, setStepState] = useState(rememberedStep)
   const setStep = (value: number) => {
     rememberedStep = value
@@ -62,7 +63,7 @@ export function Onboarding({
   const [question, setQuestion] = useState(0)
   const query = search.trim().toLowerCase()
   const visibleLanguages = languages.filter((item) =>
-    `${item.native} ${item.english} ${item.code}`.toLowerCase().includes(query),
+    `${item.native} ${item.english} ${languageName(item.code)} ${item.code}`.toLowerCase().includes(query),
   )
   const totalSteps = 4
 
@@ -137,7 +138,7 @@ export function Onboarding({
                 >
                   <span>
                     <strong>{item.native}</strong>
-                    {item.english !== item.native && <small lang="en">{item.english}</small>}
+                    {languageName(item.code) !== item.native && <small>{languageName(item.code)}</small>}
                   </span>
                   {language === item.code && <Icon name="check" size={17} />}
                 </button>
@@ -225,21 +226,6 @@ export function Onboarding({
                   <small>
                     {t(
                       'Three quick questions help us put the most useful support first. Your answers stay on this device.',
-                    )}
-                  </small>
-                </div>
-              </div>
-            )}
-            {language === 'asl' && (
-              <div className="asl-question-guide">
-                <span className="asl-access-icon" aria-hidden="true">
-                  <Icon name="document" size={25} />
-                </span>
-                <div>
-                  <strong>{t('ASL access mode is on')}</strong>
-                  <small>
-                    {t(
-                      'Keystone shows clear written English and links to relay services. It does not produce sign language. Use a qualified interpreter for medical conversations.',
                     )}
                   </small>
                 </div>

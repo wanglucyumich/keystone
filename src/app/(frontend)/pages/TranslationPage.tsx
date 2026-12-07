@@ -15,7 +15,7 @@ import { sentencesFrom, simplifyEnglish } from '@/lib/medical-translation'
 import { Icon } from '../components/Icon'
 import { PageHeader } from '../components/PageHeader'
 import { useDialog } from '../components/useDialog'
-import { useI18n } from '../i18n/I18nProvider'
+import { useI18n, useLanguageName } from '../i18n/I18nProvider'
 import { msg } from '../i18n/msg'
 import type { Page } from './types'
 
@@ -135,7 +135,7 @@ function useVoiceAvailable(bcp47: string) {
 
 export function TranslationPage({ go }: { go: (page: Page) => void }) {
   const { t, language: interfaceLanguage } = useI18n()
-  const aslMode = interfaceLanguage === 'asl'
+  const languageName = useLanguageName()
   const [text, setText] = useState('')
   const [target, setTarget] = useState<WrittenLanguageCode>('es')
   const [result, setResult] = useState<TranslateResponse | null>(null)
@@ -153,8 +153,8 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
     if (isWrittenLanguageCode(saved)) setTarget(saved)
     else if (isWrittenLanguageCode(interfaceLanguage) && interfaceLanguage !== 'en')
       setTarget(interfaceLanguage)
-    else setTarget(aslMode ? 'en' : 'es')
-  }, [interfaceLanguage, aslMode])
+    else setTarget('es')
+  }, [interfaceLanguage])
 
   const chooseTarget = (code: WrittenLanguageCode) => {
     setTarget(code)
@@ -268,24 +268,6 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
         </span>
       </div>
 
-      {aslMode && (
-        <section className="asl-support-panel">
-          <span className="asl-access-icon" aria-hidden="true">
-            <Icon name="person" size={28} />
-          </span>
-          <div>
-            <p>{t('ASL access mode')}</p>
-            <h2>{t('Clear written English for interpreter review')}</h2>
-            <span>
-              {t(
-                'ASL is a complete language with its own grammar, and no app can translate text into it accurately. Use the plain-English result with a qualified medical ASL interpreter. Hospitals must provide one for free when you ask.',
-              )}
-            </span>
-          </div>
-          <a href="tel:711">{t('Call 711 relay')}</a>
-        </section>
-      )}
-
       <section className="translation-workspace text-only">
         <div className="method-card type-method">
           <div className="method-title">
@@ -387,7 +369,7 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
             {writtenLanguages.map((item) => (
               <option value={item.code} key={item.code}>
                 {item.native}
-                {item.native !== item.english ? ` — ${item.english}` : ''}
+                {languageName(item.code) !== item.native ? ` — ${languageName(item.code)}` : ''}
               </option>
             ))}
           </select>

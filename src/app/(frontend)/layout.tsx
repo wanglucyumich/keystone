@@ -11,7 +11,7 @@ import '@fontsource-variable/noto-sans-devanagari'
 import '@fontsource-variable/noto-sans-bengali'
 import './styles.css'
 
-const defaultTitle = 'keystone'
+const defaultTitle = 'Keystone'
 const title = makeSiteSettings.title ?? defaultTitle
 const description =
   makeSiteSettings.description ??
@@ -27,13 +27,19 @@ export const metadata: Metadata = {
   description,
   robots: makeSiteSettings.robots?.index === false ? { follow: false, index: false } : undefined,
   icons: {
-    icon: favicon ? [{ url: favicon }, { url: `${basePath}/icons/icon-192.png`, sizes: '192x192', type: 'image/png' }] : undefined,
+    // Browser tab: just the logo mark, no square background.
+    icon: favicon
+      ? [
+          { url: favicon, type: 'image/svg+xml' },
+          { url: `${basePath}/icons/favicon-48.png`, sizes: '48x48', type: 'image/png' },
+        ]
+      : undefined,
     apple: [{ url: `${basePath}/icons/apple-touch-icon.png`, sizes: '180x180' }],
   },
   // App version: the same site, installable on phones and computers (Progressive Web App).
   manifest: `${basePath}/manifest.webmanifest`,
-  applicationName: 'keystone',
-  appleWebApp: { capable: true, title: 'keystone', statusBarStyle: 'default' },
+  applicationName: 'Keystone',
+  appleWebApp: { capable: true, title: 'Keystone', statusBarStyle: 'default' },
   referrer: 'no-referrer',
   formatDetection: { telephone: false },
   openGraph: {

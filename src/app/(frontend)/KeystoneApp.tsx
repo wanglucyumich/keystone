@@ -73,7 +73,7 @@ export default function App() {
       // First visit: suggest the browser's language when Keystone supports it.
       const browser = navigator.language?.toLowerCase() ?? 'en'
       const match = languages.find(
-        (item) => item.code !== 'asl' && browser.startsWith(item.bcp47.split('-')[0].toLowerCase()),
+        (item) => browser.startsWith(item.bcp47.split('-')[0].toLowerCase()),
       )
       if (match) setLanguage(match.code)
     }
@@ -261,7 +261,7 @@ function Shell({
   }
 
   return (
-    <div className={`app ${tourStep !== null ? 'tour-active' : ''} ${language === 'asl' ? 'asl-access-mode' : ''}`} dir={dir}>
+    <div className={`app ${tourStep !== null ? 'tour-active' : ''}`} dir={dir}>
       <a className="skip-link" href="#main-content">
         {t('Skip to main content')}
       </a>
@@ -336,17 +336,6 @@ function Shell({
       </nav>
 
       <main className="app-main" id="main-content" tabIndex={-1}>
-        {language === 'asl' && (
-          <div className="asl-mode-banner">
-            <Icon name="person" size={17} />
-            <span>
-              <strong>{t('ASL access mode')}</strong>{' '}
-              {t(
-                'Keystone shows clear written English and links to relay services. It does not produce sign language. Use a qualified interpreter for medical conversations.',
-              )}
-            </span>
-          </div>
-        )}
         {machineStatus === 'unavailable' && (
           <div className="machine-banner" role="status">
             <Icon name="globe" size={16} />

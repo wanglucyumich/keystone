@@ -103,13 +103,9 @@ export const languages: Language[] = [
   },
   { code: 'bn', short: 'BN', native: 'বাংলা', english: 'Bengali', google: 'bn', bcp47: 'bn-BD' },
   { code: 'ja', short: 'JA', native: '日本語', english: 'Japanese', google: 'ja', bcp47: 'ja-JP' },
-  {
-    code: 'asl',
-    short: 'ASL',
-    native: 'American Sign Language',
-    english: 'English interface with ASL access support',
-    bcp47: 'en-US',
-  },
+  // ASL access mode is paused while its layout is redesigned. To bring it back, add:
+  // { code: 'asl', short: 'ASL', native: 'American Sign Language',
+  //   english: 'English interface with ASL access support', bcp47: 'en-US' },
 ]
 
 export const writtenLanguages = languages.filter(

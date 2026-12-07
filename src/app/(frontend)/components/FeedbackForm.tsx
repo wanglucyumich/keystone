@@ -4,7 +4,7 @@ import { useId, useState } from 'react'
 import { languages } from '@/lib/languages'
 import { findIdentifiers } from '@/lib/phi-detect'
 import { operator } from '@/config/operator'
-import { useI18n } from '../i18n/I18nProvider'
+import { useI18n, useLanguageName } from '../i18n/I18nProvider'
 import { msg } from '../i18n/msg'
 import { Icon } from './Icon'
 
@@ -25,6 +25,7 @@ const topics = [
 
 export function FeedbackForm() {
   const { t } = useI18n()
+  const languageName = useLanguageName()
   const id = useId()
   const [topic, setTopic] = useState('')
   const [language, setLanguage] = useState('')
@@ -33,12 +34,12 @@ export function FeedbackForm() {
   const [status, setStatus] = useState<'idle' | 'sent' | 'copied' | 'missing'>('idle')
 
   const hasPersonalDetails = findIdentifiers(message).some((match) => match.kind !== 'email')
-  const languageName = languages.find((item) => item.code === language)?.english ?? ''
+  const languageEnglishName = languages.find((item) => item.code === language)?.english ?? ''
 
   const compose = () =>
     [
       `Topic: ${topic || 'Not chosen'}`,
-      `Language: ${languageName || 'Not chosen'}`,
+      `Language: ${languageEnglishName || 'Not chosen'}`,
       '',
       message.trim(),
       '',
@@ -98,7 +99,7 @@ export function FeedbackForm() {
           <option value="">{t('Choose a language')}</option>
           {languages.map((item) => (
             <option key={item.code} value={item.code}>
-              {item.native === item.english ? item.native : `${item.native} — ${item.english}`}
+              {languageName(item.code) === item.native ? item.native : `${item.native} — ${languageName(item.code)}`}
             </option>
           ))}
         </select>

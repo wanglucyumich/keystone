@@ -5270,3 +5270,100 @@ html.contrast-high .text-link {
 .onboarding-header-actions .onboarding-emergency:hover {
   background: #8f3232;
 }
+/* Emergency popup: three tabs, facts, drawings */
+.em-tabs.count-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.em-tabs button span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.em-age.count-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.em-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.em-facts > div {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.em-facts dt {
+  margin-bottom: 2px;
+  color: var(--blue);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.em-facts dd {
+  margin: 0;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.em-figure {
+  margin: 4px 0 2px;
+  display: grid;
+  gap: 8px;
+}
+.cpr-art {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  background: #f3f8f9;
+  font-family: var(--font-sans);
+}
+.em-figure figcaption ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: art;
+  display: grid;
+  gap: 6px;
+}
+.em-figure figcaption li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  counter-increment: art;
+}
+.em-figure figcaption li::before {
+  content: counter(art);
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #b33a3a;
+  font-size: 12px;
+  font-weight: 700;
+}
+.em-step {
+  background: var(--sky);
+}
+@media (max-width: 560px) {
+  .em-tabs button {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 54px;
+    font-size: 13px;
+  }
+  .em-facts dd {
+    font-size: 13px;
+  }
+}

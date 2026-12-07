@@ -5,7 +5,7 @@ import { operator, operatorDetailsMissing } from '@/config/operator'
 import { FeedbackForm } from '../components/FeedbackForm'
 import { Icon } from '../components/Icon'
 import { ExternalLink, PageHeader } from '../components/PageHeader'
-import { useI18n } from '../i18n/I18nProvider'
+import { useFormatDate, useI18n } from '../i18n/I18nProvider'
 import type { Page } from './types'
 
 function LegalShell({
@@ -20,13 +20,14 @@ function LegalShell({
   children: ReactNode
 }) {
   const { t, language } = useI18n()
+  const formatDate = useFormatDate()
   return (
     <article className="legal-page">
       <PageHeader eyebrow={eyebrow} title={title} description={summary} />
       <p className="legal-meta">
-        {t('Effective date:')} <span translate="no">{operator.effectiveDate}</span>
+        {t('Effective date:')} <span>{formatDate(operator.effectiveDate)}</span>
       </p>
-      {language !== 'en' && language !== 'asl' && (
+      {language !== 'en' && (
         <p className="legal-translation-note" role="note">
           <Icon name="globe" size={16} />
           {t(
@@ -35,10 +36,9 @@ function LegalShell({
         </p>
       )}
       {operatorDetailsMissing && (
-        <p className="setup-notice" role="note" lang="en">
+        <p className="setup-notice" role="note">
           <Icon name="warning" size={16} />
-          Setup needed before launch: the app owner must add their name and contact email
-          (NEXT_PUBLIC_OPERATOR_NAME and NEXT_PUBLIC_CONTACT_EMAIL).
+          {t('Some contact details on this page are still being set up.')}
         </p>
       )}
       <div className="legal-body">{children}</div>
@@ -450,7 +450,6 @@ export function AccessibilityPage({ go }: { go: (page: Page) => void }) {
           <li>{t('Full keyboard use, visible focus, and labels for screen readers.')}</li>
           <li>{t('Reduced motion when your device asks for it.')}</li>
           <li>{t('Plain-language explanations and read-aloud where your device has a voice for the language.')}</li>
-          <li>{t('ASL access mode, with clear written English and links to relay services.')}</li>
         </ul>
         <button className="text-link" onClick={() => go('settings')} type="button">
           {t('Open accessibility settings')}
@@ -539,7 +538,7 @@ export function LanguageHelpPage() {
         <h2>{t('Language help in Keystone')}</h2>
         <p>
           {t(
-            'Keystone is free to use in 15 written languages, translates medical instructions into each of them, and offers an ASL access mode. Interface text marked as translated automatically may contain mistakes.',
+            'Keystone is free to use in 15 languages and translates medical instructions into each of them. Translations may contain mistakes, so check important details with your care team.',
           )}
         </p>
       </section>
