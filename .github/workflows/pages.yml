@@ -27,7 +27,16 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: node scripts/build-static.mjs
+      - name: Build the static site
+        run: node scripts/build-static.mjs
+        env:
+          # Optional: set these under Settings → Secrets and variables → Actions → Variables.
+          # They are public details shown on the legal pages and used by the feedback form.
+          NEXT_PUBLIC_OPERATOR_NAME: ${{ vars.OPERATOR_NAME }}
+          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          NEXT_PUBLIC_MAILING_ADDRESS: ${{ vars.MAILING_ADDRESS }}
+          NEXT_PUBLIC_GOVERNING_STATE: ${{ vars.GOVERNING_STATE }}
+          NEXT_PUBLIC_FEEDBACK_FORM_URL: ${{ vars.FEEDBACK_FORM_URL }}
       - name: Publish to the gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:

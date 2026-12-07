@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getLanguage, isLanguageCode, languages, type LanguageCode } from '@/lib/languages'
 import { deleteAllKeystoneData, readStored, writeStored } from '@/lib/storage'
-import { EmergencyModal } from './components/EmergencyModal'
+import { EmergencyModal, type EmergencyView } from './components/EmergencyModal'
 import { Brand, Icon, type IconName } from './components/Icon'
 import { Tour, tourStops } from './components/Tour'
 import { I18nProvider, useI18n } from './i18n/I18nProvider'
@@ -62,6 +62,9 @@ export default function App() {
   const [priority, setPriority] = useState<Page>('translate')
   const [page, setPage] = useState<Page>('home')
   const [preferences, setPreferences] = useState<Preferences>({ largeText: false, highContrast: false })
+  // The emergency popup works everywhere, including during the welcome steps.
+  // #/cpr opens it straight to the CPR guide (also an app shortcut).
+  const [emergency, setEmergency] = useState<EmergencyView | null>(null)
 
   useEffect(() => {
     const savedLanguage = readStored('language')
@@ -82,9 +85,13 @@ export default function App() {
       highContrast: readStored('high-contrast') === 'true',
     })
     setPage(pageFromHash() ?? 'home')
+    if (window.location.hash === '#/cpr') setEmergency('cpr')
     setHydrated(true)
 
-    const onHashChange = () => setPage(pageFromHash() ?? 'home')
+    const onHashChange = () => {
+      if (window.location.hash === '#/cpr') setEmergency('cpr')
+      setPage(pageFromHash() ?? 'home')
+    }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
@@ -141,6 +148,7 @@ export default function App() {
         <Onboarding
           onLanguage={changeLanguage}
           openLegal={go}
+          openEmergency={() => setEmergency('numbers')}
           onComplete={(nextPriority: Page, answers: OnboardingAnswers) => {
             setPriority(nextPriority)
             setOnboarded(true)
@@ -161,6 +169,16 @@ export default function App() {
           preferences={preferences}
           setPreference={setPreference}
           onDeleteAll={deleteAll}
+          openEmergency={(view: EmergencyView = 'numbers') => setEmergency(view)}
+        />
+      )}
+      {emergency && (
+        <EmergencyModal
+          initialView={emergency}
+          onClose={() => {
+            setEmergency(null)
+            if (window.location.hash === '#/cpr') window.history.replaceState(null, '', window.location.pathname)
+          }}
         />
       )}
     </I18nProvider>
@@ -176,6 +194,7 @@ function Shell({
   preferences,
   setPreference,
   onDeleteAll,
+  openEmergency,
 }: {
   page: Page
   go: (page: Page) => void
@@ -185,10 +204,10 @@ function Shell({
   preferences: Preferences
   setPreference: (key: keyof Preferences, value: boolean) => void
   onDeleteAll: () => void
+  openEmergency: (view?: EmergencyView) => void
 }) {
   const { t, language, dir, machineStatus } = useI18n()
   const activeNav = navPageFor(page)
-  const [emergencyOpen, setEmergencyOpen] = useState(false)
   const [tourStep, setTourStep] = useState<number | null>(null)
 
   useEffect(() => {
@@ -269,7 +288,7 @@ function Shell({
           <button
             aria-label={t('Emergency help')}
             className="emergency-button"
-            onClick={() => setEmergencyOpen(true)}
+            onClick={() => openEmergency()}
             type="button"
           >
             <Icon name="phone" size={16} />
@@ -288,7 +307,7 @@ function Shell({
           <button
             aria-label={t('Emergency help')}
             className="mobile-emergency-button"
-            onClick={() => setEmergencyOpen(true)}
+            onClick={() => openEmergency()}
             type="button"
           >
             <Icon name="phone" size={17} />
@@ -365,6 +384,9 @@ function Shell({
             <button onClick={() => go('language-help')} type="button">
               {t('Language help')}
             </button>
+            <button onClick={() => openEmergency('cpr')} type="button">
+              {t('CPR guide')}
+            </button>
             <button
               onClick={() => {
                 go('settings')
@@ -392,7 +414,6 @@ function Shell({
           next={() => moveTour(Math.min(tourStops.length - 1, tourStep + 1))}
         />
       )}
-      {emergencyOpen && <EmergencyModal onClose={() => setEmergencyOpen(false)} />}
     </div>
   )
 }

@@ -135,9 +135,26 @@ export function HomePage({ go, priority }: { go: (page: Page) => void; priority:
                 )}
               </small>
             </div>
-            <button onClick={() => go('language-help')} type="button">
-              {t('Learn more')}
-            </button>
+            <div className="recent-item-actions">
+              <button onClick={() => go('language-help')} type="button">
+                {t('Learn more')}
+              </button>
+              <button
+                onClick={() => {
+                  go('language-help')
+                  window.setTimeout(
+                    () =>
+                      document
+                        .getElementById('language-feedback')
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+                    350,
+                  )
+                }}
+                type="button"
+              >
+                {t('Share feedback')}
+              </button>
+            </div>
           </div>
         </div>
         <aside className="recommend-card">

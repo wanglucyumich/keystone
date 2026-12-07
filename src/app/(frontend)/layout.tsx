@@ -11,7 +11,7 @@ import '@fontsource-variable/noto-sans-devanagari'
 import '@fontsource-variable/noto-sans-bengali'
 import './styles.css'
 
-const defaultTitle = 'Keystone — Healthcare that puts people first'
+const defaultTitle = 'keystone'
 const title = makeSiteSettings.title ?? defaultTitle
 const description =
   makeSiteSettings.description ??
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
   },
   // App version: the same site, installable on phones and computers (Progressive Web App).
   manifest: `${basePath}/manifest.webmanifest`,
-  applicationName: 'Keystone',
-  appleWebApp: { capable: true, title: 'Keystone', statusBarStyle: 'default' },
+  applicationName: 'keystone',
+  appleWebApp: { capable: true, title: 'keystone', statusBarStyle: 'default' },
   referrer: 'no-referrer',
   formatDetection: { telephone: false },
   openGraph: {

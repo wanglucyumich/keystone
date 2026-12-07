@@ -42,10 +42,12 @@ export function Onboarding({
   onLanguage,
   onComplete,
   openLegal,
+  openEmergency,
 }: {
   onLanguage: (language: LanguageCode) => void
   onComplete: (priority: Page, answers: OnboardingAnswers) => void
   openLegal: (page: Page) => void
+  openEmergency: () => void
 }) {
   const { t, language, dir } = useI18n()
   const [step, setStepState] = useState(rememberedStep)
@@ -74,9 +76,20 @@ export function Onboarding({
     <div className="onboarding-shell" dir={dir}>
       <header className="onboarding-header">
         <Brand tagline={t('Healthcare that puts people first.')} />
-        <span aria-label={`${t('Step')} ${step + 1} ${t('of')} ${totalSteps}`}>
-          {step + 1} / {totalSteps}
-        </span>
+        <div className="onboarding-header-actions">
+          <button
+            aria-label={t('Emergency help')}
+            className="mobile-emergency-button onboarding-emergency"
+            onClick={openEmergency}
+            type="button"
+          >
+            <Icon name="phone" size={16} />
+            <span>911</span>
+          </button>
+          <span aria-label={`${t('Step')} ${step + 1} ${t('of')} ${totalSteps}`}>
+            {step + 1} / {totalSteps}
+          </span>
+        </div>
       </header>
       <main className="onboarding-main" id="main-content" tabIndex={-1}>
         {step === 0 && (

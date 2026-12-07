@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { operator, operatorDetailsMissing } from '@/config/operator'
+import { FeedbackForm } from '../components/FeedbackForm'
 import { Icon } from '../components/Icon'
 import { ExternalLink, PageHeader } from '../components/PageHeader'
 import { useI18n } from '../i18n/I18nProvider'
@@ -541,6 +542,15 @@ export function LanguageHelpPage() {
             'Keystone is free to use in 15 written languages, translates medical instructions into each of them, and offers an ASL access mode. Interface text marked as translated automatically may contain mistakes.',
           )}
         </p>
+      </section>
+      <section className="feedback-section" id="language-feedback">
+        <h2>{t('Tell us how it went')}</h2>
+        <p>
+          {t(
+            'Did you get the language help you needed? Your feedback helps us improve Keystone and see where people are not getting interpreters. To make an official complaint, use the steps below.',
+          )}
+        </p>
+        <FeedbackForm />
       </section>
       <section>
         <h2>{t('If you were denied language help')}</h2>
