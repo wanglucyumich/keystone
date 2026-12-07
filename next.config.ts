@@ -33,6 +33,9 @@ const contentSecurityPolicy = [
   `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
   "media-src 'self'",
   "object-src 'none'",
+  // The installable app: its service worker and manifest come from this site only.
+  "worker-src 'self'",
+  "manifest-src 'self'",
   "base-uri 'self'",
   "form-action 'self'",
   // Allow Figma's editor to show the preview; block every other site from framing the app.

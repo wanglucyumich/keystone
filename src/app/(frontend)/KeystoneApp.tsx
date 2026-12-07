@@ -17,18 +17,32 @@ import {
   TermsPage,
 } from './pages/LegalPages'
 import { Onboarding, type OnboardingAnswers } from './pages/Onboarding'
+import { CoveragePage, GuidePage } from './pages/GuidePages'
+import { getGuide, guideCategories } from './pages/guides'
 import { FinancialPage, FindCarePage, PrescriptionsPage } from './pages/ResourcePages'
 import { SettingsPage } from './pages/SettingsPage'
 import { TranslationPage } from './pages/TranslationPage'
-import { isPage, legalPages, type Page } from './pages/types'
+import { guideIdFromPage, isPage, legalPages, type Page } from './pages/types'
+import { useServiceWorker } from './components/InstallApp'
 
-const navItems: { page: Page; label: string; icon: IconName }[] = [
+const navItems: { page: Page; label: string; short?: string; icon: IconName }[] = [
   { page: 'home', label: msg('Home'), icon: 'home' },
   { page: 'translate', label: msg('Translate'), icon: 'translate' },
   { page: 'care', label: msg('Find Care'), icon: 'care' },
-  { page: 'financial', label: msg('Paying for Care'), icon: 'insurance' },
+  { page: 'coverage', label: msg('Health Insurance'), short: msg('Insurance'), icon: 'insurance' },
+  { page: 'financial', label: msg('Paying for Care'), short: msg('Costs'), icon: 'bill' },
   { page: 'settings', label: msg('Settings'), icon: 'settings' },
 ]
+
+/** Which navigation item to highlight. Guide pages light up their section. */
+function navPageFor(page: Page): Page {
+  const guideId = guideIdFromPage(page)
+  if (guideId) {
+    const guide = getGuide(guideId)
+    return guide ? guideCategories[guide.category].page : page
+  }
+  return page === 'prescriptions' ? 'financial' : page
+}
 
 function pageFromHash(): Page | null {
   const value = window.location.hash.replace(/^#\/?/, '')
@@ -41,6 +55,7 @@ type Preferences = {
 }
 
 export default function App() {
+  useServiceWorker()
   const [hydrated, setHydrated] = useState(false)
   const [language, setLanguage] = useState<LanguageCode>('en')
   const [onboarded, setOnboarded] = useState(false)
@@ -172,6 +187,7 @@ function Shell({
   onDeleteAll: () => void
 }) {
   const { t, language, dir, machineStatus } = useI18n()
+  const activeNav = navPageFor(page)
   const [emergencyOpen, setEmergencyOpen] = useState(false)
   const [tourStep, setTourStep] = useState<number | null>(null)
 
@@ -237,8 +253,8 @@ function Shell({
         <nav aria-label={t('Primary navigation')}>
           {navItems.map((item) => (
             <button
-              aria-current={page === item.page ? 'page' : undefined}
-              className={page === item.page ? 'active' : ''}
+              aria-current={activeNav === item.page ? 'page' : undefined}
+              className={activeNav === item.page ? 'active' : ''}
               data-tour={item.page}
               onClick={() => go(item.page)}
               type="button"
@@ -287,15 +303,15 @@ function Shell({
       <nav className="mobile-tabs" aria-label={t('Mobile navigation')}>
         {navItems.map((item) => (
           <button
-            aria-current={page === item.page ? 'page' : undefined}
-            className={page === item.page ? 'active' : ''}
+            aria-current={activeNav === item.page ? 'page' : undefined}
+            className={activeNav === item.page ? 'active' : ''}
             data-tour={item.page}
             onClick={() => go(item.page)}
             type="button"
             key={item.page}
           >
             <Icon name={item.icon} size={19} />
-            <span>{t(item.label)}</span>
+            <span>{t(item.short ?? item.label)}</span>
           </button>
         ))}
       </nav>
@@ -349,10 +365,19 @@ function Shell({
             <button onClick={() => go('language-help')} type="button">
               {t('Language help')}
             </button>
+            <button
+              onClick={() => {
+                go('settings')
+                window.setTimeout(
+                  () => document.getElementById('install-app')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+                  350,
+                )
+              }}
+              type="button"
+            >
+              {t('Get the app')}
+            </button>
           </nav>
-          <p className="us-notice">
-            <Icon name="globe" size={16} /> {t("Keystone is here to help people in the United States, so the phone numbers, programs and laws you'll find here are for the U.S.")}
-          </p>
           <p>
             {t('Keystone is not a medical provider and does not give medical advice. In an emergency, call 911.')}
           </p>
@@ -396,10 +421,12 @@ function PageContent({
       return <TranslationPage go={go} />
     case 'care':
       return <FindCarePage go={go} />
+    case 'coverage':
+      return <CoveragePage go={go} />
     case 'financial':
       return <FinancialPage go={go} />
     case 'prescriptions':
-      return <PrescriptionsPage />
+      return <PrescriptionsPage go={go} />
     case 'settings':
       return (
         <SettingsPage
@@ -423,8 +450,11 @@ function PageContent({
       return <AccessibilityPage go={go} />
     case 'language-help':
       return <LanguageHelpPage />
-    default:
+    default: {
+      const guideId = guideIdFromPage(page)
+      if (guideId) return <GuidePage id={guideId} go={go} />
       return <HomePage go={go} priority={priority} />
+    }
   }
 }
 

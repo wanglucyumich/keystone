@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Keystone — Healthcare that puts people first",
+  "short_name": "Keystone",
+  "description": "Understand medical instructions in your language, find affordable care, and get help paying for it.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7fafb",
+  "theme_color": "#f7fafb",
+  "lang": "en",
+  "dir": "auto",
+  "categories": ["health", "medical"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Translate instructions", "short_name": "Translate", "url": "./#/translate" },
+    { "name": "Health Insurance", "short_name": "Insurance", "url": "./#/coverage" },
+    { "name": "Paying for Care", "short_name": "Costs", "url": "./#/financial" },
+    { "name": "Find Care", "short_name": "Find Care", "url": "./#/care" }
+  ]
+}

@@ -312,6 +312,9 @@ export function TermsPage() {
         'Keystone helps you understand health information. It does not replace your doctor, pharmacist, interpreter, or emergency services.',
       )}
     >
+      <p className="us-notice legal-us-notice">
+        <Icon name="globe" size={16} /> {t("Keystone is here to help people in the United States, so the phone numbers, programs and laws you'll find here are for the U.S.")}
+      </p>
       <section>
         <h2>{t('1. Agreement')}</h2>
         <p>

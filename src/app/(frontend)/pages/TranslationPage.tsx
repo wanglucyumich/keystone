@@ -10,7 +10,8 @@ import {
 } from '@/lib/languages'
 import { findIdentifiers, removeIdentifiers, type IdentifierMatch } from '@/lib/phi-detect'
 import { readStored, writeStored } from '@/lib/storage'
-import type { TranslateResponse } from '../keystone-api/translate/route'
+import type { TranslateResponse } from '@/lib/translate-types'
+import { sentencesFrom, simplifyEnglish } from '@/lib/medical-translation'
 import { Icon } from '../components/Icon'
 import { PageHeader } from '../components/PageHeader'
 import { useDialog } from '../components/useDialog'
@@ -166,6 +167,25 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
     setError(null)
     setResult(null)
     try {
+      // The static copy of Keystone (GitHub Pages) has no server, so plain English runs
+      // in the browser and other languages are not available there.
+      if (process.env.NEXT_PUBLIC_STATIC_SITE === 'true') {
+        if (target !== 'en') {
+          setError('not_configured')
+          return
+        }
+        const original = sentencesFrom(body)
+        const plain = original.map(simplifyEnglish)
+        setResult({
+          original,
+          detectedLanguage: 'en',
+          plainEnglish: plain,
+          translated: plain,
+          targetLanguage: 'en',
+          numbersVerified: true,
+        })
+        return
+      }
       const response = await fetch('/keystone-api/translate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

@@ -5,3 +5,8 @@ node_modules/
 *.tsbuildinfo
 AGENTS.md
 .figma/entity_refs.json
+
+# Static GitHub Pages build
+/out-static
+/.static-build
+node_modules

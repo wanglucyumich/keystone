@@ -1,7 +1,12 @@
+import { guideIds, isGuideId, type GuideId } from './guide-ids'
+
+export type GuidePage = `guide/${GuideId}`
+
 export type Page =
   | 'home'
   | 'translate'
   | 'care'
+  | 'coverage'
   | 'financial'
   | 'prescriptions'
   | 'settings'
@@ -10,11 +15,13 @@ export type Page =
   | 'terms'
   | 'accessibility'
   | 'language-help'
+  | GuidePage
 
 export const pages: Page[] = [
   'home',
   'translate',
   'care',
+  'coverage',
   'financial',
   'prescriptions',
   'settings',
@@ -23,6 +30,7 @@ export const pages: Page[] = [
   'terms',
   'accessibility',
   'language-help',
+  ...guideIds.map((id) => `guide/${id}` as const),
 ]
 
 /** Pages anyone can open, including before finishing the welcome steps. */
@@ -30,4 +38,15 @@ export const legalPages: Page[] = ['privacy', 'health-data', 'terms', 'accessibi
 
 export function isPage(value: string): value is Page {
   return (pages as string[]).includes(value)
+}
+
+export function guidePage(id: GuideId): GuidePage {
+  return `guide/${id}`
+}
+
+/** The guide shown on a page, if it is a guide page. */
+export function guideIdFromPage(page: Page): GuideId | null {
+  if (!page.startsWith('guide/')) return null
+  const id = page.slice('guide/'.length)
+  return isGuideId(id) ? id : null
 }

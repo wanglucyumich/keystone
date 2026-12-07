@@ -16,7 +16,9 @@ const title = makeSiteSettings.title ?? defaultTitle
 const description =
   makeSiteSettings.description ??
   'Understand medical instructions in your language, find affordable care, and get help paying for it.'
-const favicon = makeSiteSettings.icons?.icon ?? '/favicon.svg'
+// Set when the site is served from a sub-folder (the GitHub Pages demo uses /keystone).
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+const favicon = makeSiteSettings.icons?.icon ?? `${basePath}/favicon.svg`
 const socialImage = makeSiteSettings.openGraph?.image
 
 export const metadata: Metadata = {
@@ -24,7 +26,14 @@ export const metadata: Metadata = {
   title,
   description,
   robots: makeSiteSettings.robots?.index === false ? { follow: false, index: false } : undefined,
-  icons: favicon ? { icon: favicon } : undefined,
+  icons: {
+    icon: favicon ? [{ url: favicon }, { url: `${basePath}/icons/icon-192.png`, sizes: '192x192', type: 'image/png' }] : undefined,
+    apple: [{ url: `${basePath}/icons/apple-touch-icon.png`, sizes: '180x180' }],
+  },
+  // App version: the same site, installable on phones and computers (Progressive Web App).
+  manifest: `${basePath}/manifest.webmanifest`,
+  applicationName: 'Keystone',
+  appleWebApp: { capable: true, title: 'Keystone', statusBarStyle: 'default' },
   referrer: 'no-referrer',
   formatDetection: { telephone: false },
   openGraph: {
@@ -43,7 +52,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#102c3b',
+  themeColor: '#f7fafb',
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

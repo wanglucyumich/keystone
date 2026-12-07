@@ -13,7 +13,8 @@
     "test:logic": "node --experimental-strip-types scripts/test-logic.ts",
     "generate:importmap": "NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "NODE_OPTIONS=--no-deprecation payload generate:types",
-    "payload": "NODE_OPTIONS=--no-deprecation payload"
+    "payload": "NODE_OPTIONS=--no-deprecation payload",
+    "build:static": "node scripts/build-static.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",

@@ -1,10 +1,10 @@
 'use client'
 
-import { Icon, type IconName } from '../components/Icon'
+import { Icon } from '../components/Icon'
 import { ExternalLink, PageHeader } from '../components/PageHeader'
 import { useI18n } from '../i18n/I18nProvider'
-import { msg } from '../i18n/msg'
-import type { Page } from './types'
+import { CostShortcuts, GuideList } from './GuidePages'
+import { guidePage, type Page } from './types'
 
 export const externalResources = {
   medicaid: 'https://www.medicaid.gov/',
@@ -88,6 +88,28 @@ export function FindCarePage({ go }: { go: (page: Page) => void }) {
             </div>
             <Icon name="arrow" />
           </a>
+          <button onClick={() => go(guidePage('free-clinics'))} type="button">
+            <span className="resource-symbol">
+              <Icon name="heart" />
+            </span>
+            <div>
+              <h3>{t('Free and charitable clinics')}</h3>
+              <p>{t('Volunteer-run clinics that give care at little or no cost, often for people without insurance.')}</p>
+              <small>{t('See how to find one')}</small>
+            </div>
+            <Icon name="arrow" />
+          </button>
+          <button onClick={() => go('coverage')} type="button">
+            <span className="resource-symbol">
+              <Icon name="document" />
+            </span>
+            <div>
+              <h3>{t('Get health insurance')}</h3>
+              <p>{t('Step-by-step help applying for Medicaid, CHIP, Medicare and Marketplace plans.')}</p>
+              <small>{t('See insurance guides')}</small>
+            </div>
+            <Icon name="arrow" />
+          </button>
           <button onClick={() => go('financial')} type="button">
             <span className="resource-symbol">
               <Icon name="insurance" />
@@ -116,99 +138,6 @@ export function FindCarePage({ go }: { go: (page: Page) => void }) {
   )
 }
 
-type GuideCard = {
-  icon: IconName
-  title: string
-  text: string
-  steps: string[]
-  prepare?: string[]
-  note?: string
-  link: string
-  label: string
-}
-
-const financialCards: GuideCard[] = [
-  {
-    icon: 'insurance',
-    title: msg('Apply for Medicaid or CHIP'),
-    text: msg(
-      'These programs provide free or low-cost health coverage for some adults, children, pregnant people, older adults, and people with disabilities. Your state makes the eligibility decision.',
-    ),
-    steps: [
-      msg('Go to the official Medicaid website and choose your state.'),
-      msg('Gather the information you already have. Use the checklist below as a guide.'),
-      msg('Apply online, by phone, by mail, or in person. Save your confirmation number and copies.'),
-    ],
-    prepare: [
-      msg('Names and birth dates for people applying'),
-      msg('Home and mailing address'),
-      msg('Income information, such as recent pay stubs'),
-      msg('Social Security or immigration documents, if the application asks for them'),
-      msg('Current insurance information, if you have coverage'),
-    ],
-    note: msg(
-      'Requirements vary by state. If you are missing something, contact your state Medicaid office instead of giving up.',
-    ),
-    link: externalResources.medicaid,
-    label: msg('Start at Medicaid.gov'),
-  },
-  {
-    icon: 'care',
-    title: msg('Find lower-cost community care'),
-    text: msg(
-      'Community health centers provide medical, dental, and mental healthcare. Many adjust prices based on what a patient can afford.',
-    ),
-    steps: [
-      msg('Search the official directory using your ZIP code or city.'),
-      msg('Call the clinic and ask what the visit may cost based on your income.'),
-      msg(
-        'Ask what to bring. If you do not have insurance or identification, tell the clinic when you call.',
-      ),
-    ],
-    link: externalResources.centers,
-    label: msg('Find a health center'),
-  },
-  {
-    icon: 'heart',
-    title: msg('Ask a hospital to reduce a bill'),
-    text: msg(
-      'Many nonprofit hospitals offer financial help that may reduce or forgive bills for people who qualify.',
-    ),
-    steps: [
-      msg('Call the hospital billing office and ask for its “financial assistance” application.'),
-      msg(
-        'Gather your bill or account number and any income or insurance documents the hospital requests.',
-      ),
-      msg(
-        'Submit the application, keep a copy, and ask whether collections can pause while it is reviewed.',
-      ),
-    ],
-    prepare: [
-      msg('Hospital bill or account number'),
-      msg('Recent income information'),
-      msg('Insurance statement or denial, if you have one'),
-      msg('Completed hospital application'),
-    ],
-    note: msg('You can ask for help even if the bill is already overdue. Approval is not guaranteed.'),
-    link: externalResources.charity,
-    label: msg('Read the official CMS guide'),
-  },
-  {
-    icon: 'bill',
-    title: msg('Understand and question a medical bill'),
-    text: msg('You can ask for a clear list of charges before paying a bill you do not understand.'),
-    steps: [
-      msg('Ask the provider for an itemized bill that lists every charge.'),
-      msg('Compare it with your insurance explanation of benefits, if you have one.'),
-      msg(
-        'Call about errors, discounts, payment plans, or your rights under federal billing protections.',
-      ),
-    ],
-    link: externalResources.bills,
-    label: msg('Explore medical bill rights'),
-  },
-]
-
 export function FinancialPage({ go }: { go: (page: Page) => void }) {
   const { t } = useI18n()
   return (
@@ -229,49 +158,13 @@ export function FinancialPage({ go }: { go: (page: Page) => void }) {
           )}
         </p>
       </div>
-      <section className="financial-grid guided-grid">
-        {financialCards.map((card) => (
-          <article className="financial-card guided-card" key={card.title}>
-            <div className="financial-card-heading">
-              <span>
-                <Icon name={card.icon} size={24} />
-              </span>
-              <div>
-                <h2>{t(card.title)}</h2>
-                <p>{t(card.text)}</p>
-              </div>
-            </div>
-            <div className="application-steps">
-              <h3>{t('What to do')}</h3>
-              <ol>
-                {card.steps.map((step) => (
-                  <li key={step}>{t(step)}</li>
-                ))}
-              </ol>
-            </div>
-            {card.prepare && (
-              <div className="prepare-list">
-                <h3>{t('What you may need')}</h3>
-                <ul>
-                  {card.prepare.map((item) => (
-                    <li key={item}>
-                      <Icon name="check" size={13} />
-                      {t(item)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {card.note && (
-              <p className="resource-note">
-                <Icon name="heart" size={14} />
-                {t(card.note)}
-              </p>
-            )}
-            <ExternalLink href={card.link}>{t(card.label)}</ExternalLink>
-          </article>
-        ))}
-      </section>
+      <CostShortcuts go={go} />
+      <GuideList
+        category="costs"
+        go={go}
+        eyebrow={t('Step-by-step guides')}
+        heading={t('Ways to lower what you pay')}
+      />
       <section className="bill-help-banner">
         <span>
           <Icon name="bill" size={26} />
@@ -292,11 +185,19 @@ export function FinancialPage({ go }: { go: (page: Page) => void }) {
         </span>
         <Icon name="arrow" />
       </button>
+      <button className="related-link" onClick={() => go('coverage')} type="button">
+        <Icon name="insurance" />
+        <span>
+          <strong>{t('Need health insurance?')}</strong>
+          <small>{t('Step-by-step guides for Medicaid, CHIP, Medicare and Marketplace plans.')}</small>
+        </span>
+        <Icon name="arrow" />
+      </button>
     </>
   )
 }
 
-export function PrescriptionsPage() {
+export function PrescriptionsPage({ go }: { go: (page: Page) => void }) {
   const { t } = useI18n()
   return (
     <>
@@ -334,34 +235,12 @@ export function PrescriptionsPage() {
           </p>
         </aside>
       </section>
-      <section className="section-block">
-        <div className="section-heading">
-          <div>
-            <p>{t('Trusted starting points')}</p>
-            <h2>{t('Medication assistance resources')}</h2>
-          </div>
-        </div>
-        <div className="financial-grid two">
-          <article className="financial-card">
-            <span>
-              <Icon name="pill" />
-            </span>
-            <h2>{t('Patient assistance programs')}</h2>
-            <p>
-              {t('Search nonprofit and manufacturer programs that may help people afford medications.')}
-            </p>
-            <ExternalLink href={externalResources.prescriptions}>{t('Visit NeedyMeds')}</ExternalLink>
-          </article>
-          <article className="financial-card">
-            <span>
-              <Icon name="insurance" />
-            </span>
-            <h2>{t('Medicare prescription help')}</h2>
-            <p>{t('Learn about Extra Help and other official programs for Medicare drug costs.')}</p>
-            <ExternalLink href={externalResources.medicareRx}>{t('Visit Medicare.gov')}</ExternalLink>
-          </article>
-        </div>
-      </section>
+      <GuideList
+        category="medicines"
+        go={go}
+        eyebrow={t('Step-by-step guides')}
+        heading={t('Ways to save on medicines')}
+      />
     </>
   )
 }

@@ -101,6 +101,11 @@ export function I18nProvider({
       return
     }
 
+    if (process.env.NEXT_PUBLIC_STATIC_SITE === 'true') {
+      // No server on the static copy, so there are no machine translations of the interface.
+      setMachineStatus('unavailable')
+      return
+    }
     setMachineStatus('loading')
     fetch(`/keystone-api/ui-strings?lang=${language}&v=${catalogVersion}`)
       .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))

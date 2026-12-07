@@ -4,6 +4,7 @@
 // response goes straight back. Nothing is written to a database, file, cache or log.
 // Errors are reported by code only, never with the submitted text.
 
+import type { TranslateResponse } from '@/lib/translate-types'
 import {
   translateSegments,
   translationConfigured,
@@ -36,19 +37,7 @@ export type TranslateErrorCode =
   | 'not_configured'
   | 'service_error'
 
-export type TranslateResponse = {
-  /** Original text split into sentences. */
-  original: string[]
-  /** Language Google detected for the original (a Google code such as "en" or "zh-CN"). */
-  detectedLanguage: string
-  /** Plain-language English version. */
-  plainEnglish: string[]
-  /** Plain-language version in the requested language. */
-  translated: string[]
-  targetLanguage: WrittenLanguageCode
-  /** True when every number in the plain-English version also appears in the translation. */
-  numbersVerified: boolean
-}
+export type { TranslateResponse } from '@/lib/translate-types'
 
 function fail(code: TranslateErrorCode, status: number, extra: Record<string, unknown> = {}) {
   return Response.json({ error: code, ...extra }, { status, headers: responseHeaders })

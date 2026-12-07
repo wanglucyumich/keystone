@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { isWrittenLanguageCode, languages, writtenLanguages, type LanguageCode } from '@/lib/languages'
 import { countStoredEntries, readStored, storedKeys, writeStored } from '@/lib/storage'
+import { InstallAppCard } from '../components/InstallApp'
 import { Icon } from '../components/Icon'
 import { PageHeader } from '../components/PageHeader'
 import { useI18n } from '../i18n/I18nProvider'
@@ -126,6 +127,8 @@ export function SettingsPage({
             </small>
           </label>
         </section>
+
+        <InstallAppCard />
 
         <section className="settings-card" aria-labelledby="accessibility-settings">
           <div className="settings-title">

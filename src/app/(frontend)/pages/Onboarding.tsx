@@ -94,9 +94,6 @@ export function Onboarding({
             <button className="primary-action" onClick={() => setStep(1)} type="button">
               {t('Get Started')} <Icon name="arrow" size={18} />
             </button>
-            <p className="us-notice">
-              <Icon name="globe" size={16} /> {t("Keystone is here to help people in the United States, so the phone numbers, programs and laws you'll find here are for the U.S.")}
-            </p>
           </section>
         )}
 
@@ -173,6 +170,12 @@ export function Onboarding({
                 {t(
                   'We do not use ads, tracking cookies, or analytics, and we never sell your information.',
                 )}
+              </li>
+              <li>
+                <span aria-hidden="true">
+                  <Icon name="globe" size={19} />
+                </span>
+                {t("Keystone is here to help people in the United States, so the phone numbers, programs and laws you'll find here are for the U.S.")}
               </li>
             </ul>
             <p className="terms-line">
