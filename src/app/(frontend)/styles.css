@@ -2752,11 +2752,7 @@ input::placeholder {
 }
 
 @media (max-width: 1000px) {
-  .sidebar:not(.collapsed) {
-    width: 204px;
-  }
   .app-main {
-    margin-left: 204px;
     padding-left: 28px;
     padding-right: 28px;
   }
@@ -3249,6 +3245,29 @@ input::placeholder {
   }
   .sidebar nav button.active {
     box-shadow: inset 0 -3px var(--teal);
+  }
+  .sidebar.nav-tight {
+    gap: 12px;
+  }
+  .sidebar.nav-tight nav button {
+    padding-left: 6px;
+    padding-right: 6px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .sidebar.nav-tight .sidebar-language {
+    width: 128px;
+  }
+  .sidebar nav.nav-compact button {
+    padding: 0 12px;
+  }
+  .sidebar nav.nav-compact button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
   .sidebar-bottom {
     margin: 0 0 0 auto;

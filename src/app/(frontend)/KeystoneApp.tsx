@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { getLanguage, isLanguageCode, languages, type LanguageCode } from '@/lib/languages'
 import { deleteAllKeystoneData, readStored, writeStored } from '@/lib/storage'
 import { EmergencyModal, type EmergencyView } from './components/EmergencyModal'
@@ -207,6 +207,36 @@ function Shell({
   openEmergency: (view?: EmergencyView) => void
 }) {
   const { t, language, dir, machineStatus } = useI18n()
+  // Long labels in some languages (Tagalog, Russian…) do not fit the top bar on smaller
+  // desktop screens. When they would overflow, show icons only (names stay as tooltips
+  // and for screen readers) instead of letting items slide under the emergency button.
+  const navRef = useRef<HTMLElement>(null)
+  const [navCompact, setNavCompact] = useState(false)
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    if (!nav) return
+    const bar = nav.parentElement ?? nav
+    const fits = () => nav.scrollWidth <= nav.clientWidth + 1
+    const measure = () => {
+      // Try full labels, then tighter spacing, then icons only.
+      bar.classList.remove('nav-tight')
+      nav.classList.remove('nav-compact')
+      let compact = false
+      if (!fits()) {
+        bar.classList.add('nav-tight')
+        if (!fits()) {
+          nav.classList.add('nav-compact')
+          compact = true
+        }
+      }
+      setNavCompact(compact)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(bar)
+    return () => observer.disconnect()
+    // t changes once a language's words have loaded, so labels are measured in that language.
+  }, [t])
   const activeNav = navPageFor(page)
   const [tourStep, setTourStep] = useState<number | null>(null)
 
@@ -269,11 +299,12 @@ function Shell({
         <div className="sidebar-head">
           <Brand label={t('About Keystone')} onClick={() => go('about')} tagline={t('Healthcare that puts people first.')} />
         </div>
-        <nav aria-label={t('Primary navigation')}>
+        <nav aria-label={t('Primary navigation')} className={navCompact ? 'nav-compact' : undefined} ref={navRef}>
           {navItems.map((item) => (
             <button
               aria-current={activeNav === item.page ? 'page' : undefined}
               className={activeNav === item.page ? 'active' : ''}
+              title={navCompact ? t(item.label) : undefined}
               data-tour={item.page}
               onClick={() => go(item.page)}
               type="button"

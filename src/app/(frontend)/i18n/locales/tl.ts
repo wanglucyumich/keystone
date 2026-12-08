@@ -3,7 +3,7 @@ import { buildDictionary, type CuratedLocale } from '../curated-keys'
 
 const locale: CuratedLocale = {
   chrome: [
-    'Home',
+    'Tahanan',
     'Isalin',
     'Maghanap ng Pangangalaga',
     'Pagbabayad sa Pangangalaga',
@@ -14,7 +14,7 @@ const locale: CuratedLocale = {
     'Patakaran sa Privacy',
     'Patakaran sa Privacy ng Datos Pangkalusugan ng Mamimili',
     'Mga Tuntunin ng Paggamit',
-    'Accessibility',
+    'Madaling Paggamit',
     'Tulong sa wika',
     'Pangangalagang pangkalusugan na inuuna ang tao.',
     'Ang Keystone ay hindi tagapagbigay ng pangangalagang medikal at hindi nagbibigay ng payong medikal. Kung may emerhensiya, tumawag sa 911.',
@@ -40,7 +40,7 @@ const locale: CuratedLocale = {
     'Maaari mo itong baguhin anumang oras.',
     'Maghanap ng wika',
     'Magpatuloy',
-    'Privacy',
+    'Pagkapribado',
     'Nananatili sa device na ito ang iyong impormasyon',
     'Gumagana ang Keystone nang walang account. Ito ang ibig sabihin nito para sa iyo.',
     'Ang iyong mga setting at sagot ay naka-save lamang sa browser na ito. Maaari mong burahin ang mga ito anumang oras sa Mga Setting.',
@@ -157,9 +157,9 @@ const locale: CuratedLocale = {
     'Alisin para sa akin',
     'Ako na ang mag-e-edit',
     'Ipadala pa rin',
-    'Email address',
+    'Address ng email',
     'Numero ng telepono',
-    'Social Security number',
+    'Numero ng Social Security',
     'Petsa (gaya ng petsa ng kapanganakan)',
     'Record o ID number',
     'Pangalan',
