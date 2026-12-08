@@ -39,35 +39,61 @@ export type TranslateErrorCode =
 
 export type { TranslateResponse } from '@/lib/translate-types'
 
-function fail(code: TranslateErrorCode, status: number, extra: Record<string, unknown> = {}) {
-  return Response.json({ error: code, ...extra }, { status, headers: responseHeaders })
+// Other sites allowed to call this endpoint, such as the GitHub Pages copy of Keystone.
+// Set TRANSLATE_ALLOWED_ORIGINS to a comma-separated list, e.g. https://name.github.io
+const allowedOrigins = (process.env.TRANSLATE_ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((value) => value.trim().replace(/\/$/, ''))
+  .filter(Boolean)
+
+function corsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get('origin')
+  if (!origin || !allowedOrigins.includes(origin)) return {}
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '600',
+    Vary: 'Origin',
+  }
+}
+
+function fail(code: TranslateErrorCode, status: number, extra: Record<string, unknown> = {}, cors: Record<string, string> = {}) {
+  return Response.json({ error: code, ...extra }, { status, headers: { ...responseHeaders, ...cors } })
+}
+
+export async function OPTIONS(request: Request) {
+  const cors = corsHeaders(request)
+  return new Response(null, { status: Object.keys(cors).length ? 204 : 403, headers: cors })
 }
 
 export async function POST(request: Request) {
-  if (!isSameOrigin(request)) return fail('forbidden', 403)
+  const cors = corsHeaders(request)
+  const allowed = isSameOrigin(request) || Object.keys(cors).length > 0
+  if (!allowed) return fail('forbidden', 403)
   if (!request.headers.get('content-type')?.includes('application/json')) {
-    return fail('bad_request', 415)
+    return fail('bad_request', 415, {}, cors)
   }
 
   const limit = rateLimit(clientKey(request), RATE_LIMIT, RATE_WINDOW_MS)
   if (!limit.allowed) {
-    return fail('rate_limited', 429, { retryAfterSeconds: limit.retryAfterSeconds })
+    return fail('rate_limited', 429, { retryAfterSeconds: limit.retryAfterSeconds }, cors)
   }
 
   let body: unknown
   try {
     body = await request.json()
   } catch {
-    return fail('bad_request', 400)
+    return fail('bad_request', 400, {}, cors)
   }
-  if (!body || typeof body !== 'object') return fail('bad_request', 400)
+  if (!body || typeof body !== 'object') return fail('bad_request', 400, {}, cors)
 
   const { text, targetLanguage, consent } = body as Record<string, unknown>
-  if (consent !== true) return fail('consent_required', 400)
+  if (consent !== true) return fail('consent_required', 400, {}, cors)
 
   const normalizedText = typeof text === 'string' ? text.trim() : ''
-  if (!normalizedText || normalizedText.length > MAX_CHARACTERS) return fail('bad_request', 400)
-  if (!isWrittenLanguageCode(targetLanguage)) return fail('bad_request', 400)
+  if (!normalizedText || normalizedText.length > MAX_CHARACTERS) return fail('bad_request', 400, {}, cors)
+  if (!isWrittenLanguageCode(targetLanguage)) return fail('bad_request', 400, {}, cors)
 
   const original = sentencesFrom(normalizedText).slice(0, 120)
   const target = getLanguage(targetLanguage).google!
@@ -83,7 +109,7 @@ export async function POST(request: Request) {
       if (!detectedLanguage.startsWith('en')) english = toEnglish.translations
     } else if (targetLanguage !== 'en') {
       // Without a translation service only the English plain-language rewrite can run.
-      return fail('not_configured', 503)
+      return fail('not_configured', 503, {}, cors)
     }
 
     // Step 2: rewrite medical shorthand and jargon in plain English.
@@ -103,15 +129,15 @@ export async function POST(request: Request) {
       targetLanguage,
       numbersVerified: numbersMatch(plainEnglish.join(' '), translated.join(' ')),
     }
-    return Response.json(payload, { headers: responseHeaders })
+    return Response.json(payload, { headers: { ...responseHeaders, ...cors } })
   } catch (error) {
-    if (error instanceof TranslationNotConfiguredError) return fail('not_configured', 503)
+    if (error instanceof TranslationNotConfiguredError) return fail('not_configured', 503, {}, cors)
     if (error instanceof TranslationServiceError) {
       // Log the status code only. Never log the request body.
       console.error(`[keystone] translation service error ${error.status}`)
-      return fail('service_error', 502)
+      return fail('service_error', 502, {}, cors)
     }
     console.error('[keystone] translation failed')
-    return fail('service_error', 500)
+    return fail('service_error', 500, {}, cors)
   }
 }

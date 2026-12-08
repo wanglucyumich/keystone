@@ -19,6 +19,8 @@ import { useI18n, useLanguageName } from '../i18n/I18nProvider'
 import { msg } from '../i18n/msg'
 import type { Page } from './types'
 
+const translateApiBase = (process.env.NEXT_PUBLIC_TRANSLATE_API_URL || '').replace(/\/$/, '')
+
 const CONSENT_VERSION = 'v1'
 const MAX_CHARACTERS = 3000
 
@@ -167,9 +169,10 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
     setError(null)
     setResult(null)
     try {
-      // The static copy of Keystone (GitHub Pages) has no server, so plain English runs
-      // in the browser and other languages are not available there.
-      if (process.env.NEXT_PUBLIC_STATIC_SITE === 'true') {
+      // The static copy of Keystone (GitHub Pages) has no server of its own. If it is
+      // pointed at the hosted Keystone (NEXT_PUBLIC_TRANSLATE_API_URL) it uses that server;
+      // otherwise plain English runs in the browser and other languages are not available.
+      if (process.env.NEXT_PUBLIC_STATIC_SITE === 'true' && !translateApiBase) {
         if (target !== 'en') {
           setError('not_configured')
           return
@@ -186,12 +189,13 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
         })
         return
       }
-      const response = await fetch('/keystone-api/translate', {
+      const response = await fetch(`${translateApiBase}/keystone-api/translate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: body, targetLanguage: target, consent: true }),
         cache: 'no-store',
-        credentials: 'same-origin',
+        credentials: translateApiBase ? 'omit' : 'same-origin',
+        referrerPolicy: 'no-referrer',
       })
       const data = (await response.json()) as TranslateResponse | { error?: ErrorCode }
       if (!response.ok || !('translated' in data)) {
