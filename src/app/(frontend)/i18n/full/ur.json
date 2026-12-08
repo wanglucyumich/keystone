@@ -75,7 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "درخواست دینا مفت ہے۔ اپنی طرف سے درخواست دینے کے لیے کبھی کسی کو پیسے نہ دیں۔",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "منظوری کی ضمانت نہیں ہے، اور منافع کمانے والے ہسپتالوں کے قواعد مختلف ہو سکتے ہیں۔",
  "Arms straight, elbows locked": "بازو سیدھے، کہنیاں سخت",
- "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "ایک EMT کے طور پر مجھ سے سب سے زیادہ پوچھا جانے والا سوال یہ تھا: ”کیا آپ کی سروس مفت ہے؟“ مجھے اکثر ایسے مریضوں کی دیکھ بھال بھی کرنی پڑتی تھی جن کی پہلی زبان انگریزی نہیں تھی، اور سمجھے نہ جانے سے انہیں بہت پریشانی ہوتی تھی۔",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "ایک EMT کے طور پر مجھ سے سب سے زیادہ پوچھا جانے والا سوال یہ تھا: ”اس پر میرا کتنا خرچ آئے گا؟“ مجھے اکثر ایسے مریضوں کی دیکھ بھال بھی کرنی پڑتی تھی جن کی پہلی زبان انگریزی نہیں تھی، اور سمجھے نہ جانے سے انہیں بہت پریشانی ہوتی تھی۔",
  "Ask a community health center": "کسی کمیونٹی ہیلتھ سینٹر سے پوچھیں",
  "Ask a hospital to lower or forgive a bill": "ہسپتال سے بل کم یا معاف کرنے کو کہیں",
  "Ask about a 90-day supply": "90 دن کی دوا کے بارے میں پوچھیں",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "آپ کے کندھے ہاتھوں کے بالکل اوپر",
  "Your Social Security benefit letter or pension statements": "آپ کا Social Security فوائد کا خط یا پنشن اسٹیٹمنٹس",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "آپ کی ریاست تنخواہ کی پرچیوں جیسا ثبوت مانگ سکتی ہے۔ خط میں دی گئی تاریخ سے پہلے بھیجیں تاکہ آپ کی درخواست بند نہ ہو۔",
- "__version": "fb92ea125d"
+ "__version": "954065494d"
 }

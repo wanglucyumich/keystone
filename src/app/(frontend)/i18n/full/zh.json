@@ -75,7 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "申请是免费的。切勿付钱请人代您申请。",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "不保证一定获批，营利性医院的规定可能不同。",
  "Arms straight, elbows locked": "手臂伸直，肘部锁定",
- "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "作为一名急救员（EMT），我最常被问到的问题是：“你们的服务免费吗？”我也经常照护母语不是英语的病人，而无法被理解让他们非常焦虑。",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "作为一名急救员（EMT），我最常被问到的问题是：“这要花我多少钱？”我也经常照护母语不是英语的病人，而无法被理解让他们非常焦虑。",
  "Ask a community health center": "向社区卫生中心咨询",
  "Ask a hospital to lower or forgive a bill": "请医院减免账单",
  "Ask about a 90-day supply": "询问 90 天用量",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "双肩正在双手上方",
  "Your Social Security benefit letter or pension statements": "社会安全福利信或养老金明细",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "州政府可能会要求证明，例如工资单。请在信中注明的日期前寄出，以免申请被关闭。",
- "__version": "fb92ea125d"
+ "__version": "954065494d"
 }

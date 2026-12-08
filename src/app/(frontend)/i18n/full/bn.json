@@ -75,7 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "আবেদন করা বিনামূল্যে। আপনার হয়ে আবেদন করার জন্য কখনো কাউকে টাকা দেবেন না।",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "অনুমোদনের নিশ্চয়তা নেই, এবং মুনাফাভিত্তিক হাসপাতালের নিয়ম ভিন্ন হতে পারে।",
  "Arms straight, elbows locked": "হাত সোজা, কনুই শক্ত করে আটকানো",
- "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "একজন EMT হিসেবে আমাকে সবচেয়ে বেশি যে প্রশ্নটি করা হতো তা হলো, “আপনাদের সেবা কি বিনামূল্যে?” আমি প্রায়ই এমন রোগীদেরও সেবা দিতাম যাদের প্রথম ভাষা ইংরেজি নয়, আর কেউ তাদের বুঝতে না পারায় তারা খুব উদ্বিগ্ন হয়ে পড়তেন।",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "একজন EMT হিসেবে আমাকে সবচেয়ে বেশি যে প্রশ্নটি করা হতো তা হলো, “এতে আমার কত খরচ হবে?” আমি প্রায়ই এমন রোগীদেরও সেবা দিতাম যাদের প্রথম ভাষা ইংরেজি নয়, আর কেউ তাদের বুঝতে না পারায় তারা খুব উদ্বিগ্ন হয়ে পড়তেন।",
  "Ask a community health center": "কোনো কমিউনিটি হেলথ সেন্টারে জিজ্ঞেস করুন",
  "Ask a hospital to lower or forgive a bill": "হাসপাতালকে বিল কমাতে বা মওকুফ করতে বলুন",
  "Ask about a 90-day supply": "৯০ দিনের ওষুধ সম্পর্কে জিজ্ঞেস করুন",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "আপনার কাঁধ হাতের ঠিক ওপরে",
  "Your Social Security benefit letter or pension statements": "আপনার Social Security সুবিধার চিঠি বা পেনশন স্টেটমেন্ট",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "আপনার রাজ্য বেতনের স্লিপের মতো প্রমাণ চাইতে পারে। আবেদন বন্ধ না হতে চিঠির তারিখের আগে পাঠান।",
- "__version": "fb92ea125d"
+ "__version": "954065494d"
 }

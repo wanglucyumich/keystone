@@ -75,7 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Подача заявления бесплатна. Никогда не платите никому за подачу заявления вместо вас.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "Одобрение не гарантировано, а у коммерческих больниц могут быть другие правила.",
  "Arms straight, elbows locked": "Руки прямые, локти зафиксированы",
- "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "За время работы фельдшером скорой помощи (EMT) чаще всего мне задавали вопрос: «Ваша услуга бесплатная?» Мне также часто приходилось помогать пациентам, для которых английский не был родным языком, и то, что их не понимают, вызывало у них сильную тревогу.",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "За время работы фельдшером скорой помощи (EMT) чаще всего мне задавали вопрос: «Сколько мне это будет стоить?» Мне также часто приходилось помогать пациентам, для которых английский не был родным языком, и то, что их не понимают, вызывало у них сильную тревогу.",
  "Ask a community health center": "Обратитесь в общественный медицинский центр",
  "Ask a hospital to lower or forgive a bill": "Попросите больницу снизить или списать счёт",
  "Ask about a 90-day supply": "Спросите о запасе на 90 дней",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "Плечи прямо над руками",
  "Your Social Security benefit letter or pension statements": "Письмо о пособии Social Security или пенсионные выписки",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Штат может запросить подтверждения, например расчётные листки. Отправьте их до даты, указанной в письме, чтобы заявление не закрыли.",
- "__version": "fb92ea125d"
+ "__version": "954065494d"
 }

@@ -75,7 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "आवेदन करना मुफ़्त है। अपनी ओर से आवेदन करने के लिए कभी किसी को पैसे न दें।",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "मंज़ूरी की गारंटी नहीं है, और मुनाफ़े वाले अस्पतालों के नियम अलग हो सकते हैं।",
  "Arms straight, elbows locked": "बाँहें सीधी, कोहनियाँ कसी हुई",
- "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "एक EMT के रूप में मुझसे सबसे ज़्यादा पूछा जाने वाला सवाल था, “क्या आपकी सेवा मुफ़्त है?” मुझे अक्सर ऐसे मरीज़ों की देखभाल भी करनी पड़ती थी जिनकी पहली भाषा अंग्रेज़ी नहीं थी, और समझे न जाने से उन्हें बहुत घबराहट होती थी।",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "एक EMT के रूप में मुझसे सबसे ज़्यादा पूछा जाने वाला सवाल था, “इसका मुझे कितना खर्च आएगा?” मुझे अक्सर ऐसे मरीज़ों की देखभाल भी करनी पड़ती थी जिनकी पहली भाषा अंग्रेज़ी नहीं थी, और समझे न जाने से उन्हें बहुत घबराहट होती थी।",
  "Ask a community health center": "किसी सामुदायिक स्वास्थ्य केंद्र से पूछें",
  "Ask a hospital to lower or forgive a bill": "अस्पताल से बिल कम या माफ़ करने को कहें",
  "Ask about a 90-day supply": "90 दिन की दवा के बारे में पूछें",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "आपके कंधे हाथों के ठीक ऊपर",
  "Your Social Security benefit letter or pension statements": "आपका Social Security लाभ पत्र या पेंशन स्टेटमेंट",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "आपका राज्य वेतन पर्चियों जैसा प्रमाण माँग सकता है। पत्र में दी तारीख से पहले भेजें ताकि आपका आवेदन बंद न हो।",
- "__version": "fb92ea125d"
+ "__version": "954065494d"
 }

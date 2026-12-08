@@ -75,7 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "신청은 무료입니다. 대신 신청해 주는 대가로 돈을 내지 마세요.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "승인이 보장되지 않으며, 영리 병원은 규정이 다를 수 있습니다.",
  "Arms straight, elbows locked": "팔은 곧게, 팔꿈치는 고정",
- "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "응급구조사(EMT)로 일하며 가장 자주 들은 질문은 “이 서비스는 무료인가요?”였습니다. 또한 영어가 모국어가 아닌 환자를 자주 돌보았는데, 말이 통하지 않는다는 것이 그분들께 큰 불안을 주었습니다.",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "응급구조사(EMT)로 일하며 가장 자주 들은 질문은 “이거 비용이 얼마나 나올까요?”였습니다. 또한 영어가 모국어가 아닌 환자를 자주 돌보았는데, 말이 통하지 않는다는 것이 그분들께 큰 불안을 주었습니다.",
  "Ask a community health center": "지역 보건소에 문의하세요",
  "Ask a hospital to lower or forgive a bill": "병원에 청구서 감면이나 탕감 요청하기",
  "Ask about a 90-day supply": "90일분 처방에 대해 물어보세요",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "어깨를 손 바로 위에",
  "Your Social Security benefit letter or pension statements": "사회보장 수당 안내서 또는 연금 명세서",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "주에서 급여 명세서 같은 증빙을 요청할 수 있습니다. 신청이 종료되지 않도록 편지에 적힌 날짜 전에 보내세요.",
- "__version": "fb92ea125d"
+ "__version": "954065494d"
 }

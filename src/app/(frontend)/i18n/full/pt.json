@@ -75,7 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Solicitar é grátis. Nunca pague ninguém para fazer a solicitação por você.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "A aprovação não é garantida, e hospitais com fins lucrativos podem ter outras regras.",
  "Arms straight, elbows locked": "Braços retos, cotovelos travados",
- "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Como socorrista (EMT), a pergunta que mais me faziam era “O seu serviço é gratuito?”. Eu também atendia com frequência pacientes cuja primeira língua não era o inglês, e não serem compreendidos lhes causava muita ansiedade.",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Como socorrista (EMT), a pergunta que mais me faziam era “Quanto isso vai me custar?”. Eu também atendia com frequência pacientes cuja primeira língua não era o inglês, e não serem compreendidos lhes causava muita ansiedade.",
  "Ask a community health center": "Pergunte em um centro de saúde comunitário",
  "Ask a hospital to lower or forgive a bill": "Peça a um hospital para reduzir ou perdoar uma conta",
  "Ask about a 90-day supply": "Pergunte sobre um suprimento de 90 dias",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "Seus ombros logo acima das mãos",
  "Your Social Security benefit letter or pension statements": "Sua carta de benefícios do Seguro Social ou extratos de aposentadoria",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Seu estado pode pedir comprovantes, como holerites. Envie antes da data da carta para que seu pedido não seja encerrado.",
- "__version": "fb92ea125d"
+ "__version": "954065494d"
 }

@@ -75,7 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Nộp đơn là miễn phí. Đừng bao giờ trả tiền cho ai để nộp đơn thay bạn.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "Không bảo đảm được chấp thuận, và bệnh viện vì lợi nhuận có thể có quy định khác.",
  "Arms straight, elbows locked": "Tay thẳng, khuỷu tay khóa chặt",
- "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Là một nhân viên cấp cứu (EMT), câu hỏi tôi được hỏi nhiều nhất là “Dịch vụ của anh có miễn phí không?” Tôi cũng thường chăm sóc những bệnh nhân không nói tiếng Anh là ngôn ngữ chính, và việc không được hiểu khiến họ rất lo lắng.",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Là một nhân viên cấp cứu (EMT), câu hỏi tôi được hỏi nhiều nhất là “Cái này sẽ tốn của tôi bao nhiêu tiền?” Tôi cũng thường chăm sóc những bệnh nhân không nói tiếng Anh là ngôn ngữ chính, và việc không được hiểu khiến họ rất lo lắng.",
  "Ask a community health center": "Hỏi trung tâm y tế cộng đồng",
  "Ask a hospital to lower or forgive a bill": "Đề nghị bệnh viện giảm hoặc xóa hóa đơn",
  "Ask about a 90-day supply": "Hỏi về lượng thuốc 90 ngày",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "Hai vai ngay trên hai bàn tay",
  "Your Social Security benefit letter or pension statements": "Thư quyền lợi An sinh Xã hội hoặc bản kê lương hưu",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Tiểu bang có thể yêu cầu giấy tờ chứng minh, như phiếu lương. Hãy gửi trước ngày ghi trong thư để đơn không bị đóng.",
- "__version": "fb92ea125d"
+ "__version": "954065494d"
 }

@@ -75,7 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "申し込みは無料です。代わりに申し込むためにお金を払ってはいけません。",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "承認は保証されません。営利病院は規則が異なる場合があります。",
  "Arms straight, elbows locked": "腕はまっすぐ、ひじは曲げない",
- "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "救急救命士（EMT）として、いちばんよく聞かれた質問は「このサービスは無料ですか？」でした。また、英語が第一言語ではない患者さんを担当することも多く、言葉が通じないことで大きな不安を感じていました。",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "救急救命士（EMT）として、いちばんよく聞かれた質問は「これはいくらかかりますか？」でした。また、英語が第一言語ではない患者さんを担当することも多く、言葉が通じないことで大きな不安を感じていました。",
  "Ask a community health center": "地域の医療センターに相談する",
  "Ask a hospital to lower or forgive a bill": "病院に請求額の減額や免除を頼む",
  "Ask about a 90-day supply": "90日分の処方について聞く",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "肩を手の真上に",
  "Your Social Security benefit letter or pension statements": "社会保障給付の通知書または年金明細",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "州から給与明細などの証明を求められることがあります。申請が打ち切られないよう、手紙に書かれた日までに送ってください。",
- "__version": "fb92ea125d"
+ "__version": "954065494d"
 }

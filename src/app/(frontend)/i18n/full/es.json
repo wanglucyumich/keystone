@@ -75,7 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Solicitar es gratis. Nunca pague a nadie para que solicite por usted.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "La aprobación no está garantizada, y los hospitales con fines de lucro pueden tener otras reglas.",
  "Arms straight, elbows locked": "Brazos rectos, codos fijos",
- "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Como técnico de emergencias médicas (EMT), la pregunta que más me hacían era «¿Su servicio es gratis?». También atendía a menudo a pacientes cuyo primer idioma no era el inglés, y no sentirse comprendidos les causaba mucha ansiedad.",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Como técnico de emergencias médicas (EMT), la pregunta que más me hacían era «¿Cuánto me va a costar esto?». También atendía a menudo a pacientes cuyo primer idioma no era el inglés, y no sentirse comprendidos les causaba mucha ansiedad.",
  "Ask a community health center": "Pregunte en un centro de salud comunitario",
  "Ask a hospital to lower or forgive a bill": "Pida a un hospital que reduzca o perdone una factura",
  "Ask about a 90-day supply": "Pregunte por un suministro de 90 días",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "Sus hombros justo encima de sus manos",
  "Your Social Security benefit letter or pension statements": "Su carta de beneficios del Seguro Social o estados de cuenta de pensión",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Su estado puede pedir pruebas, como talones de pago. Envíelas antes de la fecha de la carta para que no cierren su solicitud.",
- "__version": "fb92ea125d"
+ "__version": "954065494d"
 }

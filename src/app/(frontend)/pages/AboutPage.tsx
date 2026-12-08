@@ -378,7 +378,7 @@ export function AboutPage({ go }: { go: (page: Page) => void }) {
         <div className="about-story-grid">
           <p data-reveal>
             {t(
-              'As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.',
+              'As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.',
             )}
           </p>
           <p data-reveal>
