@@ -157,9 +157,24 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   )
 }
 
-export function Brand({ compact = false, tagline }: { compact?: boolean; tagline?: string }) {
+export function Brand({
+  compact = false,
+  tagline,
+  onClick,
+  label,
+}: {
+  compact?: boolean
+  tagline?: string
+  /** Makes the logo a button (it opens the About page). */
+  onClick?: () => void
+  label?: string
+}) {
+  const Tag = onClick ? 'button' : 'div'
   return (
-    <div className={`brand ${compact ? 'compact' : ''}`}>
+    <Tag
+      className={`brand ${compact ? 'compact' : ''} ${onClick ? 'brand-button' : ''}`}
+      {...(onClick ? { onClick, type: 'button' as const, 'aria-label': label } : {})}
+    >
       <svg className="logo-symbol" aria-hidden="true" viewBox="0 0 44 44">
         <circle className="logo-core" cx="21.5" cy="21.5" r="5.25" />
         <path
@@ -177,6 +192,6 @@ export function Brand({ compact = false, tagline }: { compact?: boolean; tagline
           {tagline && <small>{tagline}</small>}
         </div>
       )}
-    </div>
+    </Tag>
   )
 }

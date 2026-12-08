@@ -8,6 +8,7 @@ import { Brand, Icon, type IconName } from './components/Icon'
 import { Tour, tourStops } from './components/Tour'
 import { I18nProvider, useI18n } from './i18n/I18nProvider'
 import { msg } from './i18n/msg'
+import { AboutPage } from './pages/AboutPage'
 import { HomePage } from './pages/HomePage'
 import {
   AccessibilityPage,
@@ -247,7 +248,7 @@ function Shell({
           {t('Skip to main content')}
         </a>
         <header className="standalone-header">
-          <Brand tagline={t('Healthcare that puts people first.')} />
+          <Brand label={t('About Keystone')} onClick={() => go('about')} tagline={t('Healthcare that puts people first.')} />
           <button className="secondary-action" onClick={() => go('home')} type="button">
             <Icon name="arrow" size={16} /> {t('Back')}
           </button>
@@ -266,7 +267,7 @@ function Shell({
       </a>
       <aside className="sidebar">
         <div className="sidebar-head">
-          <Brand tagline={t('Healthcare that puts people first.')} />
+          <Brand label={t('About Keystone')} onClick={() => go('about')} tagline={t('Healthcare that puts people first.')} />
         </div>
         <nav aria-label={t('Primary navigation')}>
           {navItems.map((item) => (
@@ -301,7 +302,7 @@ function Shell({
       </aside>
 
       <header className="mobile-header">
-        <Brand />
+        <Brand label={t('About Keystone')} onClick={() => go('about')} />
         <div className="mobile-header-actions">
           <button
             aria-label={t('Emergency help')}
@@ -459,6 +460,8 @@ function PageContent({
       return <AccessibilityPage go={go} />
     case 'language-help':
       return <LanguageHelpPage />
+    case 'about':
+      return <AboutPage go={go} />
     default: {
       const guideId = guideIdFromPage(page)
       if (guideId) return <GuidePage id={guideId} go={go} />

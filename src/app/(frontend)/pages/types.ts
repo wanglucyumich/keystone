@@ -15,6 +15,7 @@ export type Page =
   | 'terms'
   | 'accessibility'
   | 'language-help'
+  | 'about'
   | GuidePage
 
 export const pages: Page[] = [
@@ -30,11 +31,12 @@ export const pages: Page[] = [
   'terms',
   'accessibility',
   'language-help',
+  'about',
   ...guideIds.map((id) => `guide/${id}` as const),
 ]
 
 /** Pages anyone can open, including before finishing the welcome steps. */
-export const legalPages: Page[] = ['privacy', 'health-data', 'terms', 'accessibility', 'language-help']
+export const legalPages: Page[] = ['privacy', 'health-data', 'terms', 'accessibility', 'language-help', 'about']
 
 export function isPage(value: string): value is Page {
   return (pages as string[]).includes(value)
