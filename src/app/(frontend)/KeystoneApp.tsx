@@ -148,7 +148,6 @@ export default function App() {
         <Onboarding
           onLanguage={changeLanguage}
           openLegal={go}
-          openEmergency={() => setEmergency('numbers')}
           onComplete={(nextPriority: Page, answers: OnboardingAnswers) => {
             setPriority(nextPriority)
             setOnboarded(true)

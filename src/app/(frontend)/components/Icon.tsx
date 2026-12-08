@@ -173,7 +173,7 @@ export function Brand({ compact = false, tagline }: { compact?: boolean; tagline
         <span className="sr-only">Keystone</span>
       ) : (
         <div>
-          <strong translate="no">keystone</strong>
+          <strong translate="no">Keystone</strong>
           {tagline && <small>{tagline}</small>}
         </div>
       )}

@@ -28,29 +28,27 @@ type GuideStep = {
   detail: string
   /** Captions for the numbered markers in the drawing. */
   legend?: string[]
-  cues?: string[]
   rhythm?: boolean
   breathsOnly?: boolean
 }
 
-const cprFacts: Record<Age, { label: string; value: string }[]> = {
+// The three numbers that matter most, shown above the steps. Numbers only, so they read
+// the same in every language.
+const keyNumbers: Record<Age, { label: string; value: string; sub: string }[]> = {
   adult: [
-    { label: msg('Hands'), value: msg('Two hands, center of the chest') },
-    { label: msg('How deep'), value: msg('At least 2 in (5 cm), no more than 2.4 in (6 cm)') },
-    { label: msg('How fast'), value: msg('100–120 pushes a minute') },
-    { label: msg('Breaths'), value: msg('30 pushes : 2 breaths, or pushes only') },
+    { label: msg('How deep'), value: '5–6 cm', sub: '2–2.4 in' },
+    { label: msg('How fast'), value: '100–120', sub: '/ min' },
+    { label: msg('Breaths'), value: '30 : 2', sub: '' },
   ],
   child: [
-    { label: msg('Hands'), value: msg('One hand, or two for a bigger child') },
-    { label: msg('How deep'), value: msg('About 2 in (5 cm), one third of the chest') },
-    { label: msg('How fast'), value: msg('100–120 pushes a minute') },
-    { label: msg('Breaths'), value: msg('30 pushes : 2 breaths') },
+    { label: msg('How deep'), value: '5 cm', sub: '2 in' },
+    { label: msg('How fast'), value: '100–120', sub: '/ min' },
+    { label: msg('Breaths'), value: '30 : 2', sub: '' },
   ],
   baby: [
-    { label: msg('Hands'), value: msg('Two thumbs, or the heel of one hand') },
-    { label: msg('How deep'), value: msg('About 1½ in (4 cm), one third of the chest') },
-    { label: msg('How fast'), value: msg('100–120 pushes a minute') },
-    { label: msg('Breaths'), value: msg('30 pushes : 2 small puffs') },
+    { label: msg('How deep'), value: '4 cm', sub: '1½ in' },
+    { label: msg('How fast'), value: '100–120', sub: '/ min' },
+    { label: msg('Breaths'), value: '30 : 2', sub: '' },
   ],
 }
 
@@ -112,8 +110,7 @@ const cprSteps: Record<Age, GuideStep[]> = {
       detail: msg(
         'Push straight down at least 2 inches (5 cm), but not more than 2.4 inches (6 cm). Let the chest come all the way back up after every push. Count out loud.',
       ),
-      legend: [msg('Push straight down with your body weight'), msg('Chest goes down 2 in (5 cm)')],
-      cues: [msg('2–2.4 in / 5–6 cm deep'), msg('100–120 a minute')],
+      legend: [msg('Push straight down with your body weight')],
       rhythm: true,
     },
     {
@@ -134,7 +131,6 @@ const cprSteps: Record<Age, GuideStep[]> = {
         'Pinch the nose, seal your mouth over theirs, and blow for 1 second, just enough to see the chest rise. Give a second breath, then go straight back to pushing. If the chest does not rise, tilt the head again.',
       ),
       legend: breathLegend,
-      cues: [msg('30 pushes : 2 breaths')],
       breathsOnly: true,
     },
     {
@@ -207,8 +203,7 @@ const cprSteps: Record<Age, GuideStep[]> = {
       detail: msg(
         'Push straight down about 2 inches (5 cm), about one third of the depth of the chest. Let the chest come all the way back up after every push.',
       ),
-      legend: [msg('Push straight down with your body weight'), msg('Chest goes down 2 in (5 cm)')],
-      cues: [msg('2 in / 5 cm deep'), msg('100–120 a minute')],
+      legend: [msg('Push straight down with your body weight')],
       rhythm: true,
     },
     {
@@ -226,7 +221,6 @@ const cprSteps: Record<Age, GuideStep[]> = {
         'Pinch the nose, seal your mouth over the child’s mouth, and give 2 breaths of 1 second each. Watch the chest rise. Then go straight back to 30 pushes.',
       ),
       legend: breathLegend,
-      cues: [msg('30 pushes : 2 breaths')],
     },
     {
       art: 'aed',
@@ -299,7 +293,6 @@ const cprSteps: Record<Age, GuideStep[]> = {
         'Push straight down about 1½ inches (4 cm), about one third of the depth of the chest. Let the chest come all the way back up after every push.',
       ),
       legend: [msg('Push straight down'), msg('Chest goes down 1½ in (4 cm)')],
-      cues: [msg('1½ in / 4 cm deep'), msg('100–120 a minute')],
       rhythm: true,
     },
     {
@@ -319,7 +312,6 @@ const cprSteps: Record<Age, GuideStep[]> = {
         'Cover the baby’s mouth and nose with your mouth. Give 2 small puffs of 1 second each, just enough to make the chest rise. Then go straight back to 30 pushes.',
       ),
       legend: [msg('Cover the mouth and nose'), msg('Watch the chest rise')],
-      cues: [msg('30 pushes : 2 small puffs')],
     },
     {
       art: 'aed',
@@ -654,15 +646,9 @@ function StepPager({
       </div>
 
       <div className="em-step" aria-live="polite">
-        <div className="em-step-top">
-          <span className="em-step-number">{index + 1}</span>
-          <span className="em-step-count">
-            {t('Step')} {index + 1} / {steps.length}
-          </span>
-          <span className="em-step-icon" aria-hidden="true">
-            <Icon name={step.icon} size={20} />
-          </span>
-        </div>
+        <span className="em-step-count">
+          {t('Step')} {index + 1} / {steps.length}
+        </span>
         <h3>{t(step.title)}</h3>
         {step.art && (
           <figure className="em-figure">
@@ -679,13 +665,6 @@ function StepPager({
           </figure>
         )}
         <p>{t(step.detail)}</p>
-        {step.cues && (
-          <div className="em-cues">
-            {step.cues.map((cue) => (
-              <span key={cue}>{t(cue)}</span>
-            ))}
-          </div>
-        )}
         {step.rhythm && (
           <button
             aria-pressed={metronome}
@@ -740,11 +719,14 @@ function CprGuide() {
         value={age}
       />
 
-      <dl className="em-facts">
-        {cprFacts[age].map((fact) => (
+      <dl className="em-key">
+        {keyNumbers[age].map((fact) => (
           <div key={fact.label}>
             <dt>{t(fact.label)}</dt>
-            <dd>{t(fact.value)}</dd>
+            <dd dir="ltr">
+              {fact.value}
+              {fact.sub && <small>{fact.sub}</small>}
+            </dd>
           </div>
         ))}
       </dl>
@@ -762,7 +744,6 @@ function CprGuide() {
           <span aria-hidden="true" />
           <span>
             <strong>{t('Include rescue breaths')}</strong>
-            <small>{t('Only if you are trained. Hands-only CPR works well for adults.')}</small>
           </span>
         </label>
       ) : (

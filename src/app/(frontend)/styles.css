@@ -3474,7 +3474,7 @@ main:focus {
   border: 1px solid var(--line);
   border-radius: 14px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   background: white;
   font-size: 14px;
@@ -5341,17 +5341,13 @@ html.contrast-high .text-link {
   counter-increment: art;
 }
 .em-figure figcaption li::before {
-  content: counter(art);
-  width: 22px;
-  height: 22px;
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
   flex: none;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: white;
-  background: #b33a3a;
-  font-size: 12px;
-  font-weight: 700;
+  background: #c62f2f;
 }
 .em-step {
   background: var(--sky);
@@ -5366,4 +5362,53 @@ html.contrast-high .text-link {
   .em-facts dd {
     font-size: 13px;
   }
+}
+
+/* CPR: the three key numbers, kept short so they can be read at a glance */
+.em-key {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.em-key div {
+  padding: 10px 8px;
+  border-radius: 12px;
+  text-align: center;
+  background: #fdf1f1;
+  border: 1px solid #f1caca;
+}
+.em-key dt {
+  color: #8a2a2a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.em-key dd small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+}
+.em-key dd {
+  margin: 3px 0 0;
+  color: #7a1f1f;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.em-step .em-step-count {
+  flex: none;
+}
+.em-step h3 {
+  margin-top: 0;
+  font-size: 22px;
+}
+.em-step p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.em-switch {
+  padding-top: 10px;
+  padding-bottom: 10px;
 }

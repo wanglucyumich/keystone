@@ -1,6 +1,9 @@
-// Simple, schematic drawings for the CPR and choking guide. They use no words, only
-// numbered markers, so the captions under each drawing can be translated.
-// Colors: body = light gray-blue (a CPR manikin), rescuer = teal, targets = red.
+// Clear, simple drawings for the CPR and choking guide.
+// Every drawing uses the same colors so it can be read at a glance in an emergency:
+//   person who needs help = light gray with a dark outline
+//   rescuer (you)         = teal
+//   where to act          = red (targets and arrows)
+// Drawings contain no words; only numbers (cm, inches) that read the same in every language.
 
 import type { ReactNode } from 'react'
 
@@ -21,375 +24,358 @@ export type ArtKind =
   | 'infant-chest-thrusts'
 export type ArtAge = 'adult' | 'child' | 'baby'
 
-const BODY = '#dce8eb'
-const LINE = '#8aa5ae'
-const RESCUER = '#5b9c9b'
-const RESCUER_DARK = '#2e6e6d'
-const TARGET = '#b33a3a'
+const SKIN = '#eef2f3'
+const OUTLINE = '#3d5a63'
+const SOFT = '#9fb4ba'
+const YOU = '#3f8f8c'
+const YOU_DARK = '#225e5c'
+const RED = '#c62f2f'
+const GROUND = '#c9d6da'
 
-function Badge({ x, y, n }: { x: number; y: number; n: number }) {
-  return (
-    <g>
-      <circle cx={x} cy={y} r={11} fill={TARGET} stroke="white" strokeWidth={2.5} />
-      <text x={x} y={y + 4.5} fill="white" fontSize={13} fontWeight={700} textAnchor="middle" fontFamily="inherit">
-        {n}
-      </text>
-    </g>
-  )
-}
-
-function Arrow({ d, color = TARGET, width = 3 }: { d: string; color?: string; width?: number }) {
-  return <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" markerEnd="url(#cpr-arrow)" />
-}
-
-const scaleFor: Record<ArtAge, number> = { adult: 1, child: 0.82, baby: 0.62 }
-
-/** Front (or back) view of the upper body, drawn around x = 0, top at y = 0. */
-function TopBody({ back = false, legs = false }: { back?: boolean; legs?: boolean }) {
-  return (
-    <g stroke={LINE} strokeWidth={2} fill={BODY}>
-      {legs && (
-        <>
-          <rect x={-44} y={190} width={34} height={80} rx={16} />
-          <rect x={10} y={190} width={34} height={80} rx={16} />
-        </>
-      )}
-      <rect x={-104} y={78} width={22} height={124} rx={11} />
-      <rect x={82} y={78} width={22} height={124} rx={11} />
-      <path d="M-70 68 Q-84 70 -86 92 L-78 210 L78 210 L86 92 Q84 70 70 68 Z" />
-      <rect x={-10} y={50} width={20} height={22} rx={6} />
-      <circle cx={0} cy={32} r={23} />
-      {back ? (
-        <>
-          <line x1={0} y1={76} x2={0} y2={196} strokeDasharray="4 5" />
-          <path d="M-52 86 Q-34 112 -18 92" fill="none" />
-          <path d="M52 86 Q34 112 18 92" fill="none" />
-        </>
-      ) : (
-        <>
-          <line x1={0} y1={78} x2={0} y2={150} strokeDasharray="4 5" />
-          <line x1={-46} y1={108} x2={46} y2={108} strokeDasharray="2 5" />
-          <circle cx={-30} cy={108} r={3} fill={LINE} />
-          <circle cx={30} cy={108} r={3} fill={LINE} />
-        </>
-      )}
-    </g>
-  )
-}
-
-function Hand({ x, y, rotate = 0, flat = false }: { x: number; y: number; rotate?: number; flat?: boolean }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rotate})`} fill={RESCUER} stroke={RESCUER_DARK} strokeWidth={2}>
-      {!flat &&
-        [-10, -3, 4, 11].map((offset) => <rect key={offset} x={10} y={offset - 3.5} width={24} height={7} rx={3.5} />)}
-      <rect x={-18} y={-16} width={34} height={32} rx={13} />
-      <ellipse cx={-6} cy={-17} rx={9} ry={5} transform="rotate(-25 -6 -17)" />
-    </g>
-  )
-}
-
-function Fist({ x, y }: { x: number; y: number }) {
-  return (
-    <g fill={RESCUER} stroke={RESCUER_DARK} strokeWidth={2}>
-      <rect x={x - 15} y={y - 13} width={30} height={26} rx={9} />
-      <line x1={x - 5} y1={y - 12} x2={x - 5} y2={y + 2} />
-      <line x1={x + 5} y1={y - 12} x2={x + 5} y2={y + 2} />
-    </g>
-  )
+const depthLabel: Record<ArtAge, [string, string]> = {
+  adult: ['5–6 cm', '2–2.4 in'],
+  child: ['5 cm', '2 in'],
+  baby: ['4 cm', '1½ in'],
 }
 
 function Frame({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <svg className="cpr-art" viewBox="0 0 320 200" role="img" aria-label={label}>
+    <svg className="cpr-art" role="img" aria-label={label} viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <marker id="cpr-arrow" viewBox="0 0 10 10" refX={6} refY={5} markerWidth={5} markerHeight={5} orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill={TARGET} />
+        <marker id="cpr-head" markerWidth="18" markerHeight="18" refX="7" refY="9" orient="auto" markerUnits="userSpaceOnUse">
+          <path d="M0 0 L18 9 L0 18 Z" fill={RED} />
         </marker>
-        <clipPath id="cpr-clip">
-          <rect width={320} height={200} rx={14} />
-        </clipPath>
       </defs>
-      <rect width={320} height={200} rx={14} fill="#f3f8f9" />
-      <g clipPath="url(#cpr-clip)">{children}</g>
+      {children}
     </svg>
   )
 }
 
-/** Puts the front view body on the canvas for an age and returns where a body point lands. */
-function place(age: ArtAge, x = 160) {
-  const s = scaleFor[age]
-  const ty = age === 'baby' ? 22 : age === 'child' ? 12 : 4
-  return {
-    transform: `translate(${x} ${ty}) scale(${s})`,
-    at: (px: number, py: number) => ({ x: x + px * s, y: ty + py * s }),
-  }
+function Arrow({ d, width = 5 }: { d: string; width?: number }) {
+  return <path d={d} fill="none" stroke={RED} strokeWidth={width} strokeLinecap="round" markerEnd="url(#cpr-head)" />
 }
 
-/** Where the hands go on the chest, in body coordinates. */
-const chestTarget: Record<ArtAge, number> = { adult: 128, child: 126, baby: 116 }
-
-function HandsArt({ age }: { age: ArtAge }) {
-  const p = place(age)
-  const target = p.at(0, chestTarget[age])
+function Label({ x, y, lines, anchor = 'start' }: { x: number; y: number; lines: string[]; anchor?: 'start' | 'middle' | 'end' }) {
   return (
-    <>
-      <g transform={p.transform}>
-        <TopBody />
-        <circle cx={0} cy={chestTarget[age]} r={age === 'baby' ? 16 : 22} fill="none" stroke={TARGET} strokeWidth={3} strokeDasharray="5 4" />
-        {age === 'adult' && (
-          <>
-            <Hand x={-4} y={chestTarget.adult + 2} rotate={12} />
-            <Hand x={0} y={chestTarget.adult - 4} rotate={-6} />
-          </>
-        )}
-        {age === 'child' && <Hand x={0} y={chestTarget.child} rotate={-4} />}
-        {age === 'baby' && (
-          <g stroke={RESCUER_DARK} strokeWidth={2.5}>
-            {/* fingers wrap around the back (seen through the body), thumbs side by side on the breastbone */}
-            <path d="M-86 98 Q-112 124 -86 150" fill="none" stroke={RESCUER} strokeWidth={22} strokeLinecap="round" />
-            <path d="M86 98 Q112 124 86 150" fill="none" stroke={RESCUER} strokeWidth={22} strokeLinecap="round" />
-            <path d="M-80 110 Q-40 118 -12 116" fill="none" stroke={RESCUER} strokeWidth={10} strokeLinecap="round" opacity={0.45} />
-            <path d="M80 110 Q40 118 12 116" fill="none" stroke={RESCUER} strokeWidth={10} strokeLinecap="round" opacity={0.45} />
-            <ellipse cx={-7} cy={118} rx={7} ry={13} fill={RESCUER} />
-            <ellipse cx={7} cy={118} rx={7} ry={13} fill={RESCUER} />
-          </g>
-        )}
-      </g>
-      <Badge x={target.x + (age === 'baby' ? 34 : 46)} y={target.y - 34} n={1} />
-      {age !== 'baby' && <Badge x={p.at(0, 108).x - (age === 'adult' ? 64 : 54)} y={p.at(0, 108).y} n={2} />}
-      {age === 'baby' && <Badge x={p.at(0, 108).x - 66} y={p.at(0, 108).y - 30} n={2} />}
-    </>
+    <text x={x} y={y} fill={RED} fontSize={17} fontWeight={800} textAnchor={anchor} fontFamily="inherit" direction="ltr">
+      {lines.map((line, i) => (
+        <tspan key={line} x={x} dy={i === 0 ? 0 : 19} fontSize={i === 0 ? 17 : 14} fontWeight={i === 0 ? 800 : 700}>
+          {line}
+        </tspan>
+      ))}
+    </text>
   )
 }
 
-function CheckArt({ age }: { age: ArtAge }) {
-  const p = place(age)
-  if (age === 'baby') {
-    const foot = p.at(-27, 270)
-    return (
-      <>
-        <g transform={p.transform}>
-          <TopBody legs />
-        </g>
-        <g transform={`translate(${foot.x + 30} ${foot.y - 6}) rotate(200)`}>
-          <Hand x={0} y={0} flat />
-        </g>
-        <Sound x={p.at(0, 32).x + 26} y={p.at(0, 32).y - 10} />
-        <Badge x={foot.x + 64} y={foot.y - 26} n={1} />
-        <Badge x={p.at(0, 108).x + 60} y={p.at(0, 108).y} n={2} />
-      </>
-    )
-  }
+function Target({ x, y, r = 13 }: { x: number; y: number; r?: number }) {
   return (
-    <>
-      <g transform={p.transform}>
-        <TopBody />
-        <Hand x={-66} y={84} rotate={200} flat />
-        <Hand x={66} y={84} rotate={-20} flat />
-      </g>
-      <Sound x={p.at(0, 32).x + 34} y={p.at(0, 32).y - 14} />
-      <Badge x={p.at(-66, 84).x - 30} y={p.at(-66, 84).y - 26} n={1} />
-      <Badge x={p.at(0, 120).x + 52} y={p.at(0, 120).y + 30} n={2} />
-    </>
-  )
-}
-
-function Sound({ x, y }: { x: number; y: number }) {
-  return (
-    <g fill="none" stroke={TARGET} strokeWidth={2.5} strokeLinecap="round">
-      <path d={`M${x} ${y - 8} q6 8 0 16`} />
-      <path d={`M${x + 8} ${y - 14} q10 14 0 28`} />
+    <g>
+      <circle cx={x} cy={y} r={r} fill="none" stroke={RED} strokeWidth={4} />
+      <circle cx={x} cy={y} r={r * 0.32} fill={RED} />
     </g>
   )
 }
 
-function CallArt() {
+function Ground() {
+  return <line x1={8} y1={172} x2={312} y2={172} stroke={GROUND} strokeWidth={4} strokeLinecap="round" />
+}
+
+// --- The person lying on their back, seen from the side (head to the right) ---------------
+
+const lyingScale: Record<ArtAge, number> = { adult: 1, child: 0.8, baby: 0.58 }
+
+/** Chest point (center of the chest, top surface) for each age, in frame coordinates. */
+function chestPoint(age: ArtAge) {
+  const s = lyingScale[age]
+  return { x: 214 + (1 - s) * 10, y: 172 - (172 - 124) * s }
+}
+
+function LyingPerson({ age, chestDown = 0 }: { age: ArtAge; chestDown?: number }) {
+  const s = lyingScale[age]
   return (
-    <>
-      <g transform="translate(70 30)">
-        <rect width={76} height={140} rx={14} fill="white" stroke={LINE} strokeWidth={3} />
-        <rect x={10} y={16} width={56} height={98} rx={6} fill="#e9f2f4" />
-        <text x={38} y={66} fontSize={22} fontWeight={700} fill={TARGET} textAnchor="middle" fontFamily="inherit">
-          911
-        </text>
-        <circle cx={38} cy={126} r={5} fill={LINE} />
-        <g fill="none" stroke={TARGET} strokeWidth={3} strokeLinecap="round">
-          <path d="M88 52 q10 12 0 24" />
-          <path d="M98 44 q16 20 0 40" />
-        </g>
-      </g>
-      <g transform="translate(188 52)">
-        <rect width={88} height={100} rx={14} fill={RESCUER} stroke={RESCUER_DARK} strokeWidth={3} />
-        <rect x={10} y={10} width={68} height={44} rx={8} fill="white" />
-        <path d="M44 20 l-12 18 h12 l-6 14 l18 -22 h-12 l6 -10 z" fill={TARGET} />
-        <circle cx={44} cy={76} r={11} fill="white" />
-        <rect x={30} y={-14} width={28} height={16} rx={7} fill="none" stroke={RESCUER_DARK} strokeWidth={4} />
-      </g>
-      <Badge x={70} y={30} n={1} />
-      <Badge x={276} y={52} n={2} />
-    </>
+    <g transform={`translate(214 172) scale(${s}) translate(-214 -172)`} stroke={OUTLINE} strokeWidth={2.6 / s} strokeLinejoin="round">
+      {/* legs */}
+      <rect x={24} y={146} width={118} height={24} rx={12} fill={SKIN} />
+      {/* torso, top edge dips under the hands when pressed */}
+      <path
+        d={`M132 171 L132 146 Q132 128 152 126 L196 ${125 + chestDown} Q214 ${126 + chestDown} 232 ${125 + chestDown} Q252 125 254 142 L254 171 Z`}
+        fill={SKIN}
+      />
+      {/* neck and head */}
+      <rect x={250} y={143} width={16} height={16} rx={4} fill={SKIN} />
+      <circle cx={284} cy={150} r={20} fill={SKIN} />
+      {/* nose and chin so you can see the face points up */}
+      <path d="M290 130 L294 124 L298 132" fill="none" />
+    </g>
   )
 }
 
-/** Side view: a person lying on their back with straight arms pushing on the chest. */
-function DepthArt({ age, showPosture = false }: { age: ArtAge; showPosture?: boolean }) {
-  const s = age === 'adult' ? 1 : age === 'child' ? 0.85 : 0.68
-  const depth = age === 'baby' ? 18 : 24
-  const top = 108
-  const chestX = 150
+/** The rescuer kneeling behind the person, arms straight, hands at (hx, hy). */
+function KneelingRescuer({ hx, hy, armsBent = false }: { hx: number; hy: number; armsBent?: boolean }) {
+  const shoulder = { x: hx - 2, y: hy - 60 }
+  const hip = { x: hx - 56, y: hy + 6 }
+  return (
+    <g stroke={YOU_DARK} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
+      {/* thigh and shin, mostly hidden behind the person */}
+      <path d={`M${hip.x} ${hip.y} L${hip.x + 20} 170 L${hip.x - 40} 170`} fill="none" stroke={YOU} strokeWidth={18} />
+      {/* back */}
+      <path d={`M${hip.x} ${hip.y} L${shoulder.x - 6} ${shoulder.y + 4}`} stroke={YOU} strokeWidth={26} />
+      {/* head, over the hands */}
+      <circle cx={shoulder.x + 16} cy={shoulder.y - 20} r={15} fill={YOU} />
+      {/* straight arm, shoulder right above the hands */}
+      <path
+        d={armsBent ? `M${shoulder.x} ${shoulder.y} L${hx + 18} ${hy - 30} L${hx} ${hy - 4}` : `M${shoulder.x} ${shoulder.y} L${hx} ${hy - 4}`}
+        fill="none"
+        stroke={YOU}
+        strokeWidth={13}
+      />
+      {/* stacked hands */}
+      <rect x={hx - 16} y={hy - 9} width={32} height={10} rx={5} fill={YOU_DARK} />
+    </g>
+  )
+}
+
+function PushArt({ age, showDepth }: { age: ArtAge; showDepth: boolean }) {
+  const c = chestPoint(age)
+  const press = showDepth ? 10 : 0
+  const hy = c.y + press * lyingScale[age]
+  const [cm, inch] = depthLabel[age]
   return (
     <>
-      <line x1={0} y1={178} x2={320} y2={178} stroke={LINE} strokeWidth={3} />
-      <g transform={`translate(${chestX} 178) scale(${s}) translate(${-chestX} -178)`}>
-        <path
-          d={`M28 178 L28 150 Q34 126 70 122 Q110 ${top} ${chestX} ${top} Q200 ${top} 232 128 Q250 138 252 152 L252 178 Z`}
-          fill={BODY}
-          stroke={LINE}
-          strokeWidth={2}
-        />
-        <path
-          d={`M70 122 Q110 ${top + depth} ${chestX} ${top + depth} Q200 ${top + depth} 232 128`}
-          fill="none"
-          stroke={TARGET}
-          strokeWidth={2.5}
-          strokeDasharray="6 5"
-        />
-        <circle cx={282} cy={150} r={26} fill={BODY} stroke={LINE} strokeWidth={2} />
-        <path d="M254 150 L262 150" stroke={LINE} strokeWidth={8} />
-      </g>
-      {/* Rescuer: straight arms, shoulders right above the hands. */}
-      {showPosture && <circle cx={chestX} cy={-6} r={30} fill={RESCUER} stroke={RESCUER_DARK} strokeWidth={2} />}
-      <rect x={chestX - 19} y={showPosture ? 10 : 0} width={16} height={178 - top * s - 8 - (showPosture ? 10 : 0)} rx={8} fill={RESCUER} stroke={RESCUER_DARK} strokeWidth={2} transform={`translate(0 ${-((178 - top) * s - (178 - top)) * 0})`} />
-      <rect x={chestX + 3} y={showPosture ? 10 : 0} width={16} height={178 - (178 - top) * s - 8 - (showPosture ? 10 : 0)} rx={8} fill={RESCUER} stroke={RESCUER_DARK} strokeWidth={2} />
-      <rect x={chestX - 24} y={178 - (178 - top) * s - 12} width={48} height={14} rx={7} fill={RESCUER_DARK} />
-      {!showPosture && (
+      <Ground />
+      {age === 'baby' ? (
         <>
-          <Arrow d={`M${chestX + 70} ${178 - (178 - top) * s - 26} L${chestX + 70} ${178 - (178 - top) * s + depth * s + 2}`} />
-          <line x1={chestX + 60} y1={178 - (178 - top) * s} x2={chestX + 80} y2={178 - (178 - top) * s} stroke={TARGET} strokeWidth={2} />
-          <line x1={chestX + 60} y1={178 - (178 - top) * s + depth * s} x2={chestX + 80} y2={178 - (178 - top) * s + depth * s} stroke={TARGET} strokeWidth={2} />
-          <text x={chestX + 70} y={178 - (178 - top) * s - 34} fontSize={15} fontWeight={700} fill={TARGET} textAnchor="middle" fontFamily="inherit">
-            {age === 'baby' ? '4 cm · 1½ in' : '5 cm · 2 in'}
-          </text>
-        </>
-      )}
-      {showPosture ? (
-        <>
-          <Badge x={chestX + 46} y={30} n={1} />
-          <Badge x={chestX - 52} y={178 - (178 - top) * s - 4} n={2} />
+          <LyingPerson age={age} chestDown={press} />
+          {/* two thumbs on the chest, hands wrapped around */}
+          <g stroke={YOU_DARK} strokeWidth={2.6} strokeLinecap="round">
+            <path d={`M${c.x - 70} ${c.y - 70} L${c.x - 4} ${hy - 6}`} stroke={YOU} strokeWidth={13} />
+            <ellipse cx={c.x} cy={hy - 3} rx={14} ry={6} fill={YOU_DARK} />
+          </g>
         </>
       ) : (
         <>
-          <Badge x={chestX - 46} y={40} n={1} />
-          <Badge x={chestX + 116} y={178 - (178 - top) * s + depth * s - 4} n={2} />
+          <KneelingRescuer hx={c.x} hy={hy} />
+          <LyingPerson age={age} chestDown={press} />
+          <rect x={c.x - 16} y={hy - 9} width={32} height={10} rx={5} fill={YOU_DARK} />
         </>
       )}
+      {showDepth && (
+        <>
+          <Arrow d={`M${c.x + 42} ${c.y - 84} L${c.x + 42} ${c.y - 30}`} width={6} />
+          {/* depth bracket: how far the chest goes down */}
+          <g stroke={RED} strokeWidth={3} strokeLinecap="round">
+            <line x1={c.x + 26} y1={c.y - 1} x2={c.x + 38} y2={c.y - 1} />
+            <line x1={c.x + 26} y1={hy + 2} x2={c.x + 38} y2={hy + 2} />
+          </g>
+          <Label x={22} y={40} lines={[cm, inch]} />
+        </>
+      )}
+      {!showDepth && <Target x={c.x} y={c.y + 2} r={9} />}
     </>
   )
 }
 
-/** Side view of a head lying face up, nose pointing to the top. */
-function Head({ x, y, r, tilt }: { x: number; y: number; r: number; tilt: number }) {
+// --- Chest seen from above, to show exactly where the hands go -----------------------------
+
+function ChestFromAbove({ children }: { children?: ReactNode }) {
   return (
-    <g transform={`rotate(${tilt} ${x} ${y})`} fill={BODY} stroke={LINE} strokeWidth={2}>
-      <rect x={x + r * 0.6} y={y + r * 0.1} width={r * 1.6} height={r * 0.9} rx={r * 0.3} />
-      <circle cx={x} cy={y} r={r} />
-      <path d={`M${x - r * 0.15} ${y - r} l${r * 0.12} ${-r * 0.28} l${r * 0.16} ${r * 0.26}`} />
-      <path d={`M${x + r * 0.62} ${y - r * 0.72} q${r * 0.28} ${r * 0.1} ${r * 0.34} ${r * 0.42}`} fill="none" />
+    <g>
+      <g stroke={OUTLINE} strokeWidth={2.6} fill={SKIN} strokeLinejoin="round">
+        <circle cx={160} cy={6} r={30} />
+        <rect x={146} y={28} width={28} height={20} rx={6} />
+        <path d="M70 62 Q74 44 104 42 L216 42 Q246 44 250 62 L262 200 L58 200 Z" />
+      </g>
+      {/* breastbone and nipple line */}
+      <line x1={160} y1={52} x2={160} y2={150} stroke={SOFT} strokeWidth={3} strokeDasharray="2 6" strokeLinecap="round" />
+      <line x1={92} y1={102} x2={228} y2={102} stroke={SOFT} strokeWidth={3} strokeDasharray="2 6" strokeLinecap="round" />
+      <circle cx={116} cy={102} r={5} fill={SOFT} />
+      <circle cx={204} cy={102} r={5} fill={SOFT} />
+      {children}
+    </g>
+  )
+}
+
+/** A flat hand seen from above, heel of the hand at (0,0), fingers pointing left. */
+function HandShape({ fill = YOU, opacity = 1 }: { fill?: string; opacity?: number }) {
+  return (
+    <g fill={fill} stroke={YOU_DARK} strokeWidth={2.4} opacity={opacity} strokeLinejoin="round">
+      <rect x={-46} y={-19} width={30} height={9} rx={4.5} />
+      <rect x={-50} y={-8} width={34} height={9} rx={4.5} />
+      <rect x={-48} y={3} width={32} height={9} rx={4.5} />
+      <rect x={-42} y={14} width={26} height={8} rx={4} />
+      <rect x={-22} y={-22} width={38} height={46} rx={14} />
+      <rect x={-12} y={-36} width={9} height={22} rx={4.5} transform="rotate(-30 -8 -22)" />
+    </g>
+  )
+}
+
+function HandsArt({ age }: { age: ArtAge }) {
+  if (age === 'baby') {
+    return (
+      <ChestFromAbove>
+        {/* hands wrap around the sides, thumbs side by side just below the nipple line */}
+        <g stroke={YOU_DARK} strokeWidth={2.4} fill={YOU} strokeLinejoin="round">
+          <path d="M46 150 Q60 118 96 114 L150 112 Q156 112 156 118 Q156 124 150 124 L104 128 Q76 136 66 168 Z" />
+          <path d="M274 150 Q260 118 224 114 L170 112 Q164 112 164 118 Q164 124 170 124 L216 128 Q244 136 254 168 Z" />
+        </g>
+        <Target x={160} y={118} r={18} />
+        <ellipse cx={152} cy={118} rx={7} ry={11} fill={YOU_DARK} stroke="white" strokeWidth={2} />
+        <ellipse cx={168} cy={118} rx={7} ry={11} fill={YOU_DARK} stroke="white" strokeWidth={2} />
+      </ChestFromAbove>
+    )
+  }
+  return (
+    <ChestFromAbove>
+      <g transform="translate(176 126)">
+        <HandShape />
+        {age === 'adult' && (
+          <g transform="translate(6 -4)">
+            <HandShape fill="#5fa8a5" opacity={0.95} />
+          </g>
+        )}
+      </g>
+      <Target x={160} y={126} r={11} />
+    </ChestFromAbove>
+  )
+}
+
+// --- Head close-ups: open the airway and give breaths --------------------------------------
+
+/** A head lying face up, seen from the side. tilt in degrees: 0 = level, 25 = tilted back. */
+const NECK = { x: 150, y: 146 }
+
+function HeadProfile({ tilt, children }: { tilt: number; children?: ReactNode }) {
+  return (
+    <g>
+      <line x1={0} y1={172} x2={320} y2={172} stroke={GROUND} strokeWidth={4} strokeLinecap="round" />
+      <g stroke={OUTLINE} strokeWidth={2.6} fill={SKIN} strokeLinejoin="round" strokeLinecap="round">
+        {/* shoulders and chest */}
+        <path d="M0 126 L118 126 Q138 128 140 148 L140 170 L0 170 Z" />
+        <g transform={`rotate(${-tilt} ${NECK.x} ${NECK.y})`}>
+          <rect x={132} y={132} width={40} height={26} rx={8} />
+          {/* skull with the face pointing up: forehead, nose, lips, chin */}
+          <path d="M172 164 Q150 160 156 128 Q162 96 190 92 L200 90 L206 82 L214 92 Q222 94 222 98 L220 102 Q228 104 226 110 Q234 116 236 126 Q236 140 226 150 Q206 166 172 164 Z" />
+          <path d="M186 104 L194 104" fill="none" />
+          {children}
+        </g>
+      </g>
     </g>
   )
 }
 
 function AirwayArt({ age }: { age: ArtAge }) {
-  const r = age === 'baby' ? 34 : 46
-  const tilt = age === 'baby' ? 0 : age === 'child' ? -10 : -20
-  const x = 140
-  const y = 120
+  const tilt = age === 'baby' ? 0 : age === 'child' ? 12 : 22
   return (
     <>
-      <line x1={0} y1={178} x2={320} y2={178} stroke={LINE} strokeWidth={3} />
-      <Head x={x} y={y} r={r} tilt={tilt} />
-      <g transform={`rotate(${tilt} ${x} ${y})`}>
-        <Hand x={x - r * 0.55} y={y - r * 0.95} rotate={170} flat />
-        <g fill={RESCUER} stroke={RESCUER_DARK} strokeWidth={2}>
-          <rect x={x + r * 0.7} y={y - r * 0.55} width={12} height={28} rx={6} />
-          <rect x={x + r * 0.7 + 13} y={y - r * 0.48} width={12} height={26} rx={6} />
-        </g>
-      </g>
-      {age === 'baby' ? (
-        <line x1={40} y1={y} x2={290} y2={y} stroke={TARGET} strokeWidth={2.5} strokeDasharray="7 6" />
-      ) : (
-        <Arrow d={`M${x - r - 8} ${y - 30} q-14 30 4 56`} />
-      )}
-      <Arrow d={`M${x + r + 26} ${y + 10} l0 -36`} />
-      <Badge x={x - r - 26} y={y - 50} n={1} />
-      <Badge x={x + r + 50} y={y - 30} n={2} />
+      <HeadProfile tilt={tilt}>
+        {/* your palm on the forehead, two fingers under the bony part of the chin */}
+        <rect x={146} y={86} width={46} height={18} rx={9} fill={YOU} stroke={YOU_DARK} transform="rotate(-38 170 96)" />
+        <rect x={232} y={122} width={34} height={11} rx={5.5} fill={YOU} stroke={YOU_DARK} />
+      </HeadProfile>
+      {tilt > 0 ? <Arrow d="M276 160 Q298 128 278 96" /> : <Arrow d="M276 150 L276 112" />}
     </>
   )
 }
 
 function BreathsArt({ age }: { age: ArtAge }) {
-  const r = age === 'baby' ? 32 : 44
-  const tilt = age === 'baby' ? 0 : -16
-  const x = 168
-  const y = 128
+  const tilt = age === 'baby' ? 0 : age === 'child' ? 12 : 22
   return (
     <>
-      <line x1={0} y1={184} x2={320} y2={184} stroke={LINE} strokeWidth={3} />
-      <Head x={x} y={y} r={r} tilt={tilt} />
-      {/* Rescuer's head coming down to make a seal. */}
-      <g transform={`translate(${x - (age === 'baby' ? 6 : 14)} ${y - r - (age === 'baby' ? 42 : 52)})`}>
-        <circle cx={-28} cy={-14} r={34} fill={RESCUER} stroke={RESCUER_DARK} strokeWidth={2} />
-        <ellipse cx={age === 'baby' ? 4 : 2} cy={18} rx={age === 'baby' ? 20 : 12} ry={9} fill={RESCUER_DARK} />
-      </g>
-      {age !== 'baby' && <Hand x={x - r * 0.1} y={y - r - 26} rotate={140} flat />}
-      <g fill="none" stroke={TARGET} strokeWidth={2.5} strokeLinecap="round" strokeDasharray="4 5">
-        <path d={`M${x + 34} ${y - 20} q30 10 60 30`} />
-      </g>
-      <Arrow d={`M${x + 110} ${y + 26} l0 -26`} />
-      <Badge x={x - 92} y={y - r - 40} n={1} />
-      {age !== 'baby' && <Badge x={x + 30} y={y - r - 46} n={2} />}
-      <Badge x={x + 132} y={y} n={age === 'baby' ? 2 : 3} />
+      <HeadProfile tilt={tilt}>
+        {/* your head, mouth sealed over their mouth (and nose for a baby) */}
+        <circle cx={age === 'baby' ? 214 : 224} cy={60} r={30} fill={YOU} stroke={YOU_DARK} />
+        <ellipse cx={age === 'baby' ? 212 : 222} cy={92} rx={age === 'baby' ? 16 : 9} ry={6} fill={YOU_DARK} stroke={YOU_DARK} />
+        {/* fingers pinching the nose */}
+        {age !== 'baby' && <rect x={176} y={70} width={30} height={11} rx={5.5} fill={YOU} stroke={YOU_DARK} />}
+      </HeadProfile>
+      {/* the chest rises */}
+      <Arrow d="M56 118 L56 76" />
+      <Arrow d="M96 118 L96 84" />
     </>
   )
 }
 
+// --- AED pads -------------------------------------------------------------------------------
+
 function Pad({ x, y, rotate = 0 }: { x: number; y: number; rotate?: number }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
-      <rect x={-22} y={-16} width={44} height={32} rx={6} fill="white" stroke={TARGET} strokeWidth={3} />
-      <path d="M2 -10 l-8 11 h7 l-4 9 l11 -13 h-7 l4 -7 z" fill={TARGET} />
+      <rect x={-20} y={-14} width={40} height={28} rx={6} fill="white" stroke={RED} strokeWidth={3.5} />
+      <path d="M-3 -8 L4 -1 L-2 1 L4 9" fill="none" stroke={RED} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
     </g>
   )
 }
 
 function AedArt({ age }: { age: ArtAge }) {
   if (age === 'adult') {
-    const p = place('adult')
     return (
-      <>
-        <g transform={p.transform}>
-          <TopBody />
-          <Pad x={-40} y={92} rotate={-8} />
-          <Pad x={58} y={160} rotate={-60} />
-        </g>
-        <Badge x={p.at(-40, 92).x - 38} y={p.at(-40, 92).y - 18} n={1} />
-        <Badge x={p.at(58, 160).x + 42} y={p.at(58, 160).y - 12} n={2} />
-      </>
+      <ChestFromAbove>
+        {/* upper right chest (their right = your left) and left side below the armpit */}
+        <Pad x={116} y={70} />
+        <Pad x={234} y={134} rotate={-70} />
+      </ChestFromAbove>
     )
   }
-  const s = age === 'child' ? 0.6 : 0.52
   return (
     <>
-      <g transform={`translate(88 ${age === 'child' ? 46 : 58}) scale(${s})`}>
-        <TopBody />
-        <Pad x={0} y={118} />
+      {/* front and back pads on a small body, shown from the side */}
+      <Ground />
+      <g stroke={OUTLINE} strokeWidth={2.6} fill={SKIN} strokeLinejoin="round">
+        <rect x={64} y={92} width={150} height={60} rx={26} />
+        <circle cx={240} cy={118} r={26} />
       </g>
-      <g transform={`translate(232 ${age === 'child' ? 46 : 58}) scale(${s})`}>
-        <TopBody back />
-        <Pad x={0} y={112} />
+      <Pad x={140} y={84} />
+      <Pad x={140} y={160} />
+    </>
+  )
+}
+
+// --- Other scenes ---------------------------------------------------------------------------
+
+function CallArt() {
+  return (
+    <>
+      <g stroke={OUTLINE} strokeWidth={3} strokeLinejoin="round">
+        <rect x={52} y={24} width={88} height={152} rx={16} fill="white" />
+        <rect x={64} y={44} width={64} height={104} rx={6} fill="#f3f8f9" />
       </g>
-      <Badge x={88 + 46} y={(age === 'child' ? 46 : 58) + 118 * s - 26} n={1} />
-      <Badge x={232 + 46} y={(age === 'child' ? 46 : 58) + 112 * s - 26} n={2} />
+      <text x={96} y={106} fill={RED} fontSize={30} fontWeight={800} textAnchor="middle" fontFamily="inherit" direction="ltr">
+        911
+      </text>
+      <g fill="none" stroke={RED} strokeWidth={4} strokeLinecap="round">
+        <path d="M152 82 Q162 96 152 110" />
+        <path d="M164 72 Q180 96 164 120" />
+      </g>
+      <g stroke={YOU_DARK} strokeWidth={3} strokeLinejoin="round">
+        <rect x={192} y={60} width={92} height={104} rx={14} fill={YOU} />
+        <path d="M222 60 L222 46 L254 46 L254 60" fill="none" />
+        <rect x={206} y={76} width={64} height={40} rx={6} fill="white" />
+        <circle cx={238} cy={140} r={11} fill="white" />
+      </g>
+      <path d="M241 82 L230 98 L240 98 L234 112 L248 94 L238 94 Z" fill={RED} />
+    </>
+  )
+}
+
+function CheckArt({ age }: { age: ArtAge }) {
+  const k = lyingScale[age]
+  const head = { x: 214 + (284 - 214) * k, y: 172 - (172 - 150) * k }
+  const shoulder = { x: 214 + (240 - 214) * k, y: 172 - (172 - 128) * k }
+  const foot = { x: 214 + (30 - 214) * k, y: 172 - (172 - 158) * k }
+  const tap = age === 'baby' ? foot : shoulder
+  return (
+    <>
+      <Ground />
+      <LyingPerson age={age} />
+      {/* your hand tapping (shoulders, or the bottom of a baby's foot) */}
+      <path d={`M${tap.x - 40} ${tap.y - 70} L${tap.x} ${tap.y - 12}`} stroke={YOU} strokeWidth={13} strokeLinecap="round" />
+      <ellipse cx={tap.x} cy={tap.y - 8} rx={12} ry={7} fill={YOU_DARK} />
+      <Target x={tap.x} y={tap.y + 2} r={8} />
+      {/* shout */}
+      <g fill="none" stroke={RED} strokeWidth={4} strokeLinecap="round">
+        <path d={`M${head.x - 8} ${head.y - 34} Q${head.x} ${head.y - 46} ${head.x + 8} ${head.y - 34}`} />
+        <path d={`M${head.x - 18} ${head.y - 48} Q${head.x} ${head.y - 66} ${head.x + 18} ${head.y - 48}`} />
+      </g>
     </>
   )
 }
@@ -397,23 +383,17 @@ function AedArt({ age }: { age: ArtAge }) {
 function ContinueArt() {
   return (
     <>
-      <g transform="translate(160 100)">
-        <circle r={62} fill="white" stroke={LINE} strokeWidth={3} />
-        <text y={10} fontSize={30} fontWeight={700} fill="#183747" textAnchor="middle" fontFamily="inherit">
-          2:00
-        </text>
-        <Arrow d="M-74 -18 A76 76 0 0 1 40 -66" color={RESCUER_DARK} width={4} />
-        <Arrow d="M74 18 A76 76 0 0 1 -40 66" color={RESCUER_DARK} width={4} />
-      </g>
-      <g transform="translate(46 132)">
-        <circle cx={0} cy={-26} r={16} fill={RESCUER} stroke={RESCUER_DARK} strokeWidth={2} />
-        <rect x={-20} y={-8} width={40} height={50} rx={16} fill={RESCUER} stroke={RESCUER_DARK} strokeWidth={2} />
-      </g>
-      <g transform="translate(274 132)">
-        <circle cx={0} cy={-26} r={16} fill="#a9cfcd" stroke={RESCUER_DARK} strokeWidth={2} />
-        <rect x={-20} y={-8} width={40} height={50} rx={16} fill="#a9cfcd" stroke={RESCUER_DARK} strokeWidth={2} />
-      </g>
-      <Badge x={160} y={22} n={1} />
+      <circle cx={160} cy={100} r={64} fill="white" stroke={OUTLINE} strokeWidth={3} />
+      <path d="M160 100 L160 54" stroke={OUTLINE} strokeWidth={5} strokeLinecap="round" />
+      <path d="M160 100 L188 118" stroke={OUTLINE} strokeWidth={5} strokeLinecap="round" />
+      <path d="M160 36 A64 64 0 0 1 222 84" fill="none" stroke={RED} strokeWidth={8} strokeLinecap="round" />
+      <text x={160} y={154} fill={RED} fontSize={18} fontWeight={800} textAnchor="middle" fontFamily="inherit" direction="ltr">
+        2 min
+      </text>
+      <circle cx={52} cy={100} r={22} fill={YOU} stroke={YOU_DARK} strokeWidth={2.6} />
+      <circle cx={268} cy={100} r={22} fill="#5fa8a5" stroke={YOU_DARK} strokeWidth={2.6} />
+      <Arrow d="M240 134 Q160 196 80 134" width={4} />
+      <Arrow d="M80 66 Q160 4 240 66" width={4} />
     </>
   )
 }
@@ -421,98 +401,101 @@ function ContinueArt() {
 function RecoveryArt() {
   return (
     <>
-      <line x1={0} y1={176} x2={320} y2={176} stroke={LINE} strokeWidth={3} />
-      <g fill={BODY} stroke={LINE} strokeWidth={2} strokeLinejoin="round">
+      <Ground />
+      <g stroke={OUTLINE} strokeWidth={2.6} fill={SKIN} strokeLinejoin="round" strokeLinecap="round">
         {/* bottom leg straight, top leg bent forward */}
-        <rect x={196} y={150} width={104} height={22} rx={11} />
-        <path d="M200 142 L246 128 L252 168 L236 172 L232 148 L206 158 Z" />
+        <rect x={28} y={148} width={110} height={20} rx={10} />
+        <path d="M120 140 L80 112 L46 136" fill="none" stroke={OUTLINE} strokeWidth={22} />
+        <path d="M120 140 L80 112 L46 136" fill="none" stroke={SKIN} strokeWidth={17} />
         {/* body on its side */}
-        <rect x={84} y={118} width={128} height={50} rx={24} />
-        {/* bottom arm out in front */}
-        <rect x={40} y={160} width={70} height={14} rx={7} />
-        {/* head */}
-        <circle cx={66} cy={132} r={24} />
-        {/* top arm, hand under the cheek */}
-        <path d="M118 124 Q96 150 70 152" fill="none" strokeWidth={14} stroke={BODY} strokeLinecap="round" />
-        <path d="M118 124 Q96 150 70 152" fill="none" strokeWidth={2} stroke={LINE} />
-        <circle cx={64} cy={154} r={9} />
+        <rect x={118} y={118} width={120} height={50} rx={22} />
+        {/* head tilted back, hand under the cheek */}
+        <circle cx={262} cy={128} r={22} />
+        <rect x={238} y={146} width={44} height={13} rx={6.5} fill={YOU} stroke={YOU_DARK} />
       </g>
-      <Arrow d="M50 104 q-20 10 -20 34" />
-      <Badge x={70} y={88} n={1} />
-      <Badge x={240} y={108} n={2} />
-      <Badge x={34} y={176 - 14} n={3} />
+      <Arrow d="M276 96 Q300 112 296 140" width={4} />
+      <Target x={80} y={112} r={11} />
     </>
   )
 }
 
+function StandingVictim({ lean = 0 }: { lean?: number }) {
+  return (
+    <g transform={`rotate(${lean} 190 150)`} stroke={OUTLINE} strokeWidth={2.6} fill={SKIN} strokeLinejoin="round">
+      <rect x={176} y={140} width={30} height={60} rx={12} />
+      <rect x={170} y={58} width={44} height={92} rx={18} />
+      <circle cx={210} cy={38} r={20} />
+    </g>
+  )
+}
+
 function BackBlowsArt() {
-  const p = place('adult')
   return (
     <>
-      <g transform={p.transform}>
-        <TopBody back />
-        <Hand x={0} y={100} rotate={-90} flat />
+      <StandingVictim lean={30} />
+      <g stroke={YOU_DARK} strokeWidth={2.6} strokeLinejoin="round" strokeLinecap="round">
+        <rect x={84} y={60} width={44} height={140} rx={18} fill={YOU} />
+        <circle cx={104} cy={38} r={20} fill={YOU} />
+        <path d="M122 76 L176 74" stroke={YOU} strokeWidth={13} />
+        <rect x={170} y={66} width={18} height={18} rx={6} fill={YOU_DARK} />
       </g>
-      <g fill="none" stroke={TARGET} strokeWidth={2.5} strokeLinecap="round">
-        <path d="M206 82 l18 -8" />
-        <path d="M208 100 l22 0" />
-        <path d="M206 118 l18 8" />
-      </g>
-      <Badge x={p.at(0, 100).x + 70} y={p.at(0, 100).y - 40} n={1} />
+      <Target x={190} y={84} r={12} />
+      <Arrow d="M148 46 L176 66" />
     </>
   )
 }
 
 function AbdominalArt() {
-  const p = place('adult')
   return (
     <>
-      <g transform={p.transform}>
-        <TopBody />
-        <circle cx={0} cy={170} r={4} fill={LINE} stroke="none" />
+      <StandingVictim />
+      <g stroke={YOU_DARK} strokeWidth={2.6} strokeLinejoin="round" strokeLinecap="round">
+        <rect x={110} y={56} width={46} height={144} rx={18} fill={YOU} />
+        <circle cx={128} cy={34} r={20} fill={YOU} />
+        <path d="M150 84 L206 112" stroke={YOU} strokeWidth={13} />
+        <circle cx={212} cy={114} r={12} fill={YOU_DARK} />
       </g>
-      <Fist x={160} y={p.at(0, 150).y} />
-      <Arrow d={`M${204} ${p.at(0, 168).y} q-18 -4 -24 -26`} />
-      <Badge x={112} y={p.at(0, 150).y} n={1} />
-      <Badge x={136} y={p.at(0, 170).y + 4} n={2} />
+      <Target x={212} y={114} r={17} />
+      <Arrow d="M246 132 Q262 112 246 90" />
     </>
+  )
+}
+
+function ForearmBaby({ faceDown }: { faceDown: boolean }) {
+  return (
+    <g>
+      {/* your forearm and thigh supporting the baby, head lower than the chest */}
+      <path d="M20 150 L290 112" stroke={YOU} strokeWidth={26} strokeLinecap="round" />
+      <path d="M20 150 L290 112" stroke={YOU_DARK} strokeWidth={2.6} fill="none" strokeLinecap="round" opacity={0} />
+      <g transform="rotate(-8 160 100)" stroke={OUTLINE} strokeWidth={2.6} fill={SKIN} strokeLinejoin="round">
+        <rect x={100} y={82} width={110} height={40} rx={18} />
+        <rect x={194} y={86} width={70} height={18} rx={9} />
+        <circle cx={86} cy={108} r={22} />
+        {!faceDown && <path d="M78 86 L74 78 L84 82" fill={SKIN} />}
+      </g>
+    </g>
   )
 }
 
 function InfantBackBlowsArt() {
   return (
     <>
-      {/* rescuer forearm, sloping down toward the baby's head */}
-      <rect x={40} y={128} width={250} height={34} rx={17} fill={RESCUER} stroke={RESCUER_DARK} strokeWidth={2} transform="rotate(-10 165 145)" />
-      <g transform="rotate(-10 165 120)" fill={BODY} stroke={LINE} strokeWidth={2}>
-        <rect x={110} y={92} width={110} height={40} rx={18} />
-        <line x1={128} y1={112} x2={208} y2={112} strokeDasharray="4 5" />
-        <circle cx={92} cy={114} r={22} />
-        <rect x={216} y={100} width={44} height={12} rx={6} />
-        <rect x={216} y={116} width={44} height={12} rx={6} />
-      </g>
-      <Hand x={150} y={74} rotate={90} flat />
-      <g fill="none" stroke={TARGET} strokeWidth={2.5} strokeLinecap="round">
-        <path d="M128 52 l-8 -10" />
-        <path d="M150 46 l0 -14" />
-        <path d="M172 52 l8 -10" />
-      </g>
-      <Badge x={92} y={74} n={1} />
-      <Badge x={210} y={58} n={2} />
+      <ForearmBaby faceDown />
+      <Target x={142} y={88} r={12} />
+      <rect x={128} y={28} width={30} height={22} rx={8} fill={YOU} stroke={YOU_DARK} strokeWidth={2.6} />
+      <Arrow d="M143 52 L143 70" />
     </>
   )
 }
 
 function InfantChestArt() {
-  const p = place('baby')
   return (
     <>
-      <g transform={p.transform}>
-        <TopBody />
-        <circle cx={0} cy={chestTarget.baby} r={16} fill="none" stroke={TARGET} strokeWidth={3} strokeDasharray="5 4" />
-        <Hand x={0} y={chestTarget.baby} rotate={-4} />
-      </g>
-      <Badge x={p.at(0, chestTarget.baby).x + 50} y={p.at(0, chestTarget.baby).y - 30} n={1} />
+      <ForearmBaby faceDown={false} />
+      <Target x={142} y={88} r={12} />
+      <rect x={128} y={28} width={30} height={22} rx={8} fill={YOU} stroke={YOU_DARK} strokeWidth={2.6} />
+      <Arrow d="M143 52 L143 70" />
+      <Label x={176} y={44} lines={['4 cm', '1½ in']} />
     </>
   )
 }
@@ -527,13 +510,13 @@ export function CprArt({ kind, age, label }: { kind: ArtKind; age: ArtAge; label
       art = <CallArt />
       break
     case 'position':
-      art = <DepthArt age={age} showPosture />
+      art = <PushArt age={age} showDepth={false} />
       break
     case 'hands':
       art = <HandsArt age={age} />
       break
     case 'depth':
-      art = <DepthArt age={age} />
+      art = <PushArt age={age} showDepth />
       break
     case 'airway':
       art = <AirwayArt age={age} />
