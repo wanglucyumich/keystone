@@ -24,6 +24,7 @@
  "A letter or notice showing when your coverage ended": "Une lettre ou un avis indiquant la date de fin de votre couverture",
  "A list of your doctors and medicines": "La liste de vos médecins et médicaments",
  "A Medicare program that lowers drug plan premiums, deductibles and copays for people with limited income and savings.": "Un programme Medicare qui réduit les primes, franchises et quotes-parts des plans de médicaments pour les personnes aux revenus et à l’épargne limités.",
+ "A note from Keystone's founder": "Un mot de la personne qui a fondé Keystone",
  "A notebook for call notes": "Un carnet pour noter vos appels",
  "A premium tax credit lowers your monthly payment. If your income is lower, Silver plans may also lower your deductible and copays.": "Un crédit d’impôt sur la prime réduit votre paiement mensuel. Si vos revenus sont plus bas, les plans Silver peuvent aussi réduire votre franchise et vos quotes-parts.",
  "A problem with a translation in Keystone": "Un problème avec une traduction dans Keystone",
@@ -75,7 +76,7 @@
  "Applying is free. Never pay anyone to apply for you.": "La demande est gratuite. Ne payez jamais quelqu’un pour faire la demande à votre place.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "L’approbation n’est pas garantie, et les hôpitaux à but lucratif peuvent avoir d’autres règles.",
  "Arms straight, elbows locked": "Bras tendus, coudes bloqués",
- "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "En tant que secouriste (EMT), la question qu'on me posait le plus souvent était « Combien ça va me coûter ? ». Je soignais aussi souvent des patients dont l'anglais n'était pas la langue maternelle, et ne pas être compris leur causait beaucoup d'anxiété.",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” In moments when patients should have been focused on their health, many were worried about whether they could afford the care they needed. I also cared for patients whose first language was not English and witnessed how the fear of not being understood made an already vulnerable moment even more difficult.": "En tant que secouriste (EMT), la question qu'on me posait le plus souvent était « Combien ça va me coûter ? ». À des moments où les patients auraient dû se concentrer sur leur santé, beaucoup se demandaient s'ils pourraient payer les soins dont ils avaient besoin. J'ai aussi soigné des patients dont l'anglais n'était pas la langue maternelle, et j'ai vu combien la peur de ne pas être compris rendait un moment déjà fragile encore plus difficile.",
  "Ask a community health center": "Renseignez-vous dans un centre de santé communautaire",
  "Ask a hospital to lower or forgive a bill": "Demandez à un hôpital de réduire ou d’annuler une facture",
  "Ask about a 90-day supply": "Demandez une provision de 90 jours",
@@ -502,7 +503,6 @@
  "Mobile navigation": "Navigation mobile",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "Du lundi au vendredi, de 8 h à 19 h, heure locale. ATS : 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "Du lundi au vendredi, de 8 h à 20 h, heure de l’Est. ATS : 711.",
- "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "Le plus souvent, ces deux obstacles allaient de pair. Keystone est là pour faire tomber les deux, parce que chacun mérite des soins de qualité et abordables dans sa propre langue.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "La plupart des décisions prennent moins d’une semaine. Sans nouvelles après une semaine, appelez plutôt que de refaire une demande.",
  "Most options give you 60 days from that date, so start right away.": "La plupart des options vous laissent 60 jours à partir de cette date, alors commencez tout de suite.",
  "My bill looks wrong": "Ma facture semble erronée",
@@ -525,6 +525,7 @@
  "Nothing you translate is saved": "Rien de ce que vous traduisez n’est enregistré",
  "Official websites": "Sites officiels",
  "Official websites and phone numbers": "Sites et numéros officiels",
+ "Often, these two barriers went hand in hand. Those personal interactions became the foundation for Keystone, built on the belief that no one should have to question whether they can afford the care they need or whether their concerns will be understood. Everyone deserves access to quality, affordable healthcare in their own language.": "Souvent, ces deux obstacles allaient de pair. Ces rencontres personnelles sont devenues le fondement de Keystone, né de la conviction que personne ne devrait avoir à se demander s'il peut payer les soins dont il a besoin, ni si ses inquiétudes seront comprises. Chacun mérite d'accéder à des soins de qualité et abordables dans sa propre langue.",
  "Older adults with limited income and savings": "Personnes âgées aux revenus et à l’épargne limités",
  "Once approved, choose a doctor. The Dentist Locator on InsureKidsNow.gov finds dentists who take Medicaid and CHIP.": "Une fois accepté, choisissez un médecin. L’outil de recherche de dentistes d’InsureKidsNow.gov trouve des dentistes qui acceptent Medicaid et CHIP.",
  "Once enrolled, choose a VA provider and make your first appointment.": "Une fois inscrit, choisissez un prestataire VA et prenez votre premier rendez-vous.",
@@ -866,5 +867,5 @@
  "Your shoulders right above your hands": "Vos épaules juste au-dessus de vos mains",
  "Your Social Security benefit letter or pension statements": "Votre lettre de prestations de la Sécurité sociale ou vos relevés de pension",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Votre État peut demander des preuves, comme des fiches de paie. Envoyez-les avant la date indiquée sur la lettre pour que votre demande ne soit pas clôturée.",
- "__version": "954065494d"
+ "__version": "e701123c7a"
 }

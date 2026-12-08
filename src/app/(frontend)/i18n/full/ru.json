@@ -24,6 +24,7 @@
  "A letter or notice showing when your coverage ended": "Письмо или уведомление о дате окончания вашей страховки",
  "A list of your doctors and medicines": "Список ваших врачей и лекарств",
  "A Medicare program that lowers drug plan premiums, deductibles and copays for people with limited income and savings.": "Программа Medicare, которая снижает взносы, франшизы и доплаты по плану лекарств для людей с небольшим доходом и сбережениями.",
+ "A note from Keystone's founder": "Слово основателя Keystone",
  "A notebook for call notes": "Блокнот для записей о звонках",
  "A premium tax credit lowers your monthly payment. If your income is lower, Silver plans may also lower your deductible and copays.": "Налоговый вычет на взносы снижает ваш ежемесячный платёж. При небольшом доходе планы уровня Silver могут снизить и франшизу, и доплаты.",
  "A problem with a translation in Keystone": "Проблема с переводом в Keystone",
@@ -75,7 +76,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Подача заявления бесплатна. Никогда не платите никому за подачу заявления вместо вас.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "Одобрение не гарантировано, а у коммерческих больниц могут быть другие правила.",
  "Arms straight, elbows locked": "Руки прямые, локти зафиксированы",
- "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "За время работы фельдшером скорой помощи (EMT) чаще всего мне задавали вопрос: «Сколько мне это будет стоить?» Мне также часто приходилось помогать пациентам, для которых английский не был родным языком, и то, что их не понимают, вызывало у них сильную тревогу.",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” In moments when patients should have been focused on their health, many were worried about whether they could afford the care they needed. I also cared for patients whose first language was not English and witnessed how the fear of not being understood made an already vulnerable moment even more difficult.": "Во время работы на скорой помощи (EMT) чаще всего мне задавали вопрос: «Сколько мне это будет стоить?» В моменты, когда пациенты должны были думать о своём здоровье, многие переживали, смогут ли они оплатить нужную им помощь. Мне также приходилось помогать пациентам, для которых английский не был родным, и видеть, как страх быть непонятым делал и без того уязвимый момент ещё тяжелее.",
  "Ask a community health center": "Обратитесь в общественный медицинский центр",
  "Ask a hospital to lower or forgive a bill": "Попросите больницу снизить или списать счёт",
  "Ask about a 90-day supply": "Спросите о запасе на 90 дней",
@@ -502,7 +503,6 @@
  "Mobile navigation": "Мобильная навигация",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "С понедельника по пятницу, с 8:00 до 19:00 по местному времени. Телетайп (TTY): 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "С понедельника по пятницу, с 8:00 до 20:00 по восточному времени. Телетайп (TTY): 711.",
- "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "Чаще всего эти два барьера шли рука об руку. Keystone существует, чтобы убрать оба, потому что каждый заслуживает доступной и качественной медицинской помощи на своём языке.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "Большинство решений принимается меньше чем за неделю. Если через неделю ответа нет, позвоните, а не подавайте заявление снова.",
  "Most options give you 60 days from that date, so start right away.": "В большинстве случаев у вас есть 60 дней с этой даты, поэтому начинайте сразу.",
  "My bill looks wrong": "Мой счёт выглядит неправильным",
@@ -525,6 +525,7 @@
  "Nothing you translate is saved": "Ничего из переведённого не сохраняется",
  "Official websites": "Официальные сайты",
  "Official websites and phone numbers": "Официальные сайты и телефоны",
+ "Often, these two barriers went hand in hand. Those personal interactions became the foundation for Keystone, built on the belief that no one should have to question whether they can afford the care they need or whether their concerns will be understood. Everyone deserves access to quality, affordable healthcare in their own language.": "Часто эти два барьера шли рука об руку. Эти личные встречи стали основой Keystone, созданного с убеждением, что никому не нужно сомневаться, сможет ли он оплатить необходимую помощь и поймут ли его опасения. Каждый заслуживает доступной и качественной медицинской помощи на своём языке.",
  "Older adults with limited income and savings": "Пожилые люди с небольшими доходом и сбережениями",
  "Once approved, choose a doctor. The Dentist Locator on InsureKidsNow.gov finds dentists who take Medicaid and CHIP.": "После одобрения выберите врача. Поиск стоматологов на InsureKidsNow.gov находит стоматологов, принимающих Medicaid и CHIP.",
  "Once enrolled, choose a VA provider and make your first appointment.": "После оформления выберите поставщика VA и запишитесь на первый приём.",
@@ -866,5 +867,5 @@
  "Your shoulders right above your hands": "Плечи прямо над руками",
  "Your Social Security benefit letter or pension statements": "Письмо о пособии Social Security или пенсионные выписки",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Штат может запросить подтверждения, например расчётные листки. Отправьте их до даты, указанной в письме, чтобы заявление не закрыли.",
- "__version": "954065494d"
+ "__version": "e701123c7a"
 }

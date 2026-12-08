@@ -24,6 +24,7 @@
  "A letter or notice showing when your coverage ended": "Una carta o aviso que muestre cuándo terminó su cobertura",
  "A list of your doctors and medicines": "Una lista de sus médicos y medicamentos",
  "A Medicare program that lowers drug plan premiums, deductibles and copays for people with limited income and savings.": "Un programa de Medicare que reduce las primas, los deducibles y los copagos del plan de medicamentos para personas con ingresos y ahorros limitados.",
+ "A note from Keystone's founder": "Una nota de quien fundó Keystone",
  "A notebook for call notes": "Un cuaderno para anotar las llamadas",
  "A premium tax credit lowers your monthly payment. If your income is lower, Silver plans may also lower your deductible and copays.": "Un crédito fiscal para la prima reduce su pago mensual. Si sus ingresos son más bajos, los planes Plata también pueden reducir su deducible y sus copagos.",
  "A problem with a translation in Keystone": "Un problema con una traducción en Keystone",
@@ -75,7 +76,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Solicitar es gratis. Nunca pague a nadie para que solicite por usted.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "La aprobación no está garantizada, y los hospitales con fines de lucro pueden tener otras reglas.",
  "Arms straight, elbows locked": "Brazos rectos, codos fijos",
- "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Como técnico de emergencias médicas (EMT), la pregunta que más me hacían era «¿Cuánto me va a costar esto?». También atendía a menudo a pacientes cuyo primer idioma no era el inglés, y no sentirse comprendidos les causaba mucha ansiedad.",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” In moments when patients should have been focused on their health, many were worried about whether they could afford the care they needed. I also cared for patients whose first language was not English and witnessed how the fear of not being understood made an already vulnerable moment even more difficult.": "Durante mi trabajo como EMT, la pregunta que más me hacían era «¿Cuánto me va a costar esto?». En momentos en que los pacientes deberían haberse concentrado en su salud, muchos estaban preocupados por si podrían pagar la atención que necesitaban. También atendí a pacientes cuyo primer idioma no era el inglés y vi cómo el miedo a no ser comprendidos hacía aún más difícil un momento ya de por sí vulnerable.",
  "Ask a community health center": "Pregunte en un centro de salud comunitario",
  "Ask a hospital to lower or forgive a bill": "Pida a un hospital que reduzca o perdone una factura",
  "Ask about a 90-day supply": "Pregunte por un suministro de 90 días",
@@ -502,7 +503,6 @@
  "Mobile navigation": "Navegación móvil",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "De lunes a viernes, de 8 a. m. a 7 p. m. hora local. TTY: 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "De lunes a viernes, de 8 a. m. a 8 p. m. hora del Este. TTY: 711.",
- "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "La mayoría de las veces, esas dos barreras iban juntas. Keystone existe para derribar ambas, porque todas las personas merecen atención de calidad y asequible en su propio idioma.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "La mayoría de las decisiones tardan menos de una semana. Si no le responden en una semana, llame en lugar de volver a presentar la solicitud.",
  "Most options give you 60 days from that date, so start right away.": "La mayoría de las opciones le dan 60 días desde esa fecha, así que empiece de inmediato.",
  "My bill looks wrong": "Mi factura parece incorrecta",
@@ -525,6 +525,7 @@
  "Nothing you translate is saved": "No se guarda nada de lo que traduce",
  "Official websites": "Sitios web oficiales",
  "Official websites and phone numbers": "Sitios web y teléfonos oficiales",
+ "Often, these two barriers went hand in hand. Those personal interactions became the foundation for Keystone, built on the belief that no one should have to question whether they can afford the care they need or whether their concerns will be understood. Everyone deserves access to quality, affordable healthcare in their own language.": "A menudo, estas dos barreras iban de la mano. Esas experiencias personales se convirtieron en la base de Keystone, creado con la convicción de que nadie debería tener que preguntarse si puede pagar la atención que necesita o si sus preocupaciones serán comprendidas. Todas las personas merecen acceso a atención médica de calidad y asequible en su propio idioma.",
  "Older adults with limited income and savings": "Adultos mayores con ingresos y ahorros limitados",
  "Once approved, choose a doctor. The Dentist Locator on InsureKidsNow.gov finds dentists who take Medicaid and CHIP.": "Una vez aprobado, elija un médico. El localizador de dentistas de InsureKidsNow.gov encuentra dentistas que aceptan Medicaid y CHIP.",
  "Once enrolled, choose a VA provider and make your first appointment.": "Una vez inscrito, elija un proveedor de VA y haga su primera cita.",
@@ -866,5 +867,5 @@
  "Your shoulders right above your hands": "Sus hombros justo encima de sus manos",
  "Your Social Security benefit letter or pension statements": "Su carta de beneficios del Seguro Social o estados de cuenta de pensión",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Su estado puede pedir pruebas, como talones de pago. Envíelas antes de la fecha de la carta para que no cierren su solicitud.",
- "__version": "954065494d"
+ "__version": "e701123c7a"
 }

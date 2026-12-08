@@ -24,6 +24,7 @@
  "A letter or notice showing when your coverage ended": "Sulat o abiso na nagpapakita kung kailan natapos ang iyong coverage",
  "A list of your doctors and medicines": "Listahan ng iyong mga doktor at gamot",
  "A Medicare program that lowers drug plan premiums, deductibles and copays for people with limited income and savings.": "Isang programa ng Medicare na nagpapababa ng premium, deductible, at copay ng drug plan para sa mga taong limitado ang kita at ipon.",
+ "A note from Keystone's founder": "Mensahe mula sa nagtatag ng Keystone",
  "A notebook for call notes": "Kuwaderno para sa mga tala ng tawag",
  "A premium tax credit lowers your monthly payment. If your income is lower, Silver plans may also lower your deductible and copays.": "Pinabababa ng premium tax credit ang buwanang bayad mo. Kung mas mababa ang kita mo, maaari ring pababain ng mga Silver plan ang deductible at copay mo.",
  "A problem with a translation in Keystone": "Problema sa isang salin sa Keystone",
@@ -75,7 +76,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Libre ang pag-apply. Huwag kailanman magbayad sa sinuman para mag-apply para sa iyo.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "Hindi garantisado ang pag-apruba, at maaaring iba ang patakaran ng mga for-profit na ospital.",
  "Arms straight, elbows locked": "Tuwid ang braso, nakakandado ang siko",
- "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Bilang isang EMT, ang tanong na pinakamadalas itanong sa akin ay “Magkano ang babayaran ko rito?” Madalas din akong mag-alaga ng mga pasyenteng hindi Ingles ang unang wika, at ang hindi pagkakaintindihan ay nagdulot sa kanila ng matinding pagkabalisa.",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” In moments when patients should have been focused on their health, many were worried about whether they could afford the care they needed. I also cared for patients whose first language was not English and witnessed how the fear of not being understood made an already vulnerable moment even more difficult.": "Bilang isang EMT, ang tanong na pinakamadalas itanong sa akin ay “Magkano ang babayaran ko rito?” Sa mga sandaling dapat ay nakatuon ang mga pasyente sa kanilang kalusugan, marami ang nag-aalala kung kaya ba nilang bayaran ang pangangalagang kailangan nila. Nag-alaga rin ako ng mga pasyenteng hindi Ingles ang unang wika at nakita ko kung paano pinahirap pa ng takot na hindi sila maintindihan ang isang sandaling mahina na sila.",
  "Ask a community health center": "Magtanong sa community health center",
  "Ask a hospital to lower or forgive a bill": "Hilingin sa ospital na bawasan o patawarin ang bill",
  "Ask about a 90-day supply": "Magtanong tungkol sa 90 araw na supply",
@@ -502,7 +503,6 @@
  "Mobile navigation": "Mobile navigation",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "Lunes hanggang Biyernes, 8 a.m. hanggang 7 p.m. lokal na oras. TTY: 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "Lunes hanggang Biyernes, 8 a.m. hanggang 8 p.m. Eastern. TTY: 711.",
- "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "Kadalasan, magkasama ang dalawang hadlang na iyon. Narito ang Keystone para buwagin ang pareho, dahil karapat-dapat ang lahat sa abot-kaya at de-kalidad na pangangalaga sa sarili nilang wika.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "Karamihan ng desisyon ay inaabot nang wala pang isang linggo. Kung wala pang balita pagkalipas ng isang linggo, tumawag sa halip na mag-apply ulit.",
  "Most options give you 60 days from that date, so start right away.": "Karamihan ng opsyon ay nagbibigay ng 60 araw mula sa petsang iyon, kaya magsimula agad.",
  "My bill looks wrong": "Mukhang mali ang bill ko",
@@ -525,6 +525,7 @@
  "Nothing you translate is saved": "Walang na-save sa anumang isinasalin ninyo",
  "Official websites": "Mga opisyal na website",
  "Official websites and phone numbers": "Mga opisyal na website at numero ng telepono",
+ "Often, these two barriers went hand in hand. Those personal interactions became the foundation for Keystone, built on the belief that no one should have to question whether they can afford the care they need or whether their concerns will be understood. Everyone deserves access to quality, affordable healthcare in their own language.": "Kadalasan, magkasama ang dalawang hadlang na ito. Ang mga personal na karanasang iyon ang naging pundasyon ng Keystone, na itinayo sa paniniwalang walang sinuman ang dapat mag-alinlangan kung kaya ba nilang bayaran ang pangangalagang kailangan nila o kung mauunawaan ba ang kanilang mga alalahanin. Karapat-dapat ang lahat sa de-kalidad at abot-kayang pangangalagang pangkalusugan sa sarili nilang wika.",
  "Older adults with limited income and savings": "Matatanda na limitado ang kita at ipon",
  "Once approved, choose a doctor. The Dentist Locator on InsureKidsNow.gov finds dentists who take Medicaid and CHIP.": "Kapag naaprubahan, pumili ng doktor. Nakakahanap ang Dentist Locator sa InsureKidsNow.gov ng mga dentistang tumatanggap ng Medicaid at CHIP.",
  "Once enrolled, choose a VA provider and make your first appointment.": "Kapag naka-enroll na, pumili ng VA provider at gawin ang unang appointment.",
@@ -866,5 +867,5 @@
  "Your shoulders right above your hands": "Ang inyong mga balikat sa ibabaw mismo ng mga kamay",
  "Your Social Security benefit letter or pension statements": "Ang sulat ng benepisyo ninyo sa Social Security o mga statement ng pensyon",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Maaaring humingi ng patunay ang inyong estado, gaya ng pay stub. Ipadala ito bago ang petsa sa sulat para hindi maisara ang inyong aplikasyon.",
- "__version": "954065494d"
+ "__version": "e701123c7a"
 }

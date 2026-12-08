@@ -378,15 +378,18 @@ export function AboutPage({ go }: { go: (page: Page) => void }) {
         <div className="about-story-grid">
           <p data-reveal>
             {t(
-              'As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.',
+              'As an EMT, the question I was asked most often was “How much is this going to cost me?” In moments when patients should have been focused on their health, many were worried about whether they could afford the care they needed. I also cared for patients whose first language was not English and witnessed how the fear of not being understood made an already vulnerable moment even more difficult.',
             )}
           </p>
           <p data-reveal>
             {t(
-              'More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.',
+              'Often, these two barriers went hand in hand. Those personal interactions became the foundation for Keystone, built on the belief that no one should have to question whether they can afford the care they need or whether their concerns will be understood. Everyone deserves access to quality, affordable healthcare in their own language.',
             )}
           </p>
         </div>
+        <p className="about-story-sign" data-reveal>
+          — {t("A note from Keystone's founder")}
+        </p>
       </section>
 
       <section className="about-stats" aria-label={t('Keystone by the numbers')}>

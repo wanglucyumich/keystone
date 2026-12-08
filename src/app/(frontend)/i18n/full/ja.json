@@ -24,6 +24,7 @@
  "A letter or notice showing when your coverage ended": "保険がいつ終了したかがわかる手紙や通知",
  "A list of your doctors and medicines": "かかりつけの医師と薬のリスト",
  "A Medicare program that lowers drug plan premiums, deductibles and copays for people with limited income and savings.": "収入や貯蓄が少ない人のために、薬のプランの保険料、免責額、自己負担額を下げるMedicareの制度です。",
+ "A note from Keystone's founder": "Keystone 創設者より",
  "A notebook for call notes": "電話のメモ用ノート",
  "A premium tax credit lowers your monthly payment. If your income is lower, Silver plans may also lower your deductible and copays.": "保険料税額控除で毎月の保険料が下がります。収入が低い場合は、シルバープランで免責額や自己負担額も下がることがあります。",
  "A problem with a translation in Keystone": "Keystoneの翻訳の問題",
@@ -75,7 +76,7 @@
  "Applying is free. Never pay anyone to apply for you.": "申し込みは無料です。代わりに申し込むためにお金を払ってはいけません。",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "承認は保証されません。営利病院は規則が異なる場合があります。",
  "Arms straight, elbows locked": "腕はまっすぐ、ひじは曲げない",
- "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "救急救命士（EMT）として、いちばんよく聞かれた質問は「これはいくらかかりますか？」でした。また、英語が第一言語ではない患者さんを担当することも多く、言葉が通じないことで大きな不安を感じていました。",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” In moments when patients should have been focused on their health, many were worried about whether they could afford the care they needed. I also cared for patients whose first language was not English and witnessed how the fear of not being understood made an already vulnerable moment even more difficult.": "救急救命士（EMT）として、いちばんよく聞かれた質問は「これはいくらかかりますか？」でした。本来なら自分の健康に集中すべき場面で、多くの患者さんが必要な医療の費用を払えるかどうかを心配していました。また、英語が第一言語ではない患者さんも担当し、理解してもらえないかもしれないという不安が、ただでさえ心細い瞬間をさらにつらいものにするのを目の当たりにしました。",
  "Ask a community health center": "地域の医療センターに相談する",
  "Ask a hospital to lower or forgive a bill": "病院に請求額の減額や免除を頼む",
  "Ask about a 90-day supply": "90日分の処方について聞く",
@@ -502,7 +503,6 @@
  "Mobile navigation": "モバイルナビゲーション",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "月曜〜金曜、現地時間午前 8 時〜午後 7 時。TTY：1-800-325-0778。",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "月曜〜金曜、米国東部時間午前 8 時〜午後 8 時。TTY：711。",
- "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "多くの場合、この2つの壁は一緒にやってきました。Keystone はその両方を取り除くためにあります。誰もが、自分の言語で、手の届く質の高い医療を受けるべきだからです。",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "ほとんどの審査は 1 週間以内に結果が出ます。1 週間たっても連絡がなければ、再申請せずに電話してください。",
  "Most options give you 60 days from that date, so start right away.": "ほとんどの選択肢はその日から 60 日の猶予があるので、すぐに始めましょう。",
  "My bill looks wrong": "請求書がおかしいと思う",
@@ -525,6 +525,7 @@
  "Nothing you translate is saved": "翻訳した内容は保存されません",
  "Official websites": "公式ウェブサイト",
  "Official websites and phone numbers": "公式ウェブサイトと電話番号",
+ "Often, these two barriers went hand in hand. Those personal interactions became the foundation for Keystone, built on the belief that no one should have to question whether they can afford the care they need or whether their concerns will be understood. Everyone deserves access to quality, affordable healthcare in their own language.": "この2つの壁は、多くの場合セットでやってきました。こうした一人ひとりとの出会いが Keystone の土台になりました。必要な医療を受けられるか、自分の不安をわかってもらえるか、誰もそんな心配をしなくてよいはずだ、という信念から生まれたのです。誰もが、自分の言語で、質が高く手の届く医療を受けられるべきです。",
  "Older adults with limited income and savings": "収入と貯蓄が限られている高齢者",
  "Once approved, choose a doctor. The Dentist Locator on InsureKidsNow.gov finds dentists who take Medicaid and CHIP.": "承認されたら医師を選びます。InsureKidsNow.gov の歯科医検索ツールで、Medicaid と CHIP が使える歯科医が見つかります。",
  "Once enrolled, choose a VA provider and make your first appointment.": "加入したら VA の医療機関を選び、最初の予約を入れます。",
@@ -866,5 +867,5 @@
  "Your shoulders right above your hands": "肩を手の真上に",
  "Your Social Security benefit letter or pension statements": "社会保障給付の通知書または年金明細",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "州から給与明細などの証明を求められることがあります。申請が打ち切られないよう、手紙に書かれた日までに送ってください。",
- "__version": "954065494d"
+ "__version": "e701123c7a"
 }

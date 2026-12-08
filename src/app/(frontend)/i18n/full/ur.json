@@ -24,6 +24,7 @@
  "A letter or notice showing when your coverage ended": "ایک خط یا نوٹس جس میں لکھا ہو کہ آپ کی کوریج کب ختم ہوئی",
  "A list of your doctors and medicines": "آپ کے ڈاکٹروں اور دواؤں کی فہرست",
  "A Medicare program that lowers drug plan premiums, deductibles and copays for people with limited income and savings.": "Medicare کا ایک پروگرام جو کم آمدنی اور بچت والے لوگوں کے لیے دوا کے پلان کے پریمیم، ڈیڈکٹیبل اور کو-پے کم کرتا ہے۔",
+ "A note from Keystone's founder": "Keystone کے بانی کی طرف سے",
  "A notebook for call notes": "کالز کے نوٹس کے لیے ایک نوٹ بک",
  "A premium tax credit lowers your monthly payment. If your income is lower, Silver plans may also lower your deductible and copays.": "پریمیم ٹیکس کریڈٹ آپ کی ماہانہ ادائیگی کم کرتا ہے۔ اگر آپ کی آمدنی کم ہے تو Silver پلان آپ کا ڈیڈکٹیبل اور کو-پے بھی کم کر سکتے ہیں۔",
  "A problem with a translation in Keystone": "Keystone میں کسی ترجمے میں مسئلہ",
@@ -75,7 +76,7 @@
  "Applying is free. Never pay anyone to apply for you.": "درخواست دینا مفت ہے۔ اپنی طرف سے درخواست دینے کے لیے کبھی کسی کو پیسے نہ دیں۔",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "منظوری کی ضمانت نہیں ہے، اور منافع کمانے والے ہسپتالوں کے قواعد مختلف ہو سکتے ہیں۔",
  "Arms straight, elbows locked": "بازو سیدھے، کہنیاں سخت",
- "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "ایک EMT کے طور پر مجھ سے سب سے زیادہ پوچھا جانے والا سوال یہ تھا: ”اس پر میرا کتنا خرچ آئے گا؟“ مجھے اکثر ایسے مریضوں کی دیکھ بھال بھی کرنی پڑتی تھی جن کی پہلی زبان انگریزی نہیں تھی، اور سمجھے نہ جانے سے انہیں بہت پریشانی ہوتی تھی۔",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” In moments when patients should have been focused on their health, many were worried about whether they could afford the care they needed. I also cared for patients whose first language was not English and witnessed how the fear of not being understood made an already vulnerable moment even more difficult.": "ایک EMT کے طور پر مجھ سے سب سے زیادہ پوچھا جانے والا سوال یہ تھا: ”اس پر میرا کتنا خرچ آئے گا؟“ ان لمحوں میں جب مریضوں کی توجہ اپنی صحت پر ہونی چاہیے تھی، بہت سے لوگ اس فکر میں تھے کہ کیا وہ اپنی ضرورت کی دیکھ بھال کا خرچ اٹھا سکیں گے۔ مجھے ایسے مریضوں کی دیکھ بھال بھی کرنی پڑی جن کی پہلی زبان انگریزی نہیں تھی، اور میں نے دیکھا کہ سمجھے نہ جانے کا خوف پہلے سے نازک لمحے کو اور بھی مشکل بنا دیتا تھا۔",
  "Ask a community health center": "کسی کمیونٹی ہیلتھ سینٹر سے پوچھیں",
  "Ask a hospital to lower or forgive a bill": "ہسپتال سے بل کم یا معاف کرنے کو کہیں",
  "Ask about a 90-day supply": "90 دن کی دوا کے بارے میں پوچھیں",
@@ -502,7 +503,6 @@
  "Mobile navigation": "موبائل نیویگیشن",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "پیر سے جمعہ، مقامی وقت صبح 8 سے شام 7 بجے تک۔ TTY: 1-800-325-0778۔",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "پیر سے جمعہ، ایسٹرن وقت صبح 8 سے رات 8 بجے تک۔ TTY: 711۔",
- "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "زیادہ تر یہ دونوں رکاوٹیں ایک ساتھ آتی تھیں۔ Keystone ان دونوں کو دور کرنے کے لیے ہے، کیونکہ ہر شخص اپنی زبان میں سستی اور معیاری دیکھ بھال کا حق دار ہے۔",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "زیادہ تر فیصلے ایک ہفتے سے کم میں ہو جاتے ہیں۔ اگر ایک ہفتے بعد بھی جواب نہ آئے تو دوبارہ درخواست دینے کے بجائے فون کریں۔",
  "Most options give you 60 days from that date, so start right away.": "زیادہ تر اختیارات میں اس تاریخ سے 60 دن ملتے ہیں، اس لیے فوراً شروع کریں۔",
  "My bill looks wrong": "میرا بل غلط لگتا ہے",
@@ -525,6 +525,7 @@
  "Nothing you translate is saved": "آپ کا ترجمہ کیا گیا کچھ بھی محفوظ نہیں ہوتا",
  "Official websites": "سرکاری ویب سائٹس",
  "Official websites and phone numbers": "سرکاری ویب سائٹس اور فون نمبر",
+ "Often, these two barriers went hand in hand. Those personal interactions became the foundation for Keystone, built on the belief that no one should have to question whether they can afford the care they need or whether their concerns will be understood. Everyone deserves access to quality, affordable healthcare in their own language.": "اکثر یہ دونوں رکاوٹیں ساتھ ساتھ چلتی تھیں۔ یہی ذاتی تجربات Keystone کی بنیاد بنے، اس یقین کے ساتھ کہ کسی کو یہ سوچنا نہ پڑے کہ کیا وہ اپنی ضرورت کی دیکھ بھال کا خرچ اٹھا سکتا ہے یا اس کی تشویش سمجھی جائے گی یا نہیں۔ ہر شخص اپنی زبان میں معیاری اور سستی صحت کی دیکھ بھال تک رسائی کا حق دار ہے۔",
  "Older adults with limited income and savings": "محدود آمدنی اور بچت والے بزرگ",
  "Once approved, choose a doctor. The Dentist Locator on InsureKidsNow.gov finds dentists who take Medicaid and CHIP.": "منظوری کے بعد ڈاکٹر چنیں۔ InsureKidsNow.gov پر ڈینٹسٹ لوکیٹر Medicaid اور CHIP قبول کرنے والے دندان ساز تلاش کرتا ہے۔",
  "Once enrolled, choose a VA provider and make your first appointment.": "اندراج کے بعد کوئی VA فراہم کنندہ چنیں اور اپنی پہلی ملاقات کا وقت لیں۔",
@@ -866,5 +867,5 @@
  "Your shoulders right above your hands": "آپ کے کندھے ہاتھوں کے بالکل اوپر",
  "Your Social Security benefit letter or pension statements": "آپ کا Social Security فوائد کا خط یا پنشن اسٹیٹمنٹس",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "آپ کی ریاست تنخواہ کی پرچیوں جیسا ثبوت مانگ سکتی ہے۔ خط میں دی گئی تاریخ سے پہلے بھیجیں تاکہ آپ کی درخواست بند نہ ہو۔",
- "__version": "954065494d"
+ "__version": "e701123c7a"
 }

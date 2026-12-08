@@ -24,6 +24,7 @@
  "A letter or notice showing when your coverage ended": "보험이 언제 끝났는지 보여주는 편지나 통지서",
  "A list of your doctors and medicines": "담당 의사와 복용 약 목록",
  "A Medicare program that lowers drug plan premiums, deductibles and copays for people with limited income and savings.": "소득과 저축이 적은 사람의 약 보험료, 공제액, 본인부담금을 낮춰 주는 Medicare 프로그램입니다.",
+ "A note from Keystone's founder": "Keystone 창립자의 한마디",
  "A notebook for call notes": "통화 내용을 적을 수첩",
  "A premium tax credit lowers your monthly payment. If your income is lower, Silver plans may also lower your deductible and copays.": "보험료 세액공제로 매달 내는 보험료가 줄어듭니다. 소득이 낮으면 실버 플랜에서 공제액과 본인부담금도 줄어들 수 있습니다.",
  "A problem with a translation in Keystone": "Keystone 번역에 문제가 있어요",
@@ -75,7 +76,7 @@
  "Applying is free. Never pay anyone to apply for you.": "신청은 무료입니다. 대신 신청해 주는 대가로 돈을 내지 마세요.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "승인이 보장되지 않으며, 영리 병원은 규정이 다를 수 있습니다.",
  "Arms straight, elbows locked": "팔은 곧게, 팔꿈치는 고정",
- "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "응급구조사(EMT)로 일하며 가장 자주 들은 질문은 “이거 비용이 얼마나 나올까요?”였습니다. 또한 영어가 모국어가 아닌 환자를 자주 돌보았는데, 말이 통하지 않는다는 것이 그분들께 큰 불안을 주었습니다.",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” In moments when patients should have been focused on their health, many were worried about whether they could afford the care they needed. I also cared for patients whose first language was not English and witnessed how the fear of not being understood made an already vulnerable moment even more difficult.": "응급구조사(EMT)로 일하며 가장 자주 들은 질문은 “이거 비용이 얼마나 나올까요?”였습니다. 환자들이 자신의 건강에만 집중해야 할 순간에도, 많은 분이 필요한 치료비를 감당할 수 있을지 걱정했습니다. 또한 영어가 모국어가 아닌 환자들을 돌보며, 이해받지 못할 것이라는 두려움이 이미 취약한 순간을 얼마나 더 힘들게 만드는지 직접 보았습니다.",
  "Ask a community health center": "지역 보건소에 문의하세요",
  "Ask a hospital to lower or forgive a bill": "병원에 청구서 감면이나 탕감 요청하기",
  "Ask about a 90-day supply": "90일분 처방에 대해 물어보세요",
@@ -502,7 +503,6 @@
  "Mobile navigation": "모바일 내비게이션",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "월요일~금요일, 현지 시간 오전 8시~오후 7시. TTY: 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "월요일~금요일, 동부 시간 오전 8시~오후 8시. TTY: 711.",
- "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "대부분의 경우 이 두 장벽은 함께 찾아왔습니다. Keystone은 이 둘을 모두 허물기 위해 존재합니다. 누구나 자신의 언어로 감당할 수 있는 양질의 의료를 받을 자격이 있기 때문입니다.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "대부분의 결정은 일주일 안에 나옵니다. 일주일이 지나도 연락이 없으면 다시 신청하지 말고 전화하세요.",
  "Most options give you 60 days from that date, so start right away.": "대부분의 방법은 그 날짜부터 60일의 기간이 있으니 바로 시작하세요.",
  "My bill looks wrong": "청구서가 잘못된 것 같아요",
@@ -525,6 +525,7 @@
  "Nothing you translate is saved": "번역한 내용은 저장되지 않습니다",
  "Official websites": "공식 웹사이트",
  "Official websites and phone numbers": "공식 웹사이트 및 전화번호",
+ "Often, these two barriers went hand in hand. Those personal interactions became the foundation for Keystone, built on the belief that no one should have to question whether they can afford the care they need or whether their concerns will be understood. Everyone deserves access to quality, affordable healthcare in their own language.": "이 두 장벽은 함께 찾아오는 경우가 많았습니다. 이러한 개인적인 경험이 Keystone의 토대가 되었습니다. 누구도 필요한 치료를 감당할 수 있을지, 자신의 걱정이 제대로 이해될지 고민하지 않아도 되어야 한다는 믿음에서 시작되었습니다. 누구나 자신의 언어로 양질의, 감당할 수 있는 의료를 받을 자격이 있습니다.",
  "Older adults with limited income and savings": "소득과 저축이 적은 노인",
  "Once approved, choose a doctor. The Dentist Locator on InsureKidsNow.gov finds dentists who take Medicaid and CHIP.": "승인되면 의사를 선택하세요. InsureKidsNow.gov의 치과 찾기 도구로 Medicaid와 CHIP을 받는 치과의사를 찾을 수 있습니다.",
  "Once enrolled, choose a VA provider and make your first appointment.": "가입 후 VA 의료 제공자를 선택하고 첫 예약을 잡으세요.",
@@ -866,5 +867,5 @@
  "Your shoulders right above your hands": "어깨를 손 바로 위에",
  "Your Social Security benefit letter or pension statements": "사회보장 수당 안내서 또는 연금 명세서",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "주에서 급여 명세서 같은 증빙을 요청할 수 있습니다. 신청이 종료되지 않도록 편지에 적힌 날짜 전에 보내세요.",
- "__version": "954065494d"
+ "__version": "e701123c7a"
 }

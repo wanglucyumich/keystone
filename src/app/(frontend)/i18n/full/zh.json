@@ -24,6 +24,7 @@
  "A letter or notice showing when your coverage ended": "显示您的保险何时结束的信件或通知",
  "A list of your doctors and medicines": "您的医生和药物清单",
  "A Medicare program that lowers drug plan premiums, deductibles and copays for people with limited income and savings.": "一项 Medicare 计划，为收入和储蓄有限的人降低药物计划的保费、免赔额和自付额。",
+ "A note from Keystone's founder": "来自 Keystone 创始人的话",
  "A notebook for call notes": "记录通话内容的笔记本",
  "A premium tax credit lowers your monthly payment. If your income is lower, Silver plans may also lower your deductible and copays.": "保费税收抵免可降低您每月的保费。如果收入较低，银级（Silver）计划还可能降低免赔额和自付额。",
  "A problem with a translation in Keystone": "Keystone 中的翻译有问题",
@@ -75,7 +76,7 @@
  "Applying is free. Never pay anyone to apply for you.": "申请是免费的。切勿付钱请人代您申请。",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "不保证一定获批，营利性医院的规定可能不同。",
  "Arms straight, elbows locked": "手臂伸直，肘部锁定",
- "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "作为一名急救员（EMT），我最常被问到的问题是：“这要花我多少钱？”我也经常照护母语不是英语的病人，而无法被理解让他们非常焦虑。",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” In moments when patients should have been focused on their health, many were worried about whether they could afford the care they needed. I also cared for patients whose first language was not English and witnessed how the fear of not being understood made an already vulnerable moment even more difficult.": "作为一名急救员（EMT），我最常被问到的问题是：“这要花我多少钱？”在病人本该专注于自己健康的时刻，许多人却在担心自己能否负担得起所需的医疗。我也照护过母语不是英语的病人，亲眼看到害怕不被理解的恐惧，让本已脆弱的时刻变得更加艰难。",
  "Ask a community health center": "向社区卫生中心咨询",
  "Ask a hospital to lower or forgive a bill": "请医院减免账单",
  "Ask about a 90-day supply": "询问 90 天用量",
@@ -502,7 +503,6 @@
  "Mobile navigation": "移动端导航",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "周一至周五，当地时间上午 8 点至晚上 7 点。TTY：1-800-325-0778。",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "周一至周五，美东时间上午 8 点至晚上 8 点。TTY：711。",
- "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "很多时候，这两道障碍是同时出现的。Keystone 的存在就是为了打破这两道障碍，因为每个人都应该用自己的语言获得负担得起的优质医疗。",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "大多数决定不到一周就会做出。如果一周后仍没有消息，请打电话询问，不要重新申请。",
  "Most options give you 60 days from that date, so start right away.": "大多数选项从该日期起给您 60 天时间，所以请马上开始。",
  "My bill looks wrong": "我的账单好像有问题",
@@ -525,6 +525,7 @@
  "Nothing you translate is saved": "您翻译的任何内容都不会保存",
  "Official websites": "官方网站",
  "Official websites and phone numbers": "官方网站和电话",
+ "Often, these two barriers went hand in hand. Those personal interactions became the foundation for Keystone, built on the belief that no one should have to question whether they can afford the care they need or whether their concerns will be understood. Everyone deserves access to quality, affordable healthcare in their own language.": "这两道障碍常常相伴而来。这些亲身经历成为了 Keystone 的基础。我们相信，没有人应该担心自己是否负担得起所需的医疗，或自己的担忧能否被理解。每个人都应该能用自己的语言获得优质、负担得起的医疗服务。",
  "Older adults with limited income and savings": "收入和储蓄有限的老年人",
  "Once approved, choose a doctor. The Dentist Locator on InsureKidsNow.gov finds dentists who take Medicaid and CHIP.": "获批后，选择一位医生。InsureKidsNow.gov 上的牙医查找工具可以找到接受 Medicaid 和 CHIP 的牙医。",
  "Once enrolled, choose a VA provider and make your first appointment.": "登记后，选择一位 VA 医疗服务提供者，并预约首次就诊。",
@@ -866,5 +867,5 @@
  "Your shoulders right above your hands": "双肩正在双手上方",
  "Your Social Security benefit letter or pension statements": "社会安全福利信或养老金明细",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "州政府可能会要求证明，例如工资单。请在信中注明的日期前寄出，以免申请被关闭。",
- "__version": "954065494d"
+ "__version": "e701123c7a"
 }

@@ -5711,6 +5711,13 @@ html.contrast-high .text-link {
   font-size: clamp(17px, 1.6vw, 20px);
   line-height: 1.65;
 }
+.about-story-sign {
+  margin: 28px 0 0;
+  color: var(--teal-text);
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.7vw, 21px);
+  font-style: italic;
+}
 .about-story-grid p + p {
   --delay: 120ms;
 }

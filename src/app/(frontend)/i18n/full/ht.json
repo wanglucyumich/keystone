@@ -24,6 +24,7 @@
  "A letter or notice showing when your coverage ended": "Yon lèt oswa avi ki montre ki lè asirans ou te fini",
  "A list of your doctors and medicines": "Yon lis doktè ak medikaman ou yo",
  "A Medicare program that lowers drug plan premiums, deductibles and copays for people with limited income and savings.": "Yon pwogram Medicare ki bese prim, franchiz ak kopeman plan medikaman pou moun ki gen ti revni ak ti ekonomi.",
+ "A note from Keystone's founder": "Yon mesaj fondatè Keystone",
  "A notebook for call notes": "Yon kaye pou ekri apèl yo",
  "A premium tax credit lowers your monthly payment. If your income is lower, Silver plans may also lower your deductible and copays.": "Yon kredi taks sou prim nan bese peman chak mwa ou. Si revni w pi ba, plan Silver yo ka bese franchiz ak kopeman ou tou.",
  "A problem with a translation in Keystone": "Yon pwoblèm ak yon tradiksyon nan Keystone",
@@ -75,7 +76,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Aplike gratis. Pa janm peye pèsonn pou aplike pou ou.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "Apwobasyon pa garanti, epi lopital ki fè pwofi ka gen lòt règ.",
  "Arms straight, elbows locked": "Bra dwat, koud bloke",
- "As an EMT, the question I was asked most often was “How much is this going to cost me?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Kòm EMT, kesyon moun te poze m pi souvan se te “Konbyen sa a pral koute m?” Mwen te konn okipe pasyan ki pa t gen anglè kòm premye lang yo tou, e lefèt moun pa t konprann yo te ba yo anpil enkyetid.",
+ "As an EMT, the question I was asked most often was “How much is this going to cost me?” In moments when patients should have been focused on their health, many were worried about whether they could afford the care they needed. I also cared for patients whose first language was not English and witnessed how the fear of not being understood made an already vulnerable moment even more difficult.": "Kòm EMT, kesyon moun te poze m pi souvan se te “Konbyen sa a pral koute m?” Nan moman kote pasyan yo ta dwe konsantre sou sante yo, anpil ladan yo te enkyete pou konnen si yo t ap ka peye swen yo te bezwen an. Mwen te okipe pasyan ki pa t gen anglè kòm premye lang yo tou, e mwen te wè kijan laperèz pou moun pa konprann yo te fè yon moman ki te deja frajil vin pi difisil toujou.",
  "Ask a community health center": "Mande nan yon sant sante kominotè",
  "Ask a hospital to lower or forgive a bill": "Mande yon lopital pou bese oswa padone yon bòdwo",
  "Ask about a 90-day supply": "Mande pou yon pwovizyon 90 jou",
@@ -502,7 +503,6 @@
  "Mobile navigation": "Navigasyon mobil",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "Lendi rive vandredi, 8è dimaten rive 7è diswa lè lokal. TTY: 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "Lendi rive vandredi, 8è dimaten rive 8è diswa lè Lès. TTY: 711.",
- "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "Pifò tan, de baryè sa yo te vini ansanm. Keystone la pou kraze toude, paske tout moun merite swen bon kalite ki pa koute twò chè nan pwòp lang yo.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "Pifò desizyon pran mwens pase yon semèn. Si w pa tande anyen apre yon semèn, rele olye w aplike ankò.",
  "Most options give you 60 days from that date, so start right away.": "Pifò opsyon ba w 60 jou apati dat sa a, kidonk kòmanse tousuit.",
  "My bill looks wrong": "Bòdwo mwen sanble pa kòrèk",
@@ -525,6 +525,7 @@
  "Nothing you translate is saved": "Yo pa sere anyen ou tradui",
  "Official websites": "Sit entènèt ofisyèl",
  "Official websites and phone numbers": "Sit entènèt ak nimewo telefòn ofisyèl",
+ "Often, these two barriers went hand in hand. Those personal interactions became the foundation for Keystone, built on the belief that no one should have to question whether they can afford the care they need or whether their concerns will be understood. Everyone deserves access to quality, affordable healthcare in their own language.": "Souvan, de baryè sa yo te mache ansanm. Eksperyans pèsonèl sa yo te vin fondasyon Keystone, ki bati sou kwayans pèsonn pa ta dwe mande tèt yo si yo ka peye swen yo bezwen oswa si moun ap konprann enkyetid yo. Tout moun merite gen aksè a swen sante bon kalite, ki pa koute twò chè, nan pwòp lang yo.",
  "Older adults with limited income and savings": "Granmoun ki gen ti revni ak ti ekonomi",
  "Once approved, choose a doctor. The Dentist Locator on InsureKidsNow.gov finds dentists who take Medicaid and CHIP.": "Yon fwa yo apwouve w, chwazi yon doktè. Zouti rechèch dantis sou InsureKidsNow.gov jwenn dantis ki aksepte Medicaid ak CHIP.",
  "Once enrolled, choose a VA provider and make your first appointment.": "Yon fwa w enskri, chwazi yon founisè VA epi pran premye randevou w.",
@@ -866,5 +867,5 @@
  "Your shoulders right above your hands": "Zepòl ou jis anwo men w",
  "Your Social Security benefit letter or pension statements": "Lèt benefis Sekirite Sosyal ou oswa relve pansyon",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Eta w ka mande prèv, tankou fich peman. Voye yo anvan dat ki sou lèt la pou yo pa fèmen aplikasyon w.",
- "__version": "954065494d"
+ "__version": "e701123c7a"
 }
