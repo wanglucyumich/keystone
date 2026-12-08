@@ -63,7 +63,6 @@ export function Onboarding({
   const visibleLanguages = languages.filter((item) =>
     `${item.native} ${item.english} ${languageName(item.code)} ${item.code}`.toLowerCase().includes(query),
   )
-  const totalSteps = 4
 
   const finish = () => {
     rememberedStep = 0
@@ -75,11 +74,6 @@ export function Onboarding({
     <div className="onboarding-shell" dir={dir}>
       <header className="onboarding-header">
         <Brand tagline={t('Healthcare that puts people first.')} />
-        <div className="onboarding-header-actions">
-          <span aria-label={`${t('Step')} ${step + 1} ${t('of')} ${totalSteps}`}>
-            {step + 1} / {totalSteps}
-          </span>
-        </div>
       </header>
       <main className="onboarding-main" id="main-content" tabIndex={-1}>
         {step === 0 && (
