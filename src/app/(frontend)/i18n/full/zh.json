@@ -636,7 +636,9 @@
  "Self-employed and gig workers": "自雇人士和零工",
  "Send any proof the state asks for": "寄送州政府要求的任何证明",
  "Send by email": "通过电子邮件发送",
+ "Send feedback": "发送反馈",
  "Send the application and keep copies": "提交申请并保留副本",
+ "Send us a message with the feedback form": "通过反馈表给我们留言",
  "Service providers": "服务提供商",
  "Share feedback": "提供反馈",
  "SHIP: free, unbiased Medicare counseling": "SHIP：免费、公正的 Medicare 咨询",
@@ -656,7 +658,6 @@
  "Social Security or pension statements": "社会安全或养老金明细",
  "Social Security will mail you a decision.": "社会安全局会把结果邮寄给您。",
  "Some clinics ask for proof of income or address.": "有些诊所会要求提供收入或住址证明。",
- "Some contact details on this page are still being set up.": "本页的部分联系信息仍在设置中。",
  "Some interface text is translated automatically and may read awkwardly.": "部分界面文字为自动翻译，读起来可能不太通顺。",
  "Some lawfully present immigrants can no longer get tax credits for Marketplace plans. A free local helper can check what applies to you.": "部分合法居留的移民已无法获得 Marketplace 计划的税收抵免。免费的本地协助员可以帮您查看适用情况。",
  "Some states charge a small monthly premium. Many families pay nothing.": "有些州每月收取少量保费。许多家庭无需付费。",
@@ -696,6 +697,7 @@
  "Tell us what happened": "告诉我们发生了什么",
  "Text you choose to translate": "您选择翻译的文字",
  "Text you translate is shared with Google LLC (Google Cloud Translation) only to perform the translation, and passes through our hosting provider, Figma, Inc. We do not share health data with any other company, affiliate, or person. We do not sell health data.": "您翻译的文字仅为完成翻译而发送给 Google LLC（Google Cloud Translation），并经过我们的托管服务商 Figma, Inc.。我们不会与任何其他公司、关联方或个人分享健康数据。我们不出售健康数据。",
+ "Thank you. Your feedback was sent.": "谢谢。您的反馈已发送。",
  "The 988 Suicide & Crisis Lifeline is free and open 24 hours a day. In danger, call 911.": "988 自杀与危机热线免费，全天 24 小时开放。如有危险，请拨打 911。",
  "The app and the website are the same Keystone. Every update reaches both at the same time.": "应用和网站是同一个 Keystone。每次更新都会同时到达两者。",
  "The bill": "账单",
@@ -719,6 +721,7 @@
  "To report a problem with Keystone itself, contact us:": "如需报告 Keystone 本身的问题，请联系我们：",
  "To the fullest extent the law allows, the operator of Keystone is not liable for indirect, incidental, or consequential damages, or for decisions made based on information from Keystone. Nothing in these Terms limits rights that cannot be limited under applicable law.": "在法律允许的最大范围内，Keystone 运营方不对间接、附带或后果性损害负责，也不对依据 Keystone 信息作出的决定负责。本条款中的任何内容均不限制适用法律下不可限制的权利。",
  "To use these rights, email us using the details below. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "如需行使这些权利，请按以下联系方式给我们发邮件。我们会在 45 天内回复。如果我们拒绝您的请求，请回复“申诉”二字，我们会重新审核。如果仍不满意，您可以联系所在州的总检察长。",
+ "To use these rights, send us a message with the feedback form and include a way to reach you. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "如需行使这些权利，请通过反馈表给我们留言，并留下联系方式。我们会在 45 天内回复。如果我们拒绝您的请求，请回复“申诉”二字，我们会重新审核。如果仍不满意，您可以联系所在州的总检察长。",
  "Top knee bent to stop rolling": "上方膝盖弯曲，防止翻转",
  "Trained helpers can walk you through applications for free, in person or by phone, and often in your language.": "受过培训的协助员可以免费指导您申请，可当面或电话办理，通常能使用您的语言。",
  "Trained helpers will go through it with you for free, often in your language.": "受过培训的协助员会免费和您一起逐项查看，通常能使用您的语言。",
@@ -760,6 +763,7 @@
  "Ways to lower what you pay": "少付钱的方法",
  "Ways to save on medicines": "药费省钱方法",
  "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and we welcome feedback.": "我们力求达到《Web 内容无障碍指南》（WCAG）2.2 的 AA 级标准，欢迎反馈。",
+ "We could not send your feedback. Check your internet connection and try again.": "反馈发送失败。请检查网络连接后重试。",
  "We do not create accounts or profiles about you.": "我们不会为您创建账户或个人档案。",
  "We do not sell or rent your information.": "我们不会出售或出租您的信息。",
  "We do not show ads or share information for advertising.": "我们不展示广告，也不为广告目的分享信息。",
@@ -838,5 +842,5 @@
  "Your shoulders right above your hands": "双肩正在双手上方",
  "Your Social Security benefit letter or pension statements": "社会安全福利信或养老金明细",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "州政府可能会要求证明，例如工资单。请在信中注明的日期前寄出，以免申请被关闭。",
- "__version": "c0c09801bf"
+ "__version": "62f18b2db9"
 }

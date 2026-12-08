@@ -636,7 +636,9 @@
  "Self-employed and gig workers": "Самозанятые и работники платформ",
  "Send any proof the state asks for": "Отправьте все подтверждения, которые запросит штат",
  "Send by email": "Отправить по эл. почте",
+ "Send feedback": "Отправить отзыв",
  "Send the application and keep copies": "Отправьте заявление и сохраните копии",
+ "Send us a message with the feedback form": "Напишите нам через форму отзыва",
  "Service providers": "Поставщики услуг",
  "Share feedback": "Оставить отзыв",
  "SHIP: free, unbiased Medicare counseling": "SHIP: бесплатные беспристрастные консультации по Medicare",
@@ -656,7 +658,6 @@
  "Social Security or pension statements": "Выписки Social Security или пенсионные выписки",
  "Social Security will mail you a decision.": "Social Security пришлёт решение по почте.",
  "Some clinics ask for proof of income or address.": "Некоторые клиники просят подтверждение дохода или адреса.",
- "Some contact details on this page are still being set up.": "Некоторые контактные данные на этой странице ещё настраиваются.",
  "Some interface text is translated automatically and may read awkwardly.": "Часть текста интерфейса переведена автоматически и может звучать неестественно.",
  "Some lawfully present immigrants can no longer get tax credits for Marketplace plans. A free local helper can check what applies to you.": "Некоторые законно находящиеся в стране иммигранты больше не могут получать налоговые вычеты на планы Marketplace. Бесплатный местный помощник проверит, что относится к вам.",
  "Some states charge a small monthly premium. Many families pay nothing.": "В некоторых штатах есть небольшой ежемесячный взнос. Многие семьи не платят ничего.",
@@ -696,6 +697,7 @@
  "Tell us what happened": "Расскажите, что случилось",
  "Text you choose to translate": "Текст, который вы решили перевести",
  "Text you translate is shared with Google LLC (Google Cloud Translation) only to perform the translation, and passes through our hosting provider, Figma, Inc. We do not share health data with any other company, affiliate, or person. We do not sell health data.": "Переводимый текст передаётся Google LLC (Google Cloud Translation) только для перевода и проходит через нашего хостинг-провайдера Figma, Inc. Мы не передаём данные о здоровье никаким другим компаниям, аффилированным лицам или людям. Мы не продаём данные о здоровье.",
+ "Thank you. Your feedback was sent.": "Спасибо. Ваш отзыв отправлен.",
  "The 988 Suicide & Crisis Lifeline is free and open 24 hours a day. In danger, call 911.": "Линия 988 по предотвращению самоубийств и кризисам бесплатна и работает круглосуточно. При опасности звоните 911.",
  "The app and the website are the same Keystone. Every update reaches both at the same time.": "Приложение и сайт — это один и тот же Keystone. Каждое обновление приходит в оба одновременно.",
  "The bill": "Счёт",
@@ -719,6 +721,7 @@
  "To report a problem with Keystone itself, contact us:": "Чтобы сообщить о проблеме с самим Keystone, свяжитесь с нами:",
  "To the fullest extent the law allows, the operator of Keystone is not liable for indirect, incidental, or consequential damages, or for decisions made based on information from Keystone. Nothing in these Terms limits rights that cannot be limited under applicable law.": "В максимальной степени, допускаемой законом, оператор Keystone не несёт ответственности за косвенный, случайный или последующий ущерб, а также за решения, принятые на основе информации Keystone. Ничто в этих Условиях не ограничивает права, которые нельзя ограничить по применимому закону.",
  "To use these rights, email us using the details below. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "Чтобы воспользоваться этими правами, напишите нам по контактам ниже. Мы ответим в течение 45 дней. Если мы откажем, ответьте словом «Обжалование», и мы рассмотрим запрос снова. Если вы всё ещё не удовлетворены, можно обратиться к генеральному прокурору вашего штата.",
+ "To use these rights, send us a message with the feedback form and include a way to reach you. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "Чтобы воспользоваться этими правами, напишите нам через форму отзыва и укажите, как с вами связаться. Мы ответим в течение 45 дней. Если мы откажем, ответьте словом «Обжалование», и мы рассмотрим запрос снова. Если вы всё ещё не удовлетворены, можно обратиться к генеральному прокурору вашего штата.",
  "Top knee bent to stop rolling": "Верхнее колено согнуто, чтобы не перекатился",
  "Trained helpers can walk you through applications for free, in person or by phone, and often in your language.": "Обученные помощники бесплатно помогут с заявлениями лично или по телефону, часто на вашем языке.",
  "Trained helpers will go through it with you for free, often in your language.": "Обученные помощники бесплатно разберут его с вами, часто на вашем языке.",
@@ -760,6 +763,7 @@
  "Ways to lower what you pay": "Как платить меньше",
  "Ways to save on medicines": "Как сэкономить на лекарствах",
  "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and we welcome feedback.": "Мы стремимся соответствовать Руководству по доступности веб-контента (WCAG) 2.2 на уровне AA и будем рады вашим отзывам.",
+ "We could not send your feedback. Check your internet connection and try again.": "Не удалось отправить отзыв. Проверьте подключение к интернету и попробуйте снова.",
  "We do not create accounts or profiles about you.": "Мы не создаём о вас учётных записей или профилей.",
  "We do not sell or rent your information.": "Мы не продаём и не сдаём в аренду ваши данные.",
  "We do not show ads or share information for advertising.": "Мы не показываем рекламу и не передаём данные в рекламных целях.",
@@ -838,5 +842,5 @@
  "Your shoulders right above your hands": "Плечи прямо над руками",
  "Your Social Security benefit letter or pension statements": "Письмо о пособии Social Security или пенсионные выписки",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Штат может запросить подтверждения, например расчётные листки. Отправьте их до даты, указанной в письме, чтобы заявление не закрыли.",
- "__version": "c0c09801bf"
+ "__version": "62f18b2db9"
 }

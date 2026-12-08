@@ -636,7 +636,9 @@
  "Self-employed and gig workers": "Self-employed at gig worker",
  "Send any proof the state asks for": "Ipadala ang anumang patunay na hinihingi ng estado",
  "Send by email": "Ipadala sa email",
+ "Send feedback": "Ipadala ang feedback",
  "Send the application and keep copies": "Ipadala ang aplikasyon at magtago ng kopya",
+ "Send us a message with the feedback form": "Magpadala sa amin ng mensahe gamit ang feedback form",
  "Service providers": "Mga service provider",
  "Share feedback": "Magbigay ng feedback",
  "SHIP: free, unbiased Medicare counseling": "SHIP: libre at walang kinikilingang Medicare counseling",
@@ -656,7 +658,6 @@
  "Social Security or pension statements": "Mga statement ng Social Security o pensyon",
  "Social Security will mail you a decision.": "Ipapadala ng Social Security ang desisyon sa koreo.",
  "Some clinics ask for proof of income or address.": "May ilang klinikang humihingi ng patunay ng kita o address.",
- "Some contact details on this page are still being set up.": "Inaayos pa ang ilang contact details sa pahinang ito.",
  "Some interface text is translated automatically and may read awkwardly.": "Awtomatikong isinalin ang ilang teksto sa interface at maaaring hindi natural ang dating.",
  "Some lawfully present immigrants can no longer get tax credits for Marketplace plans. A free local helper can check what applies to you.": "May ilang legal na naninirahang imigrante na hindi na makakuha ng tax credit para sa mga Marketplace plan. Masusuri ng libreng lokal na tagatulong kung ano ang nalalapat sa inyo.",
  "Some states charge a small monthly premium. Many families pay nothing.": "Naniningil ang ilang estado ng maliit na buwanang premium. Maraming pamilya ang walang binabayaran.",
@@ -696,6 +697,7 @@
  "Tell us what happened": "Sabihin sa amin kung ano ang nangyari",
  "Text you choose to translate": "Tekstong pinipili ninyong isalin",
  "Text you translate is shared with Google LLC (Google Cloud Translation) only to perform the translation, and passes through our hosting provider, Figma, Inc. We do not share health data with any other company, affiliate, or person. We do not sell health data.": "Ibinabahagi ang tekstong isinasalin ninyo sa Google LLC (Google Cloud Translation) para lang maisalin ito, at dumadaan ito sa aming hosting provider, ang Figma, Inc. Hindi kami nagbabahagi ng health data sa anumang ibang kumpanya, affiliate, o tao. Hindi kami nagbebenta ng health data.",
+ "Thank you. Your feedback was sent.": "Salamat. Naipadala na ang inyong feedback.",
  "The 988 Suicide & Crisis Lifeline is free and open 24 hours a day. In danger, call 911.": "Libre at bukas 24 oras ang 988 Suicide & Crisis Lifeline. Kung nasa panganib, tumawag sa 911.",
  "The app and the website are the same Keystone. Every update reaches both at the same time.": "Iisang Keystone ang app at website. Sabay na umaabot sa dalawa ang bawat update.",
  "The bill": "Ang bill",
@@ -719,6 +721,7 @@
  "To report a problem with Keystone itself, contact us:": "Para mag-ulat ng problema sa mismong Keystone, makipag-ugnayan sa amin:",
  "To the fullest extent the law allows, the operator of Keystone is not liable for indirect, incidental, or consequential damages, or for decisions made based on information from Keystone. Nothing in these Terms limits rights that cannot be limited under applicable law.": "Hanggang sa pinakamalawak na pinapayagan ng batas, hindi mananagot ang operator ng Keystone sa mga hindi direkta, incidental, o consequential na pinsala, o sa mga desisyong ginawa batay sa impormasyon mula sa Keystone. Walang anuman sa mga Tuntuning ito ang naglilimita sa mga karapatang hindi maaaring limitahan sa ilalim ng naaangkop na batas.",
  "To use these rights, email us using the details below. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "Para gamitin ang mga karapatang ito, mag-email sa amin gamit ang mga detalye sa ibaba. Sasagot kami sa loob ng 45 araw. Kung tanggihan namin ang inyong kahilingan, sumagot gamit ang salitang “Apela” at susuriin namin itong muli. Kung hindi pa rin kayo nasisiyahan, maaari kayong makipag-ugnayan sa Attorney General ng inyong estado.",
+ "To use these rights, send us a message with the feedback form and include a way to reach you. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "Para gamitin ang mga karapatang ito, magpadala sa amin ng mensahe gamit ang feedback form at isama kung paano kayo makokontak. Sasagot kami sa loob ng 45 araw. Kung tanggihan namin ang inyong kahilingan, sumagot gamit ang salitang “Apela” at susuriin namin itong muli. Kung hindi pa rin kayo nasisiyahan, maaari kayong makipag-ugnayan sa Attorney General ng inyong estado.",
  "Top knee bent to stop rolling": "Nakabaluktot ang tuhod sa ibabaw para hindi gumulong",
  "Trained helpers can walk you through applications for free, in person or by phone, and often in your language.": "Makakatulong nang libre ang mga sinanay na tagatulong sa mga aplikasyon, nang personal o sa telepono, at kadalasan sa inyong wika.",
  "Trained helpers will go through it with you for free, often in your language.": "Sasamahan kayo ng mga sinanay na tagatulong nang libre, kadalasan sa inyong wika.",
@@ -760,6 +763,7 @@
  "Ways to lower what you pay": "Mga paraan para mabawasan ang babayaran",
  "Ways to save on medicines": "Mga paraan para makatipid sa gamot",
  "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and we welcome feedback.": "Layunin naming matugunan ang Web Content Accessibility Guidelines (WCAG) 2.2 sa antas AA, at malugod naming tinatanggap ang feedback.",
+ "We could not send your feedback. Check your internet connection and try again.": "Hindi namin naipadala ang inyong feedback. Tingnan ang inyong koneksyon sa internet at subukan ulit.",
  "We do not create accounts or profiles about you.": "Hindi kami gumagawa ng account o profile tungkol sa inyo.",
  "We do not sell or rent your information.": "Hindi namin ibinebenta o pinauupahan ang inyong impormasyon.",
  "We do not show ads or share information for advertising.": "Hindi kami nagpapakita ng ads o nagbabahagi ng impormasyon para sa advertising.",
@@ -838,5 +842,5 @@
  "Your shoulders right above your hands": "Ang inyong mga balikat sa ibabaw mismo ng mga kamay",
  "Your Social Security benefit letter or pension statements": "Ang sulat ng benepisyo ninyo sa Social Security o mga statement ng pensyon",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Maaaring humingi ng patunay ang inyong estado, gaya ng pay stub. Ipadala ito bago ang petsa sa sulat para hindi maisara ang inyong aplikasyon.",
- "__version": "c0c09801bf"
+ "__version": "62f18b2db9"
 }

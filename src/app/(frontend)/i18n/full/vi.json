@@ -636,7 +636,9 @@
  "Self-employed and gig workers": "Người tự kinh doanh và làm việc tự do qua ứng dụng",
  "Send any proof the state asks for": "Gửi mọi giấy tờ tiểu bang yêu cầu",
  "Send by email": "Gửi qua email",
+ "Send feedback": "Gửi góp ý",
  "Send the application and keep copies": "Gửi đơn và giữ bản sao",
+ "Send us a message with the feedback form": "Gửi tin nhắn cho chúng tôi bằng mẫu góp ý",
  "Service providers": "Nhà cung cấp dịch vụ",
  "Share feedback": "Gửi góp ý",
  "SHIP: free, unbiased Medicare counseling": "SHIP: tư vấn Medicare miễn phí, khách quan",
@@ -656,7 +658,6 @@
  "Social Security or pension statements": "Bản kê An sinh Xã hội hoặc lương hưu",
  "Social Security will mail you a decision.": "Sở An sinh Xã hội sẽ gửi quyết định qua bưu điện.",
  "Some clinics ask for proof of income or address.": "Một số phòng khám yêu cầu giấy tờ chứng minh thu nhập hoặc địa chỉ.",
- "Some contact details on this page are still being set up.": "Một số thông tin liên hệ trên trang này vẫn đang được thiết lập.",
  "Some interface text is translated automatically and may read awkwardly.": "Một số chữ trong giao diện được dịch tự động và có thể đọc chưa tự nhiên.",
  "Some lawfully present immigrants can no longer get tax credits for Marketplace plans. A free local helper can check what applies to you.": "Một số người nhập cư có mặt hợp pháp không còn được nhận tín dụng thuế cho chương trình Marketplace. Người hỗ trợ miễn phí tại địa phương có thể kiểm tra điều gì áp dụng cho quý vị.",
  "Some states charge a small monthly premium. Many families pay nothing.": "Một số tiểu bang thu phí bảo hiểm nhỏ hằng tháng. Nhiều gia đình không phải trả gì.",
@@ -696,6 +697,7 @@
  "Tell us what happened": "Cho chúng tôi biết chuyện gì đã xảy ra",
  "Text you choose to translate": "Văn bản quý vị chọn để dịch",
  "Text you translate is shared with Google LLC (Google Cloud Translation) only to perform the translation, and passes through our hosting provider, Figma, Inc. We do not share health data with any other company, affiliate, or person. We do not sell health data.": "Văn bản quý vị dịch được chia sẻ với Google LLC (Google Cloud Translation) chỉ để dịch, và đi qua nhà cung cấp dịch vụ lưu trữ của chúng tôi là Figma, Inc. Chúng tôi không chia sẻ dữ liệu sức khỏe với bất kỳ công ty, chi nhánh hay cá nhân nào khác. Chúng tôi không bán dữ liệu sức khỏe.",
+ "Thank you. Your feedback was sent.": "Cảm ơn quý vị. Góp ý đã được gửi.",
  "The 988 Suicide & Crisis Lifeline is free and open 24 hours a day. In danger, call 911.": "Đường dây 988 về Tự tử & Khủng hoảng miễn phí và mở cửa 24 giờ mỗi ngày. Nếu gặp nguy hiểm, hãy gọi 911.",
  "The app and the website are the same Keystone. Every update reaches both at the same time.": "Ứng dụng và trang web là cùng một Keystone. Mỗi bản cập nhật đến cả hai cùng lúc.",
  "The bill": "Hóa đơn",
@@ -719,6 +721,7 @@
  "To report a problem with Keystone itself, contact us:": "Để báo cáo sự cố với chính Keystone, hãy liên hệ chúng tôi:",
  "To the fullest extent the law allows, the operator of Keystone is not liable for indirect, incidental, or consequential damages, or for decisions made based on information from Keystone. Nothing in these Terms limits rights that cannot be limited under applicable law.": "Trong phạm vi tối đa pháp luật cho phép, đơn vị vận hành Keystone không chịu trách nhiệm về thiệt hại gián tiếp, ngẫu nhiên hay hệ quả, hoặc về các quyết định dựa trên thông tin từ Keystone. Không điều gì trong các Điều khoản này giới hạn những quyền không thể bị giới hạn theo luật hiện hành.",
  "To use these rights, email us using the details below. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "Để thực hiện các quyền này, hãy gửi email cho chúng tôi theo thông tin bên dưới. Chúng tôi sẽ trả lời trong vòng 45 ngày. Nếu chúng tôi từ chối yêu cầu, hãy trả lời với chữ “Kháng nghị” và chúng tôi sẽ xem xét lại. Nếu vẫn chưa hài lòng, quý vị có thể liên hệ Tổng Chưởng lý của tiểu bang.",
+ "To use these rights, send us a message with the feedback form and include a way to reach you. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "Để thực hiện các quyền này, hãy gửi tin nhắn cho chúng tôi bằng mẫu góp ý và ghi cách liên lạc với quý vị. Chúng tôi sẽ trả lời trong vòng 45 ngày. Nếu chúng tôi từ chối yêu cầu, hãy trả lời với chữ “Kháng nghị” và chúng tôi sẽ xem xét lại. Nếu vẫn chưa hài lòng, quý vị có thể liên hệ Tổng Chưởng lý của tiểu bang.",
  "Top knee bent to stop rolling": "Gập đầu gối bên trên để không bị lăn",
  "Trained helpers can walk you through applications for free, in person or by phone, and often in your language.": "Người hỗ trợ đã qua đào tạo có thể hướng dẫn quý vị làm đơn miễn phí, trực tiếp hoặc qua điện thoại, và thường bằng ngôn ngữ của quý vị.",
  "Trained helpers will go through it with you for free, often in your language.": "Người hỗ trợ đã qua đào tạo sẽ cùng quý vị xem qua miễn phí, thường bằng ngôn ngữ của quý vị.",
@@ -760,6 +763,7 @@
  "Ways to lower what you pay": "Các cách giảm số tiền phải trả",
  "Ways to save on medicines": "Các cách tiết kiệm tiền thuốc",
  "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and we welcome feedback.": "Chúng tôi hướng tới đáp ứng Hướng dẫn Trợ năng Nội dung Web (WCAG) 2.2 ở mức AA, và hoan nghênh góp ý.",
+ "We could not send your feedback. Check your internet connection and try again.": "Không gửi được góp ý. Hãy kiểm tra kết nối mạng và thử lại.",
  "We do not create accounts or profiles about you.": "Chúng tôi không tạo tài khoản hay hồ sơ về quý vị.",
  "We do not sell or rent your information.": "Chúng tôi không bán hay cho thuê thông tin của quý vị.",
  "We do not show ads or share information for advertising.": "Chúng tôi không hiển thị quảng cáo hay chia sẻ thông tin cho mục đích quảng cáo.",
@@ -838,5 +842,5 @@
  "Your shoulders right above your hands": "Hai vai ngay trên hai bàn tay",
  "Your Social Security benefit letter or pension statements": "Thư quyền lợi An sinh Xã hội hoặc bản kê lương hưu",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Tiểu bang có thể yêu cầu giấy tờ chứng minh, như phiếu lương. Hãy gửi trước ngày ghi trong thư để đơn không bị đóng.",
- "__version": "c0c09801bf"
+ "__version": "62f18b2db9"
 }

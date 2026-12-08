@@ -1,7 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { operator, operatorDetailsMissing } from '@/config/operator'
+import { operator } from '@/config/operator'
 import { FeedbackForm } from '../components/FeedbackForm'
 import { Icon } from '../components/Icon'
 import { ExternalLink, PageHeader } from '../components/PageHeader'
@@ -35,12 +35,6 @@ function LegalShell({
           )}
         </p>
       )}
-      {operatorDetailsMissing && (
-        <p className="setup-notice" role="note">
-          <Icon name="warning" size={16} />
-          {t('Some contact details on this page are still being set up.')}
-        </p>
-      )}
       <div className="legal-body">{children}</div>
     </article>
   )
@@ -59,6 +53,14 @@ function Contact() {
           <strong>{t('Email')}</strong>{' '}
           <a href={`mailto:${operator.contactEmail}`} translate="no">
             {operator.contactEmail}
+          </a>
+        </li>
+      )}
+      {!operator.contactEmail && (
+        <li>
+          <strong>{t('Contact us')}</strong>{' '}
+          <a href="#/language-help" onClick={() => window.setTimeout(() => document.getElementById('language-feedback')?.scrollIntoView(), 50)}>
+            {t('Send us a message with the feedback form')}
           </a>
         </li>
       )}
@@ -285,9 +287,13 @@ export function HealthDataPolicyPage() {
           <li>{t('Appeal if we deny your request.')}</li>
         </ul>
         <p>
-          {t(
-            'To use these rights, email us using the details below. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.',
-          )}
+          {operator.contactEmail
+            ? t(
+                'To use these rights, email us using the details below. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.',
+              )
+            : t(
+                'To use these rights, send us a message with the feedback form and include a way to reach you. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.',
+              )}
         </p>
       </section>
       <section>

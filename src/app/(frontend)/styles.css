@@ -4478,9 +4478,18 @@ html.contrast-high .text-link {
 [dir='rtl'] .guide-help-link > svg:last-child {
   transform: rotate(180deg);
 }
+.legal-body .legal-us-notice,
 .legal-us-notice {
   max-width: none;
-  margin: 0 0 22px;
+  margin: 24px 0 4px;
+  padding: 14px 18px;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.legal-us-notice svg {
+  margin-top: 0;
 }
 
 /* Install the app (Settings) */

@@ -636,7 +636,9 @@
  "Self-employed and gig workers": "Trabajadores independientes y por plataformas",
  "Send any proof the state asks for": "Envíe cualquier comprobante que pida el estado",
  "Send by email": "Enviar por correo electrónico",
+ "Send feedback": "Enviar comentarios",
  "Send the application and keep copies": "Envíe la solicitud y guarde copias",
+ "Send us a message with the feedback form": "Envíenos un mensaje con el formulario de comentarios",
  "Service providers": "Proveedores de servicios",
  "Share feedback": "Enviar comentarios",
  "SHIP: free, unbiased Medicare counseling": "SHIP: asesoría de Medicare gratuita e imparcial",
@@ -656,7 +658,6 @@
  "Social Security or pension statements": "Estados de cuenta del Seguro Social o de pensión",
  "Social Security will mail you a decision.": "El Seguro Social le enviará la decisión por correo.",
  "Some clinics ask for proof of income or address.": "Algunas clínicas piden comprobante de ingresos o de domicilio.",
- "Some contact details on this page are still being set up.": "Algunos datos de contacto de esta página aún se están configurando.",
  "Some interface text is translated automatically and may read awkwardly.": "Parte del texto de la interfaz se traduce automáticamente y puede sonar poco natural.",
  "Some lawfully present immigrants can no longer get tax credits for Marketplace plans. A free local helper can check what applies to you.": "Algunos inmigrantes con presencia legal ya no pueden recibir créditos fiscales para planes del Mercado. Un ayudante local gratuito puede revisar qué se aplica a su caso.",
  "Some states charge a small monthly premium. Many families pay nothing.": "Algunos estados cobran una pequeña prima mensual. Muchas familias no pagan nada.",
@@ -696,6 +697,7 @@
  "Tell us what happened": "Cuéntenos qué pasó",
  "Text you choose to translate": "Texto que usted decide traducir",
  "Text you translate is shared with Google LLC (Google Cloud Translation) only to perform the translation, and passes through our hosting provider, Figma, Inc. We do not share health data with any other company, affiliate, or person. We do not sell health data.": "El texto que traduce se comparte con Google LLC (Google Cloud Translation) solo para hacer la traducción, y pasa por nuestro proveedor de alojamiento, Figma, Inc. No compartimos datos de salud con ninguna otra empresa, afiliada ni persona. No vendemos datos de salud.",
+ "Thank you. Your feedback was sent.": "Gracias. Sus comentarios se enviaron.",
  "The 988 Suicide & Crisis Lifeline is free and open 24 hours a day. In danger, call 911.": "La Línea 988 de Prevención del Suicidio y Crisis es gratuita y está abierta las 24 horas. Si hay peligro, llame al 911.",
  "The app and the website are the same Keystone. Every update reaches both at the same time.": "La app y el sitio web son el mismo Keystone. Cada actualización llega a ambos al mismo tiempo.",
  "The bill": "La factura",
@@ -719,6 +721,7 @@
  "To report a problem with Keystone itself, contact us:": "Para informar un problema con Keystone, contáctenos:",
  "To the fullest extent the law allows, the operator of Keystone is not liable for indirect, incidental, or consequential damages, or for decisions made based on information from Keystone. Nothing in these Terms limits rights that cannot be limited under applicable law.": "En la máxima medida que permita la ley, el operador de Keystone no es responsable de daños indirectos, incidentales o consecuentes, ni de decisiones tomadas a partir de la información de Keystone. Nada en estos Términos limita derechos que no pueden limitarse según la ley aplicable.",
  "To use these rights, email us using the details below. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "Para ejercer estos derechos, escríbanos usando los datos de abajo. Responderemos en un plazo de 45 días. Si negamos su solicitud, responda con la palabra «Apelación» y la revisaremos de nuevo. Si aún no está satisfecho, puede comunicarse con el Fiscal General de su estado.",
+ "To use these rights, send us a message with the feedback form and include a way to reach you. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "Para ejercer estos derechos, envíenos un mensaje con el formulario de comentarios e incluya una forma de contactarlo. Responderemos en un plazo de 45 días. Si negamos su solicitud, responda con la palabra «Apelación» y la revisaremos de nuevo. Si aún no está satisfecho, puede comunicarse con el Fiscal General de su estado.",
  "Top knee bent to stop rolling": "Rodilla de arriba doblada para que no ruede",
  "Trained helpers can walk you through applications for free, in person or by phone, and often in your language.": "Ayudantes capacitados pueden guiarlo en las solicitudes gratis, en persona o por teléfono, y a menudo en su idioma.",
  "Trained helpers will go through it with you for free, often in your language.": "Ayudantes capacitados la revisarán con usted gratis, a menudo en su idioma.",
@@ -760,6 +763,7 @@
  "Ways to lower what you pay": "Formas de pagar menos",
  "Ways to save on medicines": "Formas de ahorrar en medicamentos",
  "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and we welcome feedback.": "Buscamos cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 en el nivel AA, y agradecemos sus comentarios.",
+ "We could not send your feedback. Check your internet connection and try again.": "No pudimos enviar sus comentarios. Revise su conexión a internet e intente de nuevo.",
  "We do not create accounts or profiles about you.": "No creamos cuentas ni perfiles sobre usted.",
  "We do not sell or rent your information.": "No vendemos ni alquilamos su información.",
  "We do not show ads or share information for advertising.": "No mostramos anuncios ni compartimos información con fines publicitarios.",
@@ -838,5 +842,5 @@
  "Your shoulders right above your hands": "Sus hombros justo encima de sus manos",
  "Your Social Security benefit letter or pension statements": "Su carta de beneficios del Seguro Social o estados de cuenta de pensión",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Su estado puede pedir pruebas, como talones de pago. Envíelas antes de la fecha de la carta para que no cierren su solicitud.",
- "__version": "c0c09801bf"
+ "__version": "62f18b2db9"
 }

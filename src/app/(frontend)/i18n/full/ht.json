@@ -636,7 +636,9 @@
  "Self-employed and gig workers": "Moun ki travay pou kont yo ak travayè platfòm",
  "Send any proof the state asks for": "Voye nenpòt prèv eta a mande",
  "Send by email": "Voye pa imèl",
+ "Send feedback": "Voye kòmantè",
  "Send the application and keep copies": "Voye aplikasyon an epi kenbe kopi",
+ "Send us a message with the feedback form": "Voye yon mesaj ban nou ak fòm kòmantè a",
  "Service providers": "Founisè sèvis",
  "Share feedback": "Bay kòmantè",
  "SHIP: free, unbiased Medicare counseling": "SHIP: konsèy Medicare gratis e san patipri",
@@ -656,7 +658,6 @@
  "Social Security or pension statements": "Relve Sekirite Sosyal oswa pansyon",
  "Social Security will mail you a decision.": "Sekirite Sosyal ap voye desizyon an pa lapòs.",
  "Some clinics ask for proof of income or address.": "Kèk klinik mande prèv revni oswa prèv adrès.",
- "Some contact details on this page are still being set up.": "Kèk enfòmasyon kontak sou paj sa a poko fin prepare.",
  "Some interface text is translated automatically and may read awkwardly.": "Kèk tèks nan entèfas la tradui otomatikman epi li ka sonnen etranj.",
  "Some lawfully present immigrants can no longer get tax credits for Marketplace plans. A free local helper can check what applies to you.": "Kèk imigran ki prezan legalman pa ka jwenn kredi taks pou plan Marketplace ankò. Yon asistan lokal gratis ka tcheke sa ki aplike pou ou.",
  "Some states charge a small monthly premium. Many families pay nothing.": "Kèk eta mande yon ti prim chak mwa. Anpil fanmi pa peye anyen.",
@@ -696,6 +697,7 @@
  "Tell us what happened": "Di nou sa k te pase",
  "Text you choose to translate": "Tèks ou chwazi tradui",
  "Text you translate is shared with Google LLC (Google Cloud Translation) only to perform the translation, and passes through our hosting provider, Figma, Inc. We do not share health data with any other company, affiliate, or person. We do not sell health data.": "Tèks ou tradui a pataje ak Google LLC (Google Cloud Translation) sèlman pou fè tradiksyon an, epi li pase nan konpayi ki ebèje nou an, Figma, Inc. Nou pa pataje done sante ak okenn lòt konpayi, afilye oswa moun. Nou pa vann done sante.",
+ "Thank you. Your feedback was sent.": "Mèsi. Kòmantè w la voye.",
  "The 988 Suicide & Crisis Lifeline is free and open 24 hours a day. In danger, call 911.": "Liy 988 pou Swisid ak Kriz la gratis epi li louvri 24 èdtan sou 24. Si gen danje, rele 911.",
  "The app and the website are the same Keystone. Every update reaches both at the same time.": "Aplikasyon an ak sit entènèt la se menm Keystone lan. Chak mizajou rive nan toude an menm tan.",
  "The bill": "Bòdwo a",
@@ -719,6 +721,7 @@
  "To report a problem with Keystone itself, contact us:": "Pou rapòte yon pwoblèm ak Keystone li menm, kontakte nou:",
  "To the fullest extent the law allows, the operator of Keystone is not liable for indirect, incidental, or consequential damages, or for decisions made based on information from Keystone. Nothing in these Terms limits rights that cannot be limited under applicable law.": "Nan limit lalwa pèmèt, operatè Keystone pa responsab pou domaj endirèk, aksidantèl oswa konsekan, ni pou desizyon yo pran sou baz enfòmasyon Keystone. Anyen nan Kondisyon sa yo pa limite dwa lalwa ki aplike a pa pèmèt limite.",
  "To use these rights, email us using the details below. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "Pou sèvi ak dwa sa yo, voye yon imèl ban nou ak enfòmasyon ki anba yo. N ap reponn nan 45 jou. Si nou refize demann ou, reponn ak mo «Apèl» epi n ap revize l ankò. Si w toujou pa satisfè, ou ka kontakte Pwokirè Jeneral eta w.",
+ "To use these rights, send us a message with the feedback form and include a way to reach you. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "Pou sèvi ak dwa sa yo, voye yon mesaj ban nou ak fòm kòmantè a epi mete yon fason pou nou kontakte w. N ap reponn nan 45 jou. Si nou refize demann ou, reponn ak mo «Apèl» epi n ap revize l ankò. Si w toujou pa satisfè, ou ka kontakte Pwokirè Jeneral eta w.",
  "Top knee bent to stop rolling": "Jenou anlè a pliye pou l pa woule",
  "Trained helpers can walk you through applications for free, in person or by phone, and often in your language.": "Asistan ki fòme ka gide w nan aplikasyon yo gratis, an pèsòn oswa pa telefòn, e souvan nan lang ou.",
  "Trained helpers will go through it with you for free, often in your language.": "Asistan ki fòme ap gade l avè w gratis, souvan nan lang ou.",
@@ -760,6 +763,7 @@
  "Ways to lower what you pay": "Fason pou peye mwens",
  "Ways to save on medicines": "Fason pou ekonomize sou medikaman",
  "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and we welcome feedback.": "Nou vize respekte Gid Aksesibilite pou Kontni Web (WCAG) 2.2 nan nivo AA, epi nou byen kontan resevwa kòmantè.",
+ "We could not send your feedback. Check your internet connection and try again.": "Nou pa t ka voye kòmantè w la. Tcheke koneksyon entènèt ou epi eseye ankò.",
  "We do not create accounts or profiles about you.": "Nou pa kreye kont ni pwofil sou ou.",
  "We do not sell or rent your information.": "Nou pa vann ni lwe enfòmasyon w.",
  "We do not show ads or share information for advertising.": "Nou pa montre piblisite ni pataje enfòmasyon pou piblisite.",
@@ -838,5 +842,5 @@
  "Your shoulders right above your hands": "Zepòl ou jis anwo men w",
  "Your Social Security benefit letter or pension statements": "Lèt benefis Sekirite Sosyal ou oswa relve pansyon",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Eta w ka mande prèv, tankou fich peman. Voye yo anvan dat ki sou lèt la pou yo pa fèmen aplikasyon w.",
- "__version": "c0c09801bf"
+ "__version": "62f18b2db9"
 }

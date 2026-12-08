@@ -636,7 +636,9 @@
  "Self-employed and gig workers": "اپنا کاروبار کرنے والے اور گِگ ورکرز",
  "Send any proof the state asks for": "ریاست جو بھی ثبوت مانگے، بھیجیں",
  "Send by email": "ای میل سے بھیجیں",
+ "Send feedback": "رائے بھیجیں",
  "Send the application and keep copies": "درخواست بھیجیں اور نقول رکھیں",
+ "Send us a message with the feedback form": "رائے کے فارم کے ذریعے ہمیں پیغام بھیجیں",
  "Service providers": "سروس فراہم کنندگان",
  "Share feedback": "رائے دیں",
  "SHIP: free, unbiased Medicare counseling": "SHIP: مفت، غیر جانبدار Medicare مشاورت",
@@ -656,7 +658,6 @@
  "Social Security or pension statements": "Social Security یا پنشن کے اسٹیٹمنٹس",
  "Social Security will mail you a decision.": "Social Security آپ کو فیصلہ ڈاک سے بھیجے گا۔",
  "Some clinics ask for proof of income or address.": "کچھ کلینک آمدنی یا پتے کا ثبوت مانگتے ہیں۔",
- "Some contact details on this page are still being set up.": "اس صفحے کی کچھ رابطہ معلومات ابھی تیار کی جا رہی ہیں۔",
  "Some interface text is translated automatically and may read awkwardly.": "انٹرفیس کا کچھ متن خودکار طور پر ترجمہ کیا گیا ہے اور عجیب لگ سکتا ہے۔",
  "Some lawfully present immigrants can no longer get tax credits for Marketplace plans. A free local helper can check what applies to you.": "کچھ قانونی طور پر موجود تارکینِ وطن اب Marketplace پلانز کے لیے ٹیکس کریڈٹ نہیں لے سکتے۔ کوئی مفت مقامی معاون دیکھ سکتا ہے کہ آپ پر کیا لاگو ہوتا ہے۔",
  "Some states charge a small monthly premium. Many families pay nothing.": "کچھ ریاستیں چھوٹا ماہانہ پریمیم لیتی ہیں۔ بہت سے خاندان کچھ ادا نہیں کرتے۔",
@@ -696,6 +697,7 @@
  "Tell us what happened": "بتائیں کہ کیا ہوا",
  "Text you choose to translate": "وہ متن جس کا آپ ترجمہ کرنا چاہتے ہیں",
  "Text you translate is shared with Google LLC (Google Cloud Translation) only to perform the translation, and passes through our hosting provider, Figma, Inc. We do not share health data with any other company, affiliate, or person. We do not sell health data.": "آپ کا ترجمہ کیا گیا متن صرف ترجمہ کرنے کے لیے Google LLC (Google Cloud Translation) کے ساتھ شیئر ہوتا ہے، اور ہمارے ہوسٹنگ فراہم کنندہ Figma, Inc. سے گزرتا ہے۔ ہم صحت کا ڈیٹا کسی اور کمپنی، ملحقہ ادارے یا شخص کے ساتھ شیئر نہیں کرتے۔ ہم صحت کا ڈیٹا نہیں بیچتے۔",
+ "Thank you. Your feedback was sent.": "شکریہ۔ آپ کی رائے بھیج دی گئی۔",
  "The 988 Suicide & Crisis Lifeline is free and open 24 hours a day. In danger, call 911.": "988 خودکشی اور بحران ہیلپ لائن مفت ہے اور 24 گھنٹے کھلی رہتی ہے۔ خطرے میں ہوں تو 911 پر فون کریں۔",
  "The app and the website are the same Keystone. Every update reaches both at the same time.": "ایپ اور ویب سائٹ ایک ہی Keystone ہیں۔ ہر اپ ڈیٹ دونوں تک ایک ساتھ پہنچتی ہے۔",
  "The bill": "بل",
@@ -719,6 +721,7 @@
  "To report a problem with Keystone itself, contact us:": "Keystone میں کسی مسئلے کی اطلاع دینے کے لیے ہم سے رابطہ کریں:",
  "To the fullest extent the law allows, the operator of Keystone is not liable for indirect, incidental, or consequential damages, or for decisions made based on information from Keystone. Nothing in these Terms limits rights that cannot be limited under applicable law.": "قانون جس حد تک اجازت دیتا ہے، Keystone کا آپریٹر بالواسطہ، اتفاقی یا نتیجہ خیز نقصانات کا، یا Keystone کی معلومات پر کیے گئے فیصلوں کا ذمہ دار نہیں ہے۔ ان شرائط میں کچھ بھی ان حقوق کو محدود نہیں کرتا جنہیں قابلِ اطلاق قانون کے تحت محدود نہیں کیا جا سکتا۔",
  "To use these rights, email us using the details below. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "ان حقوق کے استعمال کے لیے نیچے دی گئی تفصیلات پر ہمیں ای میل کریں۔ ہم 45 دن کے اندر جواب دیں گے۔ اگر ہم آپ کی درخواست مسترد کریں تو لفظ ”اپیل“ لکھ کر جواب دیں اور ہم دوبارہ جائزہ لیں گے۔ اگر پھر بھی مطمئن نہ ہوں تو اپنی ریاست کے اٹارنی جنرل سے رابطہ کر سکتے ہیں۔",
+ "To use these rights, send us a message with the feedback form and include a way to reach you. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "ان حقوق کے استعمال کے لیے رائے کے فارم کے ذریعے ہمیں پیغام بھیجیں اور آپ سے رابطے کا کوئی طریقہ لکھیں۔ ہم 45 دن کے اندر جواب دیں گے۔ اگر ہم آپ کی درخواست مسترد کریں تو لفظ ”اپیل“ لکھ کر جواب دیں اور ہم دوبارہ جائزہ لیں گے۔ اگر پھر بھی مطمئن نہ ہوں تو اپنی ریاست کے اٹارنی جنرل سے رابطہ کر سکتے ہیں۔",
  "Top knee bent to stop rolling": "اوپر والا گھٹنا مڑا ہوا تاکہ لڑھکیں نہیں",
  "Trained helpers can walk you through applications for free, in person or by phone, and often in your language.": "تربیت یافتہ معاونین مفت میں درخواستوں میں رہنمائی کر سکتے ہیں، آمنے سامنے یا فون پر، اور اکثر آپ کی زبان میں۔",
  "Trained helpers will go through it with you for free, often in your language.": "تربیت یافتہ معاونین مفت میں آپ کے ساتھ اسے دیکھیں گے، اکثر آپ کی زبان میں۔",
@@ -760,6 +763,7 @@
  "Ways to lower what you pay": "کم ادا کرنے کے طریقے",
  "Ways to save on medicines": "دواؤں پر بچت کے طریقے",
  "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and we welcome feedback.": "ہمارا مقصد ویب مواد تک رسائی کی ہدایات (WCAG) 2.2 کے AA درجے پر پورا اترنا ہے، اور ہم آپ کی رائے کا خیرمقدم کرتے ہیں۔",
+ "We could not send your feedback. Check your internet connection and try again.": "آپ کی رائے نہیں بھیجی جا سکی۔ اپنا انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
  "We do not create accounts or profiles about you.": "ہم آپ کے بارے میں اکاؤنٹ یا پروفائل نہیں بناتے۔",
  "We do not sell or rent your information.": "ہم آپ کی معلومات نہ بیچتے ہیں نہ کرائے پر دیتے ہیں۔",
  "We do not show ads or share information for advertising.": "ہم اشتہارات نہیں دکھاتے اور اشتہار کے لیے معلومات شیئر نہیں کرتے۔",
@@ -838,5 +842,5 @@
  "Your shoulders right above your hands": "آپ کے کندھے ہاتھوں کے بالکل اوپر",
  "Your Social Security benefit letter or pension statements": "آپ کا Social Security فوائد کا خط یا پنشن اسٹیٹمنٹس",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "آپ کی ریاست تنخواہ کی پرچیوں جیسا ثبوت مانگ سکتی ہے۔ خط میں دی گئی تاریخ سے پہلے بھیجیں تاکہ آپ کی درخواست بند نہ ہو۔",
- "__version": "c0c09801bf"
+ "__version": "62f18b2db9"
 }

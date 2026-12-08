@@ -636,7 +636,9 @@
  "Self-employed and gig workers": "自営業者・ギグワーカー",
  "Send any proof the state asks for": "州から求められた証明をすべて送る",
  "Send by email": "メールで送る",
+ "Send feedback": "ご意見を送信",
  "Send the application and keep copies": "申請書を送り、控えを保管する",
+ "Send us a message with the feedback form": "ご意見フォームからメッセージを送る",
  "Service providers": "サービス提供者",
  "Share feedback": "ご意見を送る",
  "SHIP: free, unbiased Medicare counseling": "SHIP：無料で中立的な Medicare 相談",
@@ -656,7 +658,6 @@
  "Social Security or pension statements": "社会保障または年金の明細",
  "Social Security will mail you a decision.": "社会保障局から結果が郵送されます。",
  "Some clinics ask for proof of income or address.": "収入や住所の証明を求めるクリニックもあります。",
- "Some contact details on this page are still being set up.": "このページの連絡先情報の一部は、まだ準備中です。",
  "Some interface text is translated automatically and may read awkwardly.": "画面の一部の文章は自動翻訳のため、不自然に読めることがあります。",
  "Some lawfully present immigrants can no longer get tax credits for Marketplace plans. A free local helper can check what applies to you.": "合法的に滞在している移民の一部は、マーケットプレイスのプランの税額控除を受けられなくなりました。地域の無料支援者が、あなたに当てはまるかを確認できます。",
  "Some states charge a small monthly premium. Many families pay nothing.": "少額の月額保険料がかかる州もあります。多くの家族は無料です。",
@@ -696,6 +697,7 @@
  "Tell us what happened": "何があったか教えてください",
  "Text you choose to translate": "翻訳を選んだ文章",
  "Text you translate is shared with Google LLC (Google Cloud Translation) only to perform the translation, and passes through our hosting provider, Figma, Inc. We do not share health data with any other company, affiliate, or person. We do not sell health data.": "翻訳する文章は、翻訳を行うためだけに Google LLC（Google Cloud Translation）と共有され、ホスティング会社の Figma, Inc. を経由します。健康データをほかの企業、関連会社、個人と共有することはありません。健康データを販売することもありません。",
+ "Thank you. Your feedback was sent.": "ありがとうございます。ご意見を送信しました。",
  "The 988 Suicide & Crisis Lifeline is free and open 24 hours a day. In danger, call 911.": "988 自殺・危機ライフラインは無料で 24 時間対応です。危険なときは 911 へ。",
  "The app and the website are the same Keystone. Every update reaches both at the same time.": "アプリとウェブサイトは同じ Keystone です。更新は両方に同時に届きます。",
  "The bill": "請求書",
@@ -719,6 +721,7 @@
  "To report a problem with Keystone itself, contact us:": "Keystone そのものの問題を報告するには、こちらへご連絡ください：",
  "To the fullest extent the law allows, the operator of Keystone is not liable for indirect, incidental, or consequential damages, or for decisions made based on information from Keystone. Nothing in these Terms limits rights that cannot be limited under applicable law.": "法律で認められる最大限の範囲で、Keystone の運営者は、間接的・付随的・結果的な損害、または Keystone の情報に基づく判断について責任を負いません。本規約のいかなる内容も、適用法の下で制限できない権利を制限するものではありません。",
  "To use these rights, email us using the details below. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "これらの権利を行使するには、以下の連絡先にメールしてください。45 日以内に返信します。請求をお断りした場合は「不服」と返信していただければ、もう一度検討します。それでも納得できない場合は、州の司法長官に連絡できます。",
+ "To use these rights, send us a message with the feedback form and include a way to reach you. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "これらの権利を行使するには、ご意見フォームからメッセージを送り、連絡先を書き添えてください。45 日以内に返信します。請求をお断りした場合は「不服」と返信していただければ、もう一度検討します。それでも納得できない場合は、州の司法長官に連絡できます。",
  "Top knee bent to stop rolling": "転がらないよう上側のひざを曲げる",
  "Trained helpers can walk you through applications for free, in person or by phone, and often in your language.": "研修を受けた支援者が、無料で、対面または電話で、多くの場合あなたの言語で申請を手伝ってくれます。",
  "Trained helpers will go through it with you for free, often in your language.": "研修を受けた支援者が、無料で、多くの場合あなたの言語で一緒に確認してくれます。",
@@ -760,6 +763,7 @@
  "Ways to lower what you pay": "支払いを減らす方法",
  "Ways to save on medicines": "薬代を節約する方法",
  "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and we welcome feedback.": "ウェブコンテンツ・アクセシビリティ・ガイドライン（WCAG）2.2 の AA レベルへの準拠を目指しています。ご意見をお待ちしています。",
+ "We could not send your feedback. Check your internet connection and try again.": "ご意見を送信できませんでした。インターネット接続を確認して、もう一度お試しください。",
  "We do not create accounts or profiles about you.": "あなたのアカウントやプロフィールは作りません。",
  "We do not sell or rent your information.": "あなたの情報を販売したり貸し出したりしません。",
  "We do not show ads or share information for advertising.": "広告を表示したり、広告目的で情報を共有したりしません。",
@@ -838,5 +842,5 @@
  "Your shoulders right above your hands": "肩を手の真上に",
  "Your Social Security benefit letter or pension statements": "社会保障給付の通知書または年金明細",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "州から給与明細などの証明を求められることがあります。申請が打ち切られないよう、手紙に書かれた日までに送ってください。",
- "__version": "c0c09801bf"
+ "__version": "62f18b2db9"
 }

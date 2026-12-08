@@ -636,7 +636,9 @@
  "Self-employed and gig workers": "স্বনিযুক্ত ও গিগ কর্মী",
  "Send any proof the state asks for": "রাজ্য যে প্রমাণ চায় তা পাঠান",
  "Send by email": "ইমেলে পাঠান",
+ "Send feedback": "মতামত পাঠান",
  "Send the application and keep copies": "আবেদন পাঠান এবং কপি রাখুন",
+ "Send us a message with the feedback form": "মতামতের ফর্ম দিয়ে আমাদের বার্তা পাঠান",
  "Service providers": "সেবা প্রদানকারী",
  "Share feedback": "মতামত দিন",
  "SHIP: free, unbiased Medicare counseling": "SHIP: বিনামূল্যে, নিরপেক্ষ Medicare পরামর্শ",
@@ -656,7 +658,6 @@
  "Social Security or pension statements": "Social Security বা পেনশনের স্টেটমেন্ট",
  "Social Security will mail you a decision.": "Social Security আপনাকে ডাকে সিদ্ধান্ত পাঠাবে।",
  "Some clinics ask for proof of income or address.": "কিছু ক্লিনিক আয় বা ঠিকানার প্রমাণ চায়।",
- "Some contact details on this page are still being set up.": "এই পাতার কিছু যোগাযোগ তথ্য এখনো ঠিক করা হচ্ছে।",
  "Some interface text is translated automatically and may read awkwardly.": "ইন্টারফেসের কিছু লেখা স্বয়ংক্রিয়ভাবে অনূদিত এবং পড়তে অস্বাভাবিক লাগতে পারে।",
  "Some lawfully present immigrants can no longer get tax credits for Marketplace plans. A free local helper can check what applies to you.": "কিছু বৈধভাবে উপস্থিত অভিবাসী আর Marketplace প্ল্যানের ট্যাক্স ক্রেডিট পান না। একজন বিনামূল্যের স্থানীয় সহায়তাকারী দেখে দিতে পারেন আপনার ক্ষেত্রে কী প্রযোজ্য।",
  "Some states charge a small monthly premium. Many families pay nothing.": "কিছু রাজ্য অল্প মাসিক প্রিমিয়াম নেয়। অনেক পরিবার কিছুই দেয় না।",
@@ -696,6 +697,7 @@
  "Tell us what happened": "কী হয়েছে জানান",
  "Text you choose to translate": "যে লেখা আপনি অনুবাদ করতে চান",
  "Text you translate is shared with Google LLC (Google Cloud Translation) only to perform the translation, and passes through our hosting provider, Figma, Inc. We do not share health data with any other company, affiliate, or person. We do not sell health data.": "আপনার অনূদিত লেখা শুধু অনুবাদের জন্য Google LLC (Google Cloud Translation)-এর সঙ্গে শেয়ার হয় এবং আমাদের হোস্টিং প্রদানকারী Figma, Inc.-এর মাধ্যমে যায়। আমরা অন্য কোনো কোম্পানি, সহযোগী বা ব্যক্তির সঙ্গে স্বাস্থ্য তথ্য শেয়ার করি না। আমরা স্বাস্থ্য তথ্য বিক্রি করি না।",
+ "Thank you. Your feedback was sent.": "ধন্যবাদ। আপনার মতামত পাঠানো হয়েছে।",
  "The 988 Suicide & Crisis Lifeline is free and open 24 hours a day. In danger, call 911.": "988 আত্মহত্যা ও সংকট হেল্পলাইন বিনামূল্যে এবং ২৪ ঘণ্টা খোলা। বিপদে 911-এ ফোন করুন।",
  "The app and the website are the same Keystone. Every update reaches both at the same time.": "অ্যাপ ও ওয়েবসাইট একই Keystone। প্রতিটি আপডেট দুটিতেই একসঙ্গে পৌঁছায়।",
  "The bill": "বিল",
@@ -719,6 +721,7 @@
  "To report a problem with Keystone itself, contact us:": "Keystone-এর কোনো সমস্যা জানাতে আমাদের সঙ্গে যোগাযোগ করুন:",
  "To the fullest extent the law allows, the operator of Keystone is not liable for indirect, incidental, or consequential damages, or for decisions made based on information from Keystone. Nothing in these Terms limits rights that cannot be limited under applicable law.": "আইন যতদূর অনুমতি দেয়, Keystone-এর পরিচালনাকারী পরোক্ষ, আনুষঙ্গিক বা পরিণামগত ক্ষতির জন্য, বা Keystone-এর তথ্যের ভিত্তিতে নেওয়া সিদ্ধান্তের জন্য দায়ী নয়। এই শর্তাবলির কিছুই প্রযোজ্য আইনে সীমিত করা যায় না এমন অধিকার সীমিত করে না।",
  "To use these rights, email us using the details below. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "এই অধিকারগুলো ব্যবহার করতে নিচের তথ্য দিয়ে আমাদের ইমেল করুন। আমরা ৪৫ দিনের মধ্যে উত্তর দেব। আমরা আপনার অনুরোধ প্রত্যাখ্যান করলে “আপিল” শব্দটি লিখে উত্তর দিন, আমরা আবার পর্যালোচনা করব। তবুও সন্তুষ্ট না হলে আপনার রাজ্যের অ্যাটর্নি জেনারেলের সঙ্গে যোগাযোগ করতে পারেন।",
+ "To use these rights, send us a message with the feedback form and include a way to reach you. We will respond within 45 days. If we deny your request, reply with the word “Appeal” and we will review it again. If you are still not satisfied, you can contact your state’s Attorney General.": "এই অধিকারগুলো ব্যবহার করতে মতামতের ফর্ম দিয়ে আমাদের বার্তা পাঠান এবং আপনার সঙ্গে যোগাযোগের একটি উপায় লিখুন। আমরা ৪৫ দিনের মধ্যে উত্তর দেব। আমরা আপনার অনুরোধ প্রত্যাখ্যান করলে “আপিল” শব্দটি লিখে উত্তর দিন, আমরা আবার পর্যালোচনা করব। তবুও সন্তুষ্ট না হলে আপনার রাজ্যের অ্যাটর্নি জেনারেলের সঙ্গে যোগাযোগ করতে পারেন।",
  "Top knee bent to stop rolling": "গড়িয়ে না যেতে ওপরের হাঁটু ভাঁজ করা",
  "Trained helpers can walk you through applications for free, in person or by phone, and often in your language.": "প্রশিক্ষিত সহায়তাকারীরা বিনামূল্যে, সরাসরি বা ফোনে, প্রায়ই আপনার ভাষায় আবেদনে সাহায্য করতে পারেন।",
  "Trained helpers will go through it with you for free, often in your language.": "প্রশিক্ষিত সহায়তাকারীরা বিনামূল্যে, প্রায়ই আপনার ভাষায়, আপনার সঙ্গে এটি দেখে দেবেন।",
@@ -760,6 +763,7 @@
  "Ways to lower what you pay": "কম খরচের উপায়",
  "Ways to save on medicines": "ওষুধে সাশ্রয়ের উপায়",
  "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, and we welcome feedback.": "আমরা ওয়েব কনটেন্ট অ্যাক্সেসিবিলিটি গাইডলাইনস (WCAG) 2.2-এর AA স্তর পূরণের লক্ষ্য রাখি, এবং আপনার মতামতকে স্বাগত জানাই।",
+ "We could not send your feedback. Check your internet connection and try again.": "আপনার মতামত পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
  "We do not create accounts or profiles about you.": "আমরা আপনার সম্পর্কে কোনো অ্যাকাউন্ট বা প্রোফাইল তৈরি করি না।",
  "We do not sell or rent your information.": "আমরা আপনার তথ্য বিক্রি বা ভাড়া দিই না।",
  "We do not show ads or share information for advertising.": "আমরা বিজ্ঞাপন দেখাই না বা বিজ্ঞাপনের জন্য তথ্য শেয়ার করি না।",
@@ -838,5 +842,5 @@
  "Your shoulders right above your hands": "আপনার কাঁধ হাতের ঠিক ওপরে",
  "Your Social Security benefit letter or pension statements": "আপনার Social Security সুবিধার চিঠি বা পেনশন স্টেটমেন্ট",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "আপনার রাজ্য বেতনের স্লিপের মতো প্রমাণ চাইতে পারে। আবেদন বন্ধ না হতে চিঠির তারিখের আগে পাঠান।",
- "__version": "c0c09801bf"
+ "__version": "62f18b2db9"
 }

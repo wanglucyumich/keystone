@@ -4,13 +4,14 @@ import { useId, useState } from 'react'
 import { languages } from '@/lib/languages'
 import { findIdentifiers } from '@/lib/phi-detect'
 import { operator } from '@/config/operator'
+import { feedbackForm } from '@/config/feedback'
 import { useI18n, useLanguageName } from '../i18n/I18nProvider'
 import { msg } from '../i18n/msg'
 import { Icon } from './Icon'
 
-// Feedback about language access. Keystone has no database, so nothing is stored or sent
-// by the app: the message opens in the person's own email app (to the operator's contact
-// address), or they can copy it, or use an optional online form set by the operator.
+// Feedback about language access. Keystone has no database of its own. When a Google Form
+// is set up (src/config/feedback.ts), the message is sent straight to the operator's form.
+// Otherwise it opens in the person's email app, or they can copy it.
 
 const feedbackFormUrl = process.env.NEXT_PUBLIC_FEEDBACK_FORM_URL || ''
 const maxLength = 1500
@@ -31,7 +32,7 @@ export function FeedbackForm() {
   const [language, setLanguage] = useState('')
   const [message, setMessage] = useState('')
   const [reply, setReply] = useState('')
-  const [status, setStatus] = useState<'idle' | 'sent' | 'copied' | 'missing'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'delivered' | 'failed' | 'sent' | 'copied' | 'missing'>('idle')
 
   const hasPersonalDetails = findIdentifiers(message).some((match) => match.kind !== 'email')
   const languageEnglishName = languages.find((item) => item.code === language)?.english ?? ''
@@ -54,6 +55,10 @@ export function FeedbackForm() {
       setStatus('missing')
       return
     }
+    if (feedbackForm) {
+      void deliver(feedbackForm)
+      return
+    }
     if (!operator.contactEmail) {
       void copy()
       return
@@ -62,6 +67,28 @@ export function FeedbackForm() {
     const body = encodeURIComponent(compose())
     window.location.href = `mailto:${operator.contactEmail}?subject=${subject}&body=${body}`
     setStatus('sent')
+  }
+
+  const deliver = async (form: NonNullable<typeof feedbackForm>) => {
+    setStatus('sending')
+    const body = new URLSearchParams({
+      [form.topic]: topic || 'Not chosen',
+      [form.language]: languageEnglishName || 'Not chosen',
+      [form.message]: message.trim(),
+      [form.reply]: reply.trim(),
+    })
+    try {
+      // Google Forms does not allow reading the reply from another site, so a request that
+      // completes without a network error is treated as delivered.
+      await fetch(form.action, { method: 'POST', mode: 'no-cors', body })
+      setStatus('delivered')
+      setTopic('')
+      setLanguage('')
+      setMessage('')
+      setReply('')
+    } catch {
+      setStatus('failed')
+    }
   }
 
   const copy = async () => {
@@ -156,11 +183,11 @@ export function FeedbackForm() {
       </label>
 
       <div className="feedback-actions">
-        <button className="primary-action" type="submit">
+        <button className="primary-action" disabled={status === 'sending'} type="submit">
           <Icon name="arrow" size={16} />
-          {operator.contactEmail ? t('Send by email') : t('Copy my message')}
+          {feedbackForm ? t('Send feedback') : operator.contactEmail ? t('Send by email') : t('Copy my message')}
         </button>
-        {operator.contactEmail && (
+        {!feedbackForm && operator.contactEmail && (
           <button className="secondary-action" onClick={() => void copy()} type="button">
             {t('Copy instead')}
           </button>
@@ -172,6 +199,17 @@ export function FeedbackForm() {
         )}
       </div>
 
+      {status === 'delivered' && (
+        <p className="feedback-done" role="status">
+          <Icon name="check" size={16} />
+          {t('Thank you. Your feedback was sent.')}
+        </p>
+      )}
+      {status === 'failed' && (
+        <p className="feedback-error" role="alert">
+          {t('We could not send your feedback. Check your internet connection and try again.')}
+        </p>
+      )}
       {status === 'sent' && (
         <p className="feedback-done" role="status">
           <Icon name="check" size={16} />

@@ -37,6 +37,7 @@ jobs:
           NEXT_PUBLIC_MAILING_ADDRESS: ${{ vars.MAILING_ADDRESS }}
           NEXT_PUBLIC_GOVERNING_STATE: ${{ vars.GOVERNING_STATE }}
           NEXT_PUBLIC_FEEDBACK_FORM_URL: ${{ vars.FEEDBACK_FORM_URL }}
+          NEXT_PUBLIC_FEEDBACK_GOOGLE_FORM: ${{ vars.FEEDBACK_GOOGLE_FORM }}
       - name: Publish to the gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
