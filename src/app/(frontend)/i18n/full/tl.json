@@ -75,6 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Libre ang pag-apply. Huwag kailanman magbayad sa sinuman para mag-apply para sa iyo.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "Hindi garantisado ang pag-apruba, at maaaring iba ang patakaran ng mga for-profit na ospital.",
  "Arms straight, elbows locked": "Tuwid ang braso, nakakandado ang siko",
+ "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Bilang isang EMT, ang tanong na pinakamadalas itanong sa akin ay “Libre ba ang serbisyo ninyo?” Madalas din akong mag-alaga ng mga pasyenteng hindi Ingles ang unang wika, at ang hindi pagkakaintindihan ay nagdulot sa kanila ng matinding pagkabalisa.",
  "Ask a community health center": "Magtanong sa community health center",
  "Ask a hospital to lower or forgive a bill": "Hilingin sa ospital na bawasan o patawarin ang bill",
  "Ask about a 90-day supply": "Magtanong tungkol sa 90 araw na supply",
@@ -407,7 +408,7 @@
  "Insure Kids Now": "Insure Kids Now",
  "Is it severe?": "Malala ba ito?",
  "It lists every charge. You have the right to ask for it.": "Nakalista rito ang bawat singil. May karapatan kayong hingin ito.",
- "It started at a free clinic.": "Nagsimula ito sa isang libreng klinika.",
+ "It started on the ambulance.": "Nagsimula ito sa ambulansya.",
  "It’s for my child": "Para sa anak ko ito",
  "Items saved in this browser right now:": "Mga item na naka-save ngayon sa browser na ito:",
  "Join a Part D drug plan or an Advantage plan with drug coverage when you first get Medicare to avoid a late penalty.": "Sumali sa Part D drug plan o Advantage plan na may drug coverage pagkakuha ninyo ng Medicare para maiwasan ang late penalty.",
@@ -437,7 +438,6 @@
  "Keystone provides general information and plain-language explanations. It does not diagnose, treat, or give medical advice, and using it does not create a doctor–patient relationship. Always follow the instructions of your own healthcare professionals.": "Nagbibigay ang Keystone ng pangkalahatang impormasyon at paliwanag sa simpleng wika. Hindi ito nagda-diagnose, nanggagamot, o nagbibigay ng medikal na payo, at hindi lumilikha ng ugnayang doktor-pasyente ang paggamit nito. Laging sundin ang mga tagubilin ng sarili ninyong mga propesyonal sa kalusugan.",
  "Keystone saves a few preferences in your browser’s local storage so the app works the way you set it up: your languages, your answers to the three welcome questions, your accessibility settings, whether you finished the tour, and when you agreed to the translation notice.": "Nagse-save ang Keystone ng ilang preference sa local storage ng inyong browser para gumana ang app ayon sa inyong setup: ang inyong mga wika, mga sagot ninyo sa tatlong tanong ng pagbati, mga setting sa accessibility, kung natapos na ninyo ang tour, at kung kailan kayo pumayag sa abiso sa pagsasalin.",
  "Keystone uses encrypted connections, strict browser security settings, request limits, and keeps no copies of translated text. No system is perfectly secure. If a breach ever affects your information, we will notify you and the authorities as the law requires, including under the FTC Health Breach Notification Rule where it applies.": "Gumagamit ang Keystone ng naka-encrypt na koneksyon, mahigpit na security setting ng browser, at limitasyon sa request, at walang itinatagong kopya ng isinaling teksto. Walang sistemang ganap na ligtas. Kung sakaling may breach na makaapekto sa inyong impormasyon, aabisuhan namin kayo at ang mga awtoridad ayon sa hinihingi ng batas, kasama sa ilalim ng FTC Health Breach Notification Rule kung saan ito nalalapat.",
- "Keystone was started by a University of Michigan student to close that gap: one calm, free place that explains, translates, and points to real help.": "Sinimulan ang Keystone ng isang estudyante ng University of Michigan para punan ang puwang na iyon: isang kalmado at libreng lugar na nagpapaliwanag, nagsasalin, at nagtuturo sa tunay na tulong.",
  "Keystone’s design, text, and software belong to its operator. The text you enter remains yours.": "Pag-aari ng operator nito ang disenyo, teksto, at software ng Keystone. Sa inyo pa rin ang tekstong inilalagay ninyo.",
  "Know the dates": "Alamin ang mga petsa",
  "Know your 7-month window": "Alamin ang inyong 7-buwang panahon",
@@ -502,6 +502,7 @@
  "Mobile navigation": "Mobile navigation",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "Lunes hanggang Biyernes, 8 a.m. hanggang 7 p.m. lokal na oras. TTY: 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "Lunes hanggang Biyernes, 8 a.m. hanggang 8 p.m. Eastern. TTY: 711.",
+ "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "Kadalasan, magkasama ang dalawang hadlang na iyon. Narito ang Keystone para buwagin ang pareho, dahil karapat-dapat ang lahat sa abot-kaya at de-kalidad na pangangalaga sa sarili nilang wika.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "Karamihan ng desisyon ay inaabot nang wala pang isang linggo. Kung wala pang balita pagkalipas ng isang linggo, tumawag sa halip na mag-apply ulit.",
  "Most options give you 60 days from that date, so start right away.": "Karamihan ng opsyon ay nagbibigay ng 60 araw mula sa petsang iyon, kaya magsimula agad.",
  "My bill looks wrong": "Mukhang mali ang bill ko",
@@ -774,7 +775,6 @@
  "Veterans may qualify for health care through the U.S. Department of Veterans Affairs.": "Maaaring kwalipikado ang mga beterano sa pangangalagang pangkalusugan sa pamamagitan ng U.S. Department of Veterans Affairs.",
  "View savings resources": "Tingnan ang mga mapagkukunan sa pagtitipid",
  "Volunteer-run clinics that give care at little or no cost, often for people without insurance.": "Mga klinikang pinapatakbo ng boluntaryo na nagbibigay ng pangangalaga nang mura o libre, kadalasan para sa mga walang insurance.",
- "Volunteers at a student-run free clinic saw the same thing again and again: patients leaving with instructions they could not read, bills they did not understand, and no clear next step. Many spoke a language other than English.": "Paulit-ulit na nakita ng mga boluntaryo sa isang libreng klinikang pinapatakbo ng mga estudyante ang iisang bagay: mga pasyenteng umaalis na may mga tagubiling hindi nila mabasa, mga bayarin na hindi nila maintindihan, at walang malinaw na susunod na hakbang. Marami ang nagsasalita ng wikang hindi Ingles.",
  "Wait for your decision": "Hintayin ang desisyon",
  "Watch for your decision letter": "Abangan ang sulat ng desisyon",
  "Watch for your letter": "Abangan ang inyong sulat",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "Ang inyong mga balikat sa ibabaw mismo ng mga kamay",
  "Your Social Security benefit letter or pension statements": "Ang sulat ng benepisyo ninyo sa Social Security o mga statement ng pensyon",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Maaaring humingi ng patunay ang inyong estado, gaya ng pay stub. Ipadala ito bago ang petsa sa sulat para hindi maisara ang inyong aplikasyon.",
- "__version": "ea4383a6b4"
+ "__version": "fb92ea125d"
 }

@@ -75,6 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Nộp đơn là miễn phí. Đừng bao giờ trả tiền cho ai để nộp đơn thay bạn.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "Không bảo đảm được chấp thuận, và bệnh viện vì lợi nhuận có thể có quy định khác.",
  "Arms straight, elbows locked": "Tay thẳng, khuỷu tay khóa chặt",
+ "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Là một nhân viên cấp cứu (EMT), câu hỏi tôi được hỏi nhiều nhất là “Dịch vụ của anh có miễn phí không?” Tôi cũng thường chăm sóc những bệnh nhân không nói tiếng Anh là ngôn ngữ chính, và việc không được hiểu khiến họ rất lo lắng.",
  "Ask a community health center": "Hỏi trung tâm y tế cộng đồng",
  "Ask a hospital to lower or forgive a bill": "Đề nghị bệnh viện giảm hoặc xóa hóa đơn",
  "Ask about a 90-day supply": "Hỏi về lượng thuốc 90 ngày",
@@ -407,7 +408,7 @@
  "Insure Kids Now": "Insure Kids Now",
  "Is it severe?": "Có nghiêm trọng không?",
  "It lists every charge. You have the right to ask for it.": "Hóa đơn liệt kê từng khoản phí. Quý vị có quyền yêu cầu.",
- "It started at a free clinic.": "Mọi thứ bắt đầu tại một phòng khám miễn phí.",
+ "It started on the ambulance.": "Mọi thứ bắt đầu trên xe cứu thương.",
  "It’s for my child": "Cho con tôi",
  "Items saved in this browser right now:": "Các mục hiện đang lưu trong trình duyệt này:",
  "Join a Part D drug plan or an Advantage plan with drug coverage when you first get Medicare to avoid a late penalty.": "Hãy tham gia chương trình thuốc Phần D hoặc chương trình Advantage có bảo hiểm thuốc ngay khi mới có Medicare để tránh bị phạt đăng ký trễ.",
@@ -437,7 +438,6 @@
  "Keystone provides general information and plain-language explanations. It does not diagnose, treat, or give medical advice, and using it does not create a doctor–patient relationship. Always follow the instructions of your own healthcare professionals.": "Keystone cung cấp thông tin chung và giải thích bằng ngôn ngữ dễ hiểu. Ứng dụng không chẩn đoán, điều trị hay đưa ra lời khuyên y tế, và việc sử dụng không tạo ra quan hệ bác sĩ–bệnh nhân. Hãy luôn làm theo hướng dẫn của các chuyên gia y tế của quý vị.",
  "Keystone saves a few preferences in your browser’s local storage so the app works the way you set it up: your languages, your answers to the three welcome questions, your accessibility settings, whether you finished the tour, and when you agreed to the translation notice.": "Keystone lưu một vài tùy chọn trong bộ nhớ cục bộ của trình duyệt để ứng dụng hoạt động như quý vị đã thiết lập: ngôn ngữ, câu trả lời cho ba câu hỏi chào mừng, cài đặt trợ năng, việc quý vị đã xem hết phần hướng dẫn chưa, và thời điểm quý vị đồng ý với thông báo dịch thuật.",
  "Keystone uses encrypted connections, strict browser security settings, request limits, and keeps no copies of translated text. No system is perfectly secure. If a breach ever affects your information, we will notify you and the authorities as the law requires, including under the FTC Health Breach Notification Rule where it applies.": "Keystone dùng kết nối được mã hóa, cài đặt bảo mật trình duyệt nghiêm ngặt, giới hạn số yêu cầu, và không lưu bản sao văn bản đã dịch. Không hệ thống nào an toàn tuyệt đối. Nếu có sự cố rò rỉ ảnh hưởng đến thông tin của quý vị, chúng tôi sẽ thông báo cho quý vị và cơ quan chức năng theo quy định pháp luật, kể cả Quy tắc Thông báo Vi phạm Dữ liệu Sức khỏe của FTC khi áp dụng.",
- "Keystone was started by a University of Michigan student to close that gap: one calm, free place that explains, translates, and points to real help.": "Keystone được một sinh viên Đại học Michigan lập ra để thu hẹp khoảng cách đó: một nơi bình yên, miễn phí, giải thích, dịch và chỉ đường đến sự trợ giúp thật sự.",
  "Keystone’s design, text, and software belong to its operator. The text you enter remains yours.": "Thiết kế, nội dung và phần mềm của Keystone thuộc về đơn vị vận hành. Văn bản quý vị nhập vẫn là của quý vị.",
  "Know the dates": "Nắm rõ các mốc thời gian",
  "Know your 7-month window": "Nắm rõ khoảng thời gian 7 tháng của quý vị",
@@ -502,6 +502,7 @@
  "Mobile navigation": "Điều hướng trên di động",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "Thứ Hai đến thứ Sáu, 8 giờ sáng đến 7 giờ tối theo giờ địa phương. TTY: 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "Thứ Hai đến thứ Sáu, 8 giờ sáng đến 8 giờ tối giờ miền Đông. TTY: 711.",
+ "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "Phần lớn thời gian, hai rào cản đó đi liền với nhau. Keystone ra đời để phá bỏ cả hai, vì ai cũng xứng đáng được chăm sóc chất lượng, hợp túi tiền, bằng chính ngôn ngữ của mình.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "Hầu hết các quyết định mất chưa đến một tuần. Nếu sau một tuần chưa có tin, hãy gọi điện thay vì nộp đơn lại.",
  "Most options give you 60 days from that date, so start right away.": "Hầu hết các lựa chọn cho quý vị 60 ngày kể từ ngày đó, vì vậy hãy bắt đầu ngay.",
  "My bill looks wrong": "Hóa đơn của tôi có vẻ sai",
@@ -774,7 +775,6 @@
  "Veterans may qualify for health care through the U.S. Department of Veterans Affairs.": "Cựu chiến binh có thể đủ điều kiện nhận chăm sóc sức khỏe qua Bộ Cựu chiến binh Hoa Kỳ.",
  "View savings resources": "Xem các nguồn tiết kiệm",
  "Volunteer-run clinics that give care at little or no cost, often for people without insurance.": "Phòng khám do tình nguyện viên điều hành, khám chữa với chi phí rất thấp hoặc miễn phí, thường cho người không có bảo hiểm.",
- "Volunteers at a student-run free clinic saw the same thing again and again: patients leaving with instructions they could not read, bills they did not understand, and no clear next step. Many spoke a language other than English.": "Các tình nguyện viên tại một phòng khám miễn phí do sinh viên điều hành đã thấy cùng một điều lặp đi lặp lại: bệnh nhân ra về với những hướng dẫn họ không đọc được, những hóa đơn họ không hiểu và không biết bước tiếp theo là gì. Nhiều người nói một ngôn ngữ khác ngoài tiếng Anh.",
  "Wait for your decision": "Chờ quyết định",
  "Watch for your decision letter": "Để ý thư quyết định",
  "Watch for your letter": "Để ý thư của quý vị",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "Hai vai ngay trên hai bàn tay",
  "Your Social Security benefit letter or pension statements": "Thư quyền lợi An sinh Xã hội hoặc bản kê lương hưu",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Tiểu bang có thể yêu cầu giấy tờ chứng minh, như phiếu lương. Hãy gửi trước ngày ghi trong thư để đơn không bị đóng.",
- "__version": "ea4383a6b4"
+ "__version": "fb92ea125d"
 }

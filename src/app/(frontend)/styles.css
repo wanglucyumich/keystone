@@ -5723,11 +5723,12 @@ html.contrast-high .text-link {
   gap: 14px;
 }
 .about-stats dl > div {
-  padding: 26px 22px;
+  padding: 32px 28px;
   border-radius: 24px;
   display: flex;
   flex-direction: column-reverse;
-  gap: 6px;
+  justify-content: flex-end;
+  gap: 10px;
   background: white;
   border: 1px solid var(--line);
 }
@@ -5738,17 +5739,18 @@ html.contrast-high .text-link {
   margin: 0;
   color: var(--teal-text);
   font-family: var(--font-serif);
-  font-size: clamp(48px, 6vw, 76px);
+  font-size: clamp(56px, 7vw, 92px);
   line-height: 1;
 }
 .about-stats dt {
   color: var(--muted);
-  font-size: 15px;
+  font-size: clamp(16px, 1.4vw, 18px);
   font-weight: 600;
   line-height: 1.4;
 }
 
 /* Feature carousel */
+.about-stats h2,
 .about-features h2,
 .about-beliefs h2,
 .about-cta h2 {
@@ -5824,8 +5826,7 @@ html.contrast-high .text-link {
 .about-feature.tone-blue { background: #e3f0f5; }
 .about-feature.tone-sky { background: #eef6f8; }
 .about-feature.tone-warm { background: #f5eee7; }
-.about-feature.tone-navy { background: var(--navy); color: white; }
-.about-feature.tone-navy .about-feature-icon { background: rgba(255, 255, 255, 0.12); }
+.about-feature.tone-sage { background: #e7f0ea; }
 .about-carousel-controls {
   display: flex;
   justify-content: flex-end;

@@ -75,6 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "درخواست دینا مفت ہے۔ اپنی طرف سے درخواست دینے کے لیے کبھی کسی کو پیسے نہ دیں۔",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "منظوری کی ضمانت نہیں ہے، اور منافع کمانے والے ہسپتالوں کے قواعد مختلف ہو سکتے ہیں۔",
  "Arms straight, elbows locked": "بازو سیدھے، کہنیاں سخت",
+ "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "ایک EMT کے طور پر مجھ سے سب سے زیادہ پوچھا جانے والا سوال یہ تھا: ”کیا آپ کی سروس مفت ہے؟“ مجھے اکثر ایسے مریضوں کی دیکھ بھال بھی کرنی پڑتی تھی جن کی پہلی زبان انگریزی نہیں تھی، اور سمجھے نہ جانے سے انہیں بہت پریشانی ہوتی تھی۔",
  "Ask a community health center": "کسی کمیونٹی ہیلتھ سینٹر سے پوچھیں",
  "Ask a hospital to lower or forgive a bill": "ہسپتال سے بل کم یا معاف کرنے کو کہیں",
  "Ask about a 90-day supply": "90 دن کی دوا کے بارے میں پوچھیں",
@@ -407,7 +408,7 @@
  "Insure Kids Now": "Insure Kids Now",
  "Is it severe?": "کیا حالت سنگین ہے؟",
  "It lists every charge. You have the right to ask for it.": "اس میں ہر چارج درج ہوتا ہے۔ اسے مانگنا آپ کا حق ہے۔",
- "It started at a free clinic.": "اس کا آغاز ایک مفت کلینک سے ہوا۔",
+ "It started on the ambulance.": "اس کا آغاز ایمبولینس میں ہوا۔",
  "It’s for my child": "یہ میرے بچے کے لیے ہے",
  "Items saved in this browser right now:": "اس براؤزر میں ابھی محفوظ چیزیں:",
  "Join a Part D drug plan or an Advantage plan with drug coverage when you first get Medicare to avoid a late penalty.": "دیر سے اندراج کے جرمانے سے بچنے کے لیے پہلی بار Medicare ملتے ہی Part D دوا پلان یا دوا کی کوریج والے Advantage پلان میں شامل ہوں۔",
@@ -437,7 +438,6 @@
  "Keystone provides general information and plain-language explanations. It does not diagnose, treat, or give medical advice, and using it does not create a doctor–patient relationship. Always follow the instructions of your own healthcare professionals.": "Keystone عمومی معلومات اور آسان زبان میں وضاحتیں فراہم کرتا ہے۔ یہ تشخیص، علاج یا طبی مشورہ نہیں دیتا، اور اس کے استعمال سے ڈاکٹر اور مریض کا تعلق قائم نہیں ہوتا۔ ہمیشہ اپنے صحت کے ماہرین کی ہدایات پر عمل کریں۔",
  "Keystone saves a few preferences in your browser’s local storage so the app works the way you set it up: your languages, your answers to the three welcome questions, your accessibility settings, whether you finished the tour, and when you agreed to the translation notice.": "Keystone آپ کے براؤزر کے لوکل اسٹوریج میں کچھ ترجیحات محفوظ کرتا ہے تاکہ ایپ آپ کی ترتیب کے مطابق کام کرے: آپ کی زبانیں، خوش آمدید کے تین سوالات کے جوابات، رسائی کی ترتیبات، کیا آپ نے ٹور مکمل کیا، اور آپ نے ترجمے کے نوٹس پر کب رضامندی دی۔",
  "Keystone uses encrypted connections, strict browser security settings, request limits, and keeps no copies of translated text. No system is perfectly secure. If a breach ever affects your information, we will notify you and the authorities as the law requires, including under the FTC Health Breach Notification Rule where it applies.": "Keystone خفیہ کردہ کنکشن، سخت براؤزر سیکیورٹی ترتیبات اور درخواستوں کی حدیں استعمال کرتا ہے، اور ترجمہ شدہ متن کی کوئی نقل نہیں رکھتا۔ کوئی بھی نظام مکمل طور پر محفوظ نہیں ہوتا۔ اگر کبھی کسی خلاف ورزی سے آپ کی معلومات متاثر ہوں تو ہم قانون کے مطابق آپ کو اور حکام کو مطلع کریں گے، بشمول جہاں لاگو ہو FTC ہیلتھ بریچ نوٹیفکیشن رول کے تحت۔",
- "Keystone was started by a University of Michigan student to close that gap: one calm, free place that explains, translates, and points to real help.": "Keystone کو University of Michigan کے ایک طالب علم نے اس خلا کو پُر کرنے کے لیے شروع کیا: ایک پُرسکون، مفت جگہ جو سمجھاتی ہے، ترجمہ کرتی ہے اور حقیقی مدد کی طرف رہنمائی کرتی ہے۔",
  "Keystone’s design, text, and software belong to its operator. The text you enter remains yours.": "Keystone کا ڈیزائن، متن اور سافٹ ویئر اس کے آپریٹر کی ملکیت ہیں۔ آپ جو متن درج کرتے ہیں وہ آپ ہی کا رہتا ہے۔",
  "Know the dates": "تاریخیں جانیں",
  "Know your 7-month window": "اپنی 7 مہینے کی مدت جانیں",
@@ -502,6 +502,7 @@
  "Mobile navigation": "موبائل نیویگیشن",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "پیر سے جمعہ، مقامی وقت صبح 8 سے شام 7 بجے تک۔ TTY: 1-800-325-0778۔",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "پیر سے جمعہ، ایسٹرن وقت صبح 8 سے رات 8 بجے تک۔ TTY: 711۔",
+ "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "زیادہ تر یہ دونوں رکاوٹیں ایک ساتھ آتی تھیں۔ Keystone ان دونوں کو دور کرنے کے لیے ہے، کیونکہ ہر شخص اپنی زبان میں سستی اور معیاری دیکھ بھال کا حق دار ہے۔",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "زیادہ تر فیصلے ایک ہفتے سے کم میں ہو جاتے ہیں۔ اگر ایک ہفتے بعد بھی جواب نہ آئے تو دوبارہ درخواست دینے کے بجائے فون کریں۔",
  "Most options give you 60 days from that date, so start right away.": "زیادہ تر اختیارات میں اس تاریخ سے 60 دن ملتے ہیں، اس لیے فوراً شروع کریں۔",
  "My bill looks wrong": "میرا بل غلط لگتا ہے",
@@ -774,7 +775,6 @@
  "Veterans may qualify for health care through the U.S. Department of Veterans Affairs.": "سابق فوجی امریکی محکمہ امورِ سابق فوجیان کے ذریعے صحت کی دیکھ بھال کے اہل ہو سکتے ہیں۔",
  "View savings resources": "بچت کے وسائل دیکھیں",
  "Volunteer-run clinics that give care at little or no cost, often for people without insurance.": "رضاکاروں کے چلائے ہوئے کلینک جو بہت کم یا بغیر خرچ کے علاج کرتے ہیں، اکثر بغیر انشورنس والے لوگوں کے لیے۔",
- "Volunteers at a student-run free clinic saw the same thing again and again: patients leaving with instructions they could not read, bills they did not understand, and no clear next step. Many spoke a language other than English.": "طلبہ کے چلائے جانے والے ایک مفت کلینک کے رضاکاروں نے بار بار ایک ہی بات دیکھی: مریض ایسی ہدایات لے کر جا رہے تھے جو وہ پڑھ نہیں سکتے تھے، ایسے بل جو وہ سمجھ نہیں پاتے تھے، اور اگلا قدم واضح نہیں تھا۔ بہت سے لوگ انگریزی کے علاوہ کوئی اور زبان بولتے تھے۔",
  "Wait for your decision": "فیصلے کا انتظار کریں",
  "Watch for your decision letter": "فیصلے کے خط پر نظر رکھیں",
  "Watch for your letter": "اپنے خط پر نظر رکھیں",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "آپ کے کندھے ہاتھوں کے بالکل اوپر",
  "Your Social Security benefit letter or pension statements": "آپ کا Social Security فوائد کا خط یا پنشن اسٹیٹمنٹس",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "آپ کی ریاست تنخواہ کی پرچیوں جیسا ثبوت مانگ سکتی ہے۔ خط میں دی گئی تاریخ سے پہلے بھیجیں تاکہ آپ کی درخواست بند نہ ہو۔",
- "__version": "ea4383a6b4"
+ "__version": "fb92ea125d"
 }

@@ -75,6 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "申し込みは無料です。代わりに申し込むためにお金を払ってはいけません。",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "承認は保証されません。営利病院は規則が異なる場合があります。",
  "Arms straight, elbows locked": "腕はまっすぐ、ひじは曲げない",
+ "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "救急救命士（EMT）として、いちばんよく聞かれた質問は「このサービスは無料ですか？」でした。また、英語が第一言語ではない患者さんを担当することも多く、言葉が通じないことで大きな不安を感じていました。",
  "Ask a community health center": "地域の医療センターに相談する",
  "Ask a hospital to lower or forgive a bill": "病院に請求額の減額や免除を頼む",
  "Ask about a 90-day supply": "90日分の処方について聞く",
@@ -407,7 +408,7 @@
  "Insure Kids Now": "Insure Kids Now",
  "Is it severe?": "重症ですか？",
  "It lists every charge. You have the right to ask for it.": "すべての料金が記載されています。請求する権利があります。",
- "It started at a free clinic.": "始まりは、ある無料診療所でした。",
+ "It started on the ambulance.": "始まりは救急車の中でした。",
  "It’s for my child": "子どものためです",
  "Items saved in this browser right now:": "現在このブラウザに保存されている項目：",
  "Join a Part D drug plan or an Advantage plan with drug coverage when you first get Medicare to avoid a late penalty.": "遅延加入のペナルティを避けるため、Medicare を初めて受けるときにパート D の薬剤プランか、薬の補償付きの Advantage プランに加入しましょう。",
@@ -437,7 +438,6 @@
  "Keystone provides general information and plain-language explanations. It does not diagnose, treat, or give medical advice, and using it does not create a doctor–patient relationship. Always follow the instructions of your own healthcare professionals.": "Keystone は一般的な情報とわかりやすい説明を提供します。診断や治療、医学的助言は行わず、利用しても医師と患者の関係は生じません。必ずご自身の医療専門職の指示に従ってください。",
  "Keystone saves a few preferences in your browser’s local storage so the app works the way you set it up: your languages, your answers to the three welcome questions, your accessibility settings, whether you finished the tour, and when you agreed to the translation notice.": "Keystone は、設定どおりに動くよう、いくつかの設定をブラウザのローカルストレージに保存します。言語、3 つのようこそ質問への回答、アクセシビリティ設定、ツアーを終えたかどうか、翻訳に関する通知に同意した日時です。",
  "Keystone uses encrypted connections, strict browser security settings, request limits, and keeps no copies of translated text. No system is perfectly secure. If a breach ever affects your information, we will notify you and the authorities as the law requires, including under the FTC Health Breach Notification Rule where it applies.": "Keystone は暗号化された通信、厳格なブラウザのセキュリティ設定、リクエスト制限を使い、翻訳した文章の控えは残しません。完全に安全なシステムはありません。万一あなたの情報に影響する漏えいが起きた場合は、該当する場合の FTC 健康情報漏えい通知規則を含め、法律に従ってあなたと当局にお知らせします。",
- "Keystone was started by a University of Michigan student to close that gap: one calm, free place that explains, translates, and points to real help.": "Keystone は、その溝を埋めるためにミシガン大学の学生が始めました。説明し、翻訳し、本当の支援へ案内する、落ち着いた無料の場所です。",
  "Keystone’s design, text, and software belong to its operator. The text you enter remains yours.": "Keystone のデザイン、文章、ソフトウェアは運営者に帰属します。あなたが入力した文章はあなたのものです。",
  "Know the dates": "日付を把握する",
  "Know your 7-month window": "7 か月の加入期間を知る",
@@ -502,6 +502,7 @@
  "Mobile navigation": "モバイルナビゲーション",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "月曜〜金曜、現地時間午前 8 時〜午後 7 時。TTY：1-800-325-0778。",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "月曜〜金曜、米国東部時間午前 8 時〜午後 8 時。TTY：711。",
+ "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "多くの場合、この2つの壁は一緒にやってきました。Keystone はその両方を取り除くためにあります。誰もが、自分の言語で、手の届く質の高い医療を受けるべきだからです。",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "ほとんどの審査は 1 週間以内に結果が出ます。1 週間たっても連絡がなければ、再申請せずに電話してください。",
  "Most options give you 60 days from that date, so start right away.": "ほとんどの選択肢はその日から 60 日の猶予があるので、すぐに始めましょう。",
  "My bill looks wrong": "請求書がおかしいと思う",
@@ -774,7 +775,6 @@
  "Veterans may qualify for health care through the U.S. Department of Veterans Affairs.": "退役軍人は、米国退役軍人省を通じて医療を受けられることがあります。",
  "View savings resources": "節約に役立つ情報を見る",
  "Volunteer-run clinics that give care at little or no cost, often for people without insurance.": "ボランティアが運営し、わずかな費用または無料で診療するクリニック。保険のない人が対象のことが多いです。",
- "Volunteers at a student-run free clinic saw the same thing again and again: patients leaving with instructions they could not read, bills they did not understand, and no clear next step. Many spoke a language other than English.": "学生が運営する無料診療所のボランティアは、同じ光景を何度も目にしました。読めない指示書や理解できない請求書を手に、次に何をすればよいかわからないまま帰っていく患者さんたちです。その多くは英語以外の言語を話していました。",
  "Wait for your decision": "結果を待つ",
  "Watch for your decision letter": "結果の通知に注意する",
  "Watch for your letter": "手紙に注意する",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "肩を手の真上に",
  "Your Social Security benefit letter or pension statements": "社会保障給付の通知書または年金明細",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "州から給与明細などの証明を求められることがあります。申請が打ち切られないよう、手紙に書かれた日までに送ってください。",
- "__version": "ea4383a6b4"
+ "__version": "fb92ea125d"
 }

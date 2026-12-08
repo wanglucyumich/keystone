@@ -228,7 +228,7 @@ const features: { page: Page; icon: IconName; title: string; text: string; tone:
     icon: 'globe',
     title: msg('Language help'),
     text: msg('You have the right to a free interpreter'),
-    tone: 'navy',
+    tone: 'sage',
   },
 ]
 
@@ -374,23 +374,23 @@ export function AboutPage({ go }: { go: (page: Page) => void }) {
         <p className="about-eyebrow" data-reveal>
           {t('Our story')}
         </p>
-        <h2 data-reveal>{t('It started at a free clinic.')}</h2>
+        <h2 data-reveal>{t('It started on the ambulance.')}</h2>
         <div className="about-story-grid">
           <p data-reveal>
             {t(
-              'Volunteers at a student-run free clinic saw the same thing again and again: patients leaving with instructions they could not read, bills they did not understand, and no clear next step. Many spoke a language other than English.',
+              'As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.',
             )}
           </p>
           <p data-reveal>
             {t(
-              'Keystone was started by a University of Michigan student to close that gap: one calm, free place that explains, translates, and points to real help.',
+              'More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.',
             )}
           </p>
         </div>
       </section>
 
       <section className="about-stats" aria-label={t('Keystone by the numbers')}>
-        <h2 className="about-eyebrow" data-reveal>
+        <h2 data-reveal>
           {t('Keystone by the numbers')}
         </h2>
         <dl>

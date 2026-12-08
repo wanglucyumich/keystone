@@ -75,6 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "التقديم مجاني. لا تدفع أبدًا لأحد ليقدّم الطلب نيابةً عنك.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "الموافقة غير مضمونة، وقد تكون للمستشفيات الربحية قواعد مختلفة.",
  "Arms straight, elbows locked": "ذراعان مستقيمتان ومرفقان مثبتان",
+ "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "بصفتي مسعفًا طبيًا (EMT)، كان السؤال الذي يُطرح عليّ أكثر من غيره: «هل خدمتكم مجانية؟» وكثيرًا ما اعتنيت أيضًا بمرضى لغتهم الأولى ليست الإنجليزية، وكان عدم فهمهم يسبب لهم قلقًا كبيرًا.",
  "Ask a community health center": "اسأل في مركز صحي مجتمعي",
  "Ask a hospital to lower or forgive a bill": "اطلب من المستشفى تخفيض الفاتورة أو إلغاءها",
  "Ask about a 90-day supply": "اسأل عن صرف كمية تكفي 90 يومًا",
@@ -407,7 +408,7 @@
  "Insure Kids Now": "Insure Kids Now",
  "Is it severe?": "هل الحالة خطيرة؟",
  "It lists every charge. You have the right to ask for it.": "تذكر كل رسم على حدة. من حقك طلبها.",
- "It started at a free clinic.": "بدأت القصة في عيادة مجانية.",
+ "It started on the ambulance.": "بدأت القصة في سيارة الإسعاف.",
  "It’s for my child": "إنه لطفلي",
  "Items saved in this browser right now:": "العناصر المحفوظة الآن في هذا المتصفح:",
  "Join a Part D drug plan or an Advantage plan with drug coverage when you first get Medicare to avoid a late penalty.": "انضم إلى خطة أدوية من الجزء D أو خطة Advantage تشمل الأدوية عند حصولك على Medicare لأول مرة، لتتجنب غرامة التأخير.",
@@ -437,7 +438,6 @@
  "Keystone provides general information and plain-language explanations. It does not diagnose, treat, or give medical advice, and using it does not create a doctor–patient relationship. Always follow the instructions of your own healthcare professionals.": "يقدم Keystone معلومات عامة وشروحًا بلغة بسيطة. لا يشخّص ولا يعالج ولا يقدم نصيحة طبية، واستخدامه لا ينشئ علاقة طبيب ومريض. اتبع دائمًا تعليمات مختصي الرعاية الصحية الخاصين بك.",
  "Keystone saves a few preferences in your browser’s local storage so the app works the way you set it up: your languages, your answers to the three welcome questions, your accessibility settings, whether you finished the tour, and when you agreed to the translation notice.": "يحفظ Keystone بعض التفضيلات في التخزين المحلي لمتصفحك ليعمل التطبيق كما ضبطته: لغاتك، وإجاباتك عن أسئلة الترحيب الثلاثة، وإعدادات إمكانية الوصول، وما إذا كنت أنهيت الجولة التعريفية، ووقت موافقتك على إشعار الترجمة.",
  "Keystone uses encrypted connections, strict browser security settings, request limits, and keeps no copies of translated text. No system is perfectly secure. If a breach ever affects your information, we will notify you and the authorities as the law requires, including under the FTC Health Breach Notification Rule where it applies.": "يستخدم Keystone اتصالات مشفّرة وإعدادات أمان صارمة للمتصفح وحدودًا للطلبات، ولا يحتفظ بنسخ من النص المترجم. لا يوجد نظام آمن تمامًا. إذا أثّر اختراق على معلوماتك يومًا، فسنخطرك ونخطر السلطات كما يقتضي القانون، بما في ذلك قاعدة FTC للإخطار بخروقات البيانات الصحية حيث تنطبق.",
- "Keystone was started by a University of Michigan student to close that gap: one calm, free place that explains, translates, and points to real help.": "أسس Keystone طالب في جامعة ميشيغان لسد هذه الفجوة: مكان هادئ ومجاني يشرح ويترجم ويرشد إلى مساعدة حقيقية.",
  "Keystone’s design, text, and software belong to its operator. The text you enter remains yours.": "تصميم Keystone ونصوصه وبرمجياته ملك لمشغّله. النص الذي تُدخله يبقى ملكك.",
  "Know the dates": "اعرف المواعيد",
  "Know your 7-month window": "اعرف فترتك ذات الأشهر السبعة",
@@ -502,6 +502,7 @@
  "Mobile navigation": "التنقل على الهاتف",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "من الاثنين إلى الجمعة، من 8 صباحًا إلى 7 مساءً بالتوقيت المحلي. الهاتف النصي (TTY): 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "من الاثنين إلى الجمعة، من 8 صباحًا إلى 8 مساءً بالتوقيت الشرقي. الهاتف النصي (TTY): 711.",
+ "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "وفي أغلب الأحيان، كان هذان العائقان يأتيان معًا. وجاء Keystone لإزالتهما كليهما، لأن الجميع يستحق رعاية جيدة وميسورة التكلفة بلغته الخاصة.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "تصدر معظم القرارات في أقل من أسبوع. إذا لم يصلك رد بعد أسبوع، فاتصل بدلًا من التقديم مجددًا.",
  "Most options give you 60 days from that date, so start right away.": "تمنحك معظم الخيارات 60 يومًا من ذلك التاريخ، فابدأ فورًا.",
  "My bill looks wrong": "فاتورتي تبدو خاطئة",
@@ -774,7 +775,6 @@
  "Veterans may qualify for health care through the U.S. Department of Veterans Affairs.": "قد يكون المحاربون القدامى مؤهلين للرعاية الصحية عبر وزارة شؤون المحاربين القدامى الأمريكية.",
  "View savings resources": "اطّلع على موارد التوفير",
  "Volunteer-run clinics that give care at little or no cost, often for people without insurance.": "عيادات يديرها متطوعون تقدم الرعاية بتكلفة قليلة أو مجانًا، غالبًا لمن ليس لديهم تأمين.",
- "Volunteers at a student-run free clinic saw the same thing again and again: patients leaving with instructions they could not read, bills they did not understand, and no clear next step. Many spoke a language other than English.": "رأى المتطوعون في عيادة مجانية يديرها طلاب الأمر نفسه مرارًا وتكرارًا: مرضى يغادرون ومعهم تعليمات لا يستطيعون قراءتها، وفواتير لا يفهمونها، ولا خطوة تالية واضحة. وكان كثيرون منهم يتحدثون لغة غير الإنجليزية.",
  "Wait for your decision": "انتظر القرار",
  "Watch for your decision letter": "راقب وصول خطاب القرار",
  "Watch for your letter": "راقب وصول خطابك",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "كتفاك فوق يديك مباشرة",
  "Your Social Security benefit letter or pension statements": "خطاب مزايا الضمان الاجتماعي أو كشوف المعاش",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "قد تطلب ولايتك إثباتًا، مثل قسائم الراتب. أرسله قبل التاريخ المذكور في الخطاب حتى لا يُغلق طلبك.",
- "__version": "ea4383a6b4"
+ "__version": "fb92ea125d"
 }

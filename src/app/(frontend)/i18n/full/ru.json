@@ -75,6 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Подача заявления бесплатна. Никогда не платите никому за подачу заявления вместо вас.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "Одобрение не гарантировано, а у коммерческих больниц могут быть другие правила.",
  "Arms straight, elbows locked": "Руки прямые, локти зафиксированы",
+ "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "За время работы фельдшером скорой помощи (EMT) чаще всего мне задавали вопрос: «Ваша услуга бесплатная?» Мне также часто приходилось помогать пациентам, для которых английский не был родным языком, и то, что их не понимают, вызывало у них сильную тревогу.",
  "Ask a community health center": "Обратитесь в общественный медицинский центр",
  "Ask a hospital to lower or forgive a bill": "Попросите больницу снизить или списать счёт",
  "Ask about a 90-day supply": "Спросите о запасе на 90 дней",
@@ -407,7 +408,7 @@
  "Insure Kids Now": "Insure Kids Now",
  "Is it severe?": "Это серьёзно?",
  "It lists every charge. You have the right to ask for it.": "В нём перечислены все начисления. Вы имеете право его запросить.",
- "It started at a free clinic.": "Всё началось в бесплатной клинике.",
+ "It started on the ambulance.": "Всё началось в машине скорой помощи.",
  "It’s for my child": "Это для моего ребёнка",
  "Items saved in this browser right now:": "Что сейчас сохранено в этом браузере:",
  "Join a Part D drug plan or an Advantage plan with drug coverage when you first get Medicare to avoid a late penalty.": "Оформите план лекарств части D или план Advantage с покрытием лекарств сразу при получении Medicare, чтобы избежать штрафа за позднюю регистрацию.",
@@ -437,7 +438,6 @@
  "Keystone provides general information and plain-language explanations. It does not diagnose, treat, or give medical advice, and using it does not create a doctor–patient relationship. Always follow the instructions of your own healthcare professionals.": "Keystone даёт общую информацию и простые объяснения. Он не ставит диагнозы, не лечит и не даёт медицинских советов, а его использование не создаёт отношений «врач — пациент». Всегда следуйте указаниям своих медицинских специалистов.",
  "Keystone saves a few preferences in your browser’s local storage so the app works the way you set it up: your languages, your answers to the three welcome questions, your accessibility settings, whether you finished the tour, and when you agreed to the translation notice.": "Keystone сохраняет несколько настроек в локальном хранилище браузера, чтобы приложение работало так, как вы его настроили: ваши языки, ответы на три приветственных вопроса, настройки доступности, завершили ли вы ознакомительный тур и когда вы согласились с уведомлением о переводе.",
  "Keystone uses encrypted connections, strict browser security settings, request limits, and keeps no copies of translated text. No system is perfectly secure. If a breach ever affects your information, we will notify you and the authorities as the law requires, including under the FTC Health Breach Notification Rule where it applies.": "Keystone использует зашифрованные соединения, строгие настройки безопасности браузера и ограничения на запросы и не хранит копии переведённого текста. Ни одна система не защищена полностью. Если утечка когда-либо затронет ваши данные, мы уведомим вас и органы власти, как требует закон, в том числе по Правилу FTC об уведомлении об утечках медицинских данных, где оно применимо.",
- "Keystone was started by a University of Michigan student to close that gap: one calm, free place that explains, translates, and points to real help.": "Keystone создал студент Мичиганского университета, чтобы устранить этот разрыв: одно спокойное бесплатное место, которое объясняет, переводит и направляет к реальной помощи.",
  "Keystone’s design, text, and software belong to its operator. The text you enter remains yours.": "Дизайн, тексты и программное обеспечение Keystone принадлежат его оператору. Введённый вами текст остаётся вашим.",
  "Know the dates": "Знайте сроки",
  "Know your 7-month window": "Знайте свой 7-месячный период",
@@ -502,6 +502,7 @@
  "Mobile navigation": "Мобильная навигация",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "С понедельника по пятницу, с 8:00 до 19:00 по местному времени. Телетайп (TTY): 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "С понедельника по пятницу, с 8:00 до 20:00 по восточному времени. Телетайп (TTY): 711.",
+ "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "Чаще всего эти два барьера шли рука об руку. Keystone существует, чтобы убрать оба, потому что каждый заслуживает доступной и качественной медицинской помощи на своём языке.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "Большинство решений принимается меньше чем за неделю. Если через неделю ответа нет, позвоните, а не подавайте заявление снова.",
  "Most options give you 60 days from that date, so start right away.": "В большинстве случаев у вас есть 60 дней с этой даты, поэтому начинайте сразу.",
  "My bill looks wrong": "Мой счёт выглядит неправильным",
@@ -774,7 +775,6 @@
  "Veterans may qualify for health care through the U.S. Department of Veterans Affairs.": "Ветераны могут получить медицинскую помощь через Министерство по делам ветеранов США.",
  "View savings resources": "Посмотреть ресурсы экономии",
  "Volunteer-run clinics that give care at little or no cost, often for people without insurance.": "Клиники, где работают волонтёры и лечат недорого или бесплатно, часто для людей без страховки.",
- "Volunteers at a student-run free clinic saw the same thing again and again: patients leaving with instructions they could not read, bills they did not understand, and no clear next step. Many spoke a language other than English.": "Волонтёры бесплатной клиники, которой руководят студенты, снова и снова видели одно и то же: пациенты уходили с инструкциями, которые не могли прочитать, со счетами, которых не понимали, и без ясного следующего шага. Многие говорили не по-английски.",
  "Wait for your decision": "Дождитесь решения",
  "Watch for your decision letter": "Следите за письмом с решением",
  "Watch for your letter": "Следите за письмом",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "Плечи прямо над руками",
  "Your Social Security benefit letter or pension statements": "Письмо о пособии Social Security или пенсионные выписки",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Штат может запросить подтверждения, например расчётные листки. Отправьте их до даты, указанной в письме, чтобы заявление не закрыли.",
- "__version": "ea4383a6b4"
+ "__version": "fb92ea125d"
 }

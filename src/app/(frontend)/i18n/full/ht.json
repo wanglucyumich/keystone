@@ -75,6 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "Aplike gratis. Pa janm peye pèsonn pou aplike pou ou.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "Apwobasyon pa garanti, epi lopital ki fè pwofi ka gen lòt règ.",
  "Arms straight, elbows locked": "Bra dwat, koud bloke",
+ "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "Kòm EMT, kesyon moun te poze m pi souvan se te “Èske sèvis ou a gratis?” Mwen te konn okipe pasyan ki pa t gen anglè kòm premye lang yo tou, e lefèt moun pa t konprann yo te ba yo anpil enkyetid.",
  "Ask a community health center": "Mande nan yon sant sante kominotè",
  "Ask a hospital to lower or forgive a bill": "Mande yon lopital pou bese oswa padone yon bòdwo",
  "Ask about a 90-day supply": "Mande pou yon pwovizyon 90 jou",
@@ -407,7 +408,7 @@
  "Insure Kids Now": "Insure Kids Now",
  "Is it severe?": "Èske li grav?",
  "It lists every charge. You have the right to ask for it.": "Li montre chak frè. Ou gen dwa mande l.",
- "It started at a free clinic.": "Sa te kòmanse nan yon klinik gratis.",
+ "It started on the ambulance.": "Sa te kòmanse nan anbilans lan.",
  "It’s for my child": "Se pou pitit mwen",
  "Items saved in this browser right now:": "Bagay ki anrejistre nan navigatè sa a kounye a:",
  "Join a Part D drug plan or an Advantage plan with drug coverage when you first get Medicare to avoid a late penalty.": "Antre nan yon plan medikaman Pati D oswa yon plan Advantage ki kouvri medikaman depi premye fwa w jwenn Medicare, pou evite yon penalite reta.",
@@ -437,7 +438,6 @@
  "Keystone provides general information and plain-language explanations. It does not diagnose, treat, or give medical advice, and using it does not create a doctor–patient relationship. Always follow the instructions of your own healthcare professionals.": "Keystone bay enfòmasyon jeneral ak eksplikasyon nan langaj senp. Li pa fè dyagnostik, li pa trete, ni li pa bay konsèy medikal, epi sèvi avè l pa kreye yon relasyon doktè-pasyan. Toujou swiv enstriksyon pwofesyonèl sante pa w yo.",
  "Keystone saves a few preferences in your browser’s local storage so the app works the way you set it up: your languages, your answers to the three welcome questions, your accessibility settings, whether you finished the tour, and when you agreed to the translation notice.": "Keystone sere kèk preferans nan depo lokal navigatè w pou aplikasyon an mache jan w te regle l: lang ou yo, repons ou bay twa kesyon akèy yo, paramèt aksesibilite w, si w te fini vizit gide a, ak lè w te dakò ak avi tradiksyon an.",
  "Keystone uses encrypted connections, strict browser security settings, request limits, and keeps no copies of translated text. No system is perfectly secure. If a breach ever affects your information, we will notify you and the authorities as the law requires, including under the FTC Health Breach Notification Rule where it applies.": "Keystone sèvi ak koneksyon chifre, paramèt sekirite navigatè ki strik, limit sou demann, epi li pa kenbe kopi tèks ki tradui. Pa gen sistèm ki an sekirite nèt. Si yon vyolasyon done ta janm afekte enfòmasyon w, n ap avèti w ak otorite yo jan lalwa mande, enkli dapre Règ FTC sou Notifikasyon Vyolasyon Done Sante lè li aplike.",
- "Keystone was started by a University of Michigan student to close that gap: one calm, free place that explains, translates, and points to real help.": "Se yon etidyan University of Michigan ki te kòmanse Keystone pou fèmen twou sa a: yon sèl kote ki kalm e gratis ki eksplike, tradwi, epi montre ou kote pou jwenn vrè èd.",
  "Keystone’s design, text, and software belong to its operator. The text you enter remains yours.": "Konsepsyon, tèks ak lojisyèl Keystone se pou operatè l. Tèks ou antre a rete pou ou.",
  "Know the dates": "Konnen dat yo",
  "Know your 7-month window": "Konnen fenèt 7 mwa ou a",
@@ -502,6 +502,7 @@
  "Mobile navigation": "Navigasyon mobil",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "Lendi rive vandredi, 8è dimaten rive 7è diswa lè lokal. TTY: 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "Lendi rive vandredi, 8è dimaten rive 8è diswa lè Lès. TTY: 711.",
+ "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "Pifò tan, de baryè sa yo te vini ansanm. Keystone la pou kraze toude, paske tout moun merite swen bon kalite ki pa koute twò chè nan pwòp lang yo.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "Pifò desizyon pran mwens pase yon semèn. Si w pa tande anyen apre yon semèn, rele olye w aplike ankò.",
  "Most options give you 60 days from that date, so start right away.": "Pifò opsyon ba w 60 jou apati dat sa a, kidonk kòmanse tousuit.",
  "My bill looks wrong": "Bòdwo mwen sanble pa kòrèk",
@@ -774,7 +775,6 @@
  "Veterans may qualify for health care through the U.S. Department of Veterans Affairs.": "Veteran yo ka kalifye pou swen sante atravè Depatman Zafè Veteran Etazini.",
  "View savings resources": "Gade resous pou ekonomize",
  "Volunteer-run clinics that give care at little or no cost, often for people without insurance.": "Klinik volontè ki bay swen pou ti kras lajan oswa gratis, souvan pou moun ki pa gen asirans.",
- "Volunteers at a student-run free clinic saw the same thing again and again: patients leaving with instructions they could not read, bills they did not understand, and no clear next step. Many spoke a language other than English.": "Volontè nan yon klinik gratis etidyan dirije te wè menm bagay la plizyè fwa: pasyan ki t ap kite ak enstriksyon yo pa t ka li, bòdwo yo pa t konprann, e san yon pwochen etap ki klè. Anpil ladan yo te pale yon lòt lang pase anglè.",
  "Wait for your decision": "Tann desizyon an",
  "Watch for your decision letter": "Veye lèt desizyon an",
  "Watch for your letter": "Veye lèt ou",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "Zepòl ou jis anwo men w",
  "Your Social Security benefit letter or pension statements": "Lèt benefis Sekirite Sosyal ou oswa relve pansyon",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Eta w ka mande prèv, tankou fich peman. Voye yo anvan dat ki sou lèt la pou yo pa fèmen aplikasyon w.",
- "__version": "ea4383a6b4"
+ "__version": "fb92ea125d"
 }

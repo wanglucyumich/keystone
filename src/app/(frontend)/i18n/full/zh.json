@@ -75,6 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "申请是免费的。切勿付钱请人代您申请。",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "不保证一定获批，营利性医院的规定可能不同。",
  "Arms straight, elbows locked": "手臂伸直，肘部锁定",
+ "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "作为一名急救员（EMT），我最常被问到的问题是：“你们的服务免费吗？”我也经常照护母语不是英语的病人，而无法被理解让他们非常焦虑。",
  "Ask a community health center": "向社区卫生中心咨询",
  "Ask a hospital to lower or forgive a bill": "请医院减免账单",
  "Ask about a 90-day supply": "询问 90 天用量",
@@ -407,7 +408,7 @@
  "Insure Kids Now": "Insure Kids Now",
  "Is it severe?": "情况严重吗？",
  "It lists every charge. You have the right to ask for it.": "它会列出每一项费用。您有权索取。",
- "It started at a free clinic.": "一切始于一家免费诊所。",
+ "It started on the ambulance.": "一切始于救护车上。",
  "It’s for my child": "这是给我孩子的",
  "Items saved in this browser right now:": "此浏览器中当前保存的内容：",
  "Join a Part D drug plan or an Advantage plan with drug coverage when you first get Medicare to avoid a late penalty.": "首次获得 Medicare 时就加入 D 部分药物计划或含药物保险的 Advantage 计划，以免产生延迟登记罚款。",
@@ -437,7 +438,6 @@
  "Keystone provides general information and plain-language explanations. It does not diagnose, treat, or give medical advice, and using it does not create a doctor–patient relationship. Always follow the instructions of your own healthcare professionals.": "Keystone 提供一般信息和通俗易懂的解释。它不诊断、不治疗、不提供医疗建议，使用它也不会建立医患关系。请始终遵循您自己的医疗专业人员的指示。",
  "Keystone saves a few preferences in your browser’s local storage so the app works the way you set it up: your languages, your answers to the three welcome questions, your accessibility settings, whether you finished the tour, and when you agreed to the translation notice.": "Keystone 会在浏览器的本地存储中保存一些偏好设置，让应用按您的设置运行：您的语言、对三个欢迎问题的回答、无障碍设置、是否完成了导览，以及您同意翻译须知的时间。",
  "Keystone uses encrypted connections, strict browser security settings, request limits, and keeps no copies of translated text. No system is perfectly secure. If a breach ever affects your information, we will notify you and the authorities as the law requires, including under the FTC Health Breach Notification Rule where it applies.": "Keystone 使用加密连接、严格的浏览器安全设置和请求限制，并且不保留翻译文字的副本。没有绝对安全的系统。如果发生影响您信息的数据泄露，我们会按法律要求通知您和有关部门，包括在适用时依据 FTC 健康数据泄露通知规则。",
- "Keystone was started by a University of Michigan student to close that gap: one calm, free place that explains, translates, and points to real help.": "Keystone 由一名密歇根大学的学生创立，旨在弥补这一差距：一个平静、免费的地方，为您解释、翻译，并指引您找到真正的帮助。",
  "Keystone’s design, text, and software belong to its operator. The text you enter remains yours.": "Keystone 的设计、文字和软件归其运营方所有。您输入的文字仍归您所有。",
  "Know the dates": "了解相关日期",
  "Know your 7-month window": "了解您的 7 个月登记期",
@@ -502,6 +502,7 @@
  "Mobile navigation": "移动端导航",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "周一至周五，当地时间上午 8 点至晚上 7 点。TTY：1-800-325-0778。",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "周一至周五，美东时间上午 8 点至晚上 8 点。TTY：711。",
+ "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "很多时候，这两道障碍是同时出现的。Keystone 的存在就是为了打破这两道障碍，因为每个人都应该用自己的语言获得负担得起的优质医疗。",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "大多数决定不到一周就会做出。如果一周后仍没有消息，请打电话询问，不要重新申请。",
  "Most options give you 60 days from that date, so start right away.": "大多数选项从该日期起给您 60 天时间，所以请马上开始。",
  "My bill looks wrong": "我的账单好像有问题",
@@ -774,7 +775,6 @@
  "Veterans may qualify for health care through the U.S. Department of Veterans Affairs.": "退伍军人可能有资格通过美国退伍军人事务部获得医疗服务。",
  "View savings resources": "查看省钱资源",
  "Volunteer-run clinics that give care at little or no cost, often for people without insurance.": "由志愿者运营的诊所，以很低的费用或免费提供医疗服务，通常面向没有保险的人。",
- "Volunteers at a student-run free clinic saw the same thing again and again: patients leaving with instructions they could not read, bills they did not understand, and no clear next step. Many spoke a language other than English.": "一家由学生运营的免费诊所的志愿者一次又一次看到同样的情况：病人离开时拿着看不懂的说明、不理解的账单，也不知道下一步该做什么。许多人说的不是英语。",
  "Wait for your decision": "等待审核结果",
  "Watch for your decision letter": "留意结果通知信",
  "Watch for your letter": "留意您的来信",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "双肩正在双手上方",
  "Your Social Security benefit letter or pension statements": "社会安全福利信或养老金明细",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "州政府可能会要求证明，例如工资单。请在信中注明的日期前寄出，以免申请被关闭。",
- "__version": "ea4383a6b4"
+ "__version": "fb92ea125d"
 }

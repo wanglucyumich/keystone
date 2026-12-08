@@ -75,6 +75,7 @@
  "Applying is free. Never pay anyone to apply for you.": "La demande est gratuite. Ne payez jamais quelqu’un pour faire la demande à votre place.",
  "Approval is not guaranteed, and for-profit hospitals may have different rules.": "L’approbation n’est pas garantie, et les hôpitaux à but lucratif peuvent avoir d’autres règles.",
  "Arms straight, elbows locked": "Bras tendus, coudes bloqués",
+ "As an EMT, the question I was asked most often was “Is your service free?” I also often cared for patients whose first language was not English, and not being understood caused them a lot of anxiety.": "En tant que secouriste (EMT), la question qu'on me posait le plus souvent était « Votre service est-il gratuit ? ». Je soignais aussi souvent des patients dont l'anglais n'était pas la langue maternelle, et ne pas être compris leur causait beaucoup d'anxiété.",
  "Ask a community health center": "Renseignez-vous dans un centre de santé communautaire",
  "Ask a hospital to lower or forgive a bill": "Demandez à un hôpital de réduire ou d’annuler une facture",
  "Ask about a 90-day supply": "Demandez une provision de 90 jours",
@@ -407,7 +408,7 @@
  "Insure Kids Now": "Insure Kids Now",
  "Is it severe?": "Est-ce grave ?",
  "It lists every charge. You have the right to ask for it.": "Elle détaille chaque frais. Vous avez le droit de la demander.",
- "It started at a free clinic.": "Tout a commencé dans une clinique gratuite.",
+ "It started on the ambulance.": "Tout a commencé dans l'ambulance.",
  "It’s for my child": "C’est pour mon enfant",
  "Items saved in this browser right now:": "Éléments actuellement enregistrés dans ce navigateur :",
  "Join a Part D drug plan or an Advantage plan with drug coverage when you first get Medicare to avoid a late penalty.": "Adhérez à un plan de médicaments de la partie D ou à un plan Advantage avec couverture des médicaments dès que vous obtenez Medicare, pour éviter une pénalité de retard.",
@@ -437,7 +438,6 @@
  "Keystone provides general information and plain-language explanations. It does not diagnose, treat, or give medical advice, and using it does not create a doctor–patient relationship. Always follow the instructions of your own healthcare professionals.": "Keystone fournit des informations générales et des explications en langage simple. Il ne pose pas de diagnostic, ne soigne pas et ne donne pas d’avis médical, et son utilisation ne crée pas de relation médecin-patient. Suivez toujours les consignes de vos propres professionnels de santé.",
  "Keystone saves a few preferences in your browser’s local storage so the app works the way you set it up: your languages, your answers to the three welcome questions, your accessibility settings, whether you finished the tour, and when you agreed to the translation notice.": "Keystone enregistre quelques préférences dans le stockage local de votre navigateur pour que l’app fonctionne comme vous l’avez réglée : vos langues, vos réponses aux trois questions d’accueil, vos réglages d’accessibilité, si vous avez terminé la visite guidée, et la date à laquelle vous avez accepté l’avis de traduction.",
  "Keystone uses encrypted connections, strict browser security settings, request limits, and keeps no copies of translated text. No system is perfectly secure. If a breach ever affects your information, we will notify you and the authorities as the law requires, including under the FTC Health Breach Notification Rule where it applies.": "Keystone utilise des connexions chiffrées, des réglages de sécurité stricts du navigateur et des limites de requêtes, et ne garde aucune copie du texte traduit. Aucun système n’est parfaitement sûr. Si une violation de données touche un jour vos informations, nous vous en informerons, ainsi que les autorités, comme la loi l’exige, y compris en vertu de la règle de la FTC sur la notification des violations de données de santé lorsqu’elle s’applique.",
- "Keystone was started by a University of Michigan student to close that gap: one calm, free place that explains, translates, and points to real help.": "Keystone a été créé par un étudiant de l'Université du Michigan pour combler ce manque : un lieu calme et gratuit qui explique, traduit et oriente vers une aide réelle.",
  "Keystone’s design, text, and software belong to its operator. The text you enter remains yours.": "La conception, les textes et le logiciel de Keystone appartiennent à son exploitant. Le texte que vous saisissez reste le vôtre.",
  "Know the dates": "Connaissez les dates",
  "Know your 7-month window": "Connaissez votre période de 7 mois",
@@ -502,6 +502,7 @@
  "Mobile navigation": "Navigation mobile",
  "Monday to Friday, 8 a.m. to 7 p.m. local time. TTY: 1-800-325-0778.": "Du lundi au vendredi, de 8 h à 19 h, heure locale. ATS : 1-800-325-0778.",
  "Monday to Friday, 8 a.m. to 8 p.m. Eastern. TTY: 711.": "Du lundi au vendredi, de 8 h à 20 h, heure de l’Est. ATS : 711.",
+ "More often than not, those two barriers came together. Keystone is here to take both down, because everyone deserves affordable, quality care in their own language.": "Le plus souvent, ces deux obstacles allaient de pair. Keystone est là pour faire tomber les deux, parce que chacun mérite des soins de qualité et abordables dans sa propre langue.",
  "Most decisions take less than a week. If you have not heard back after a week, call instead of applying again.": "La plupart des décisions prennent moins d’une semaine. Sans nouvelles après une semaine, appelez plutôt que de refaire une demande.",
  "Most options give you 60 days from that date, so start right away.": "La plupart des options vous laissent 60 jours à partir de cette date, alors commencez tout de suite.",
  "My bill looks wrong": "Ma facture semble erronée",
@@ -774,7 +775,6 @@
  "Veterans may qualify for health care through the U.S. Department of Veterans Affairs.": "Les anciens combattants peuvent avoir droit à des soins de santé par le Département des Anciens Combattants des États-Unis.",
  "View savings resources": "Voir les ressources d’économies",
  "Volunteer-run clinics that give care at little or no cost, often for people without insurance.": "Cliniques tenues par des bénévoles qui soignent à faible coût ou gratuitement, souvent pour des personnes sans assurance.",
- "Volunteers at a student-run free clinic saw the same thing again and again: patients leaving with instructions they could not read, bills they did not understand, and no clear next step. Many spoke a language other than English.": "Les bénévoles d'une clinique gratuite gérée par des étudiants voyaient sans cesse la même chose : des patients repartant avec des instructions qu'ils ne pouvaient pas lire, des factures qu'ils ne comprenaient pas et aucune étape suivante claire. Beaucoup parlaient une autre langue que l'anglais.",
  "Wait for your decision": "Attendez la décision",
  "Watch for your decision letter": "Surveillez la lettre de décision",
  "Watch for your letter": "Surveillez votre courrier",
@@ -866,5 +866,5 @@
  "Your shoulders right above your hands": "Vos épaules juste au-dessus de vos mains",
  "Your Social Security benefit letter or pension statements": "Votre lettre de prestations de la Sécurité sociale ou vos relevés de pension",
  "Your state may ask for proof, like pay stubs. Send it before the date on the letter so your application is not closed.": "Votre État peut demander des preuves, comme des fiches de paie. Envoyez-les avant la date indiquée sur la lettre pour que votre demande ne soit pas clôturée.",
- "__version": "ea4383a6b4"
+ "__version": "fb92ea125d"
 }
