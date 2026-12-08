@@ -14,7 +14,8 @@
     "generate:importmap": "NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "NODE_OPTIONS=--no-deprecation payload generate:types",
     "payload": "NODE_OPTIONS=--no-deprecation payload",
-    "build:static": "node scripts/build-static.mjs"
+    "build:static": "node scripts/build-static.mjs",
+    "i18n:check": "node scripts/check-translations.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",
