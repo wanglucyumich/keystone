@@ -97,6 +97,27 @@ export function sentencesFrom(text: string): string[] {
 }
 
 /** Rewrite common medical shorthand and jargon in English into plain words. */
+// Words that stay in capitals when ALL-CAPS text is turned into normal sentences.
+const keepUpper = new Set(['I', 'AED', 'CPR', 'ER', 'ICU', 'IV', 'HIV', 'COVID', 'MRI', 'CT', 'EKG', 'ECG', 'OTC', 'ADHD', 'COPD', 'UTI'])
+
+/**
+ * Pharmacy labels are often printed in capitals. Free translation models misread them
+ * ("TWICE DAILY" came out as "of the week"), and capitals are harder to read, so a sentence
+ * that is mostly capitals is turned into normal sentence case.
+ */
+export function readableCase(sentence: string): string {
+  const letters = sentence.replace(/[^A-Za-z]/g, '')
+  if (letters.length < 4) return sentence
+  const capitals = letters.replace(/[^A-Z]/g, '').length
+  if (capitals / letters.length < 0.6) return sentence
+  return sentence
+    .toLowerCase()
+    .replace(/\b[a-z]+\b/g, (word) => (keepUpper.has(word.toUpperCase()) ? word.toUpperCase() : word))
+    .replace(/(\d)\s?([fc])\b/g, (_, digit: string, unit: string) => `${digit} ${unit.toUpperCase()}`)
+    .replace(/\bml\b/g, 'mL')
+    .replace(/(^\s*|[.!?]\s+)([a-z])/g, (_, before: string, letter: string) => before + letter.toUpperCase())
+}
+
 export function simplifyEnglish(sentence: string): string {
   let value = sentence
   for (const [pattern, replacement] of plainLanguageReplacements) {

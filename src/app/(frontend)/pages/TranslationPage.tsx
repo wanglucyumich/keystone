@@ -11,7 +11,7 @@ import {
 import { findIdentifiers, removeIdentifiers, type IdentifierMatch } from '@/lib/phi-detect'
 import { readStored, writeStored } from '@/lib/storage'
 import type { TranslateResponse } from '@/lib/translate-types'
-import { numbersMatch, sentencesFrom, simplifyEnglish } from '@/lib/medical-translation'
+import { numbersMatch, readableCase, sentencesFrom, simplifyEnglish } from '@/lib/medical-translation'
 import { readPhoto } from '@/lib/photo-text'
 import {
   builtInSupports,
@@ -190,7 +190,7 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
   // Translates on this device: no server, no API key, and the text never leaves the browser.
   const translateHere = async (body: string) => {
     const original = sentencesFrom(body)
-    const plainEnglish = original.map(simplifyEnglish)
+    const plainEnglish = original.map((sentence) => readableCase(simplifyEnglish(sentence)))
     const base = { original, detectedLanguage: 'en', plainEnglish, targetLanguage: target }
     if (target === 'en') {
       showResult({ ...base, translated: plainEnglish, numbersVerified: true, engine: 'browser' })

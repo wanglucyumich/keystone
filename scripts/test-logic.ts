@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { curatedKeys, type CuratedLocale } from '../src/app/(frontend)/i18n/curated-keys.ts'
-import { numbersMatch, sentencesFrom, simplifyEnglish } from '../src/lib/medical-translation.ts'
+import { numbersMatch, readableCase, sentencesFrom, simplifyEnglish } from '../src/lib/medical-translation.ts'
 import { findIdentifiers, removeIdentifiers } from '../src/lib/phi-detect.ts'
 
 const codes = ['es', 'zh', 'vi', 'ar', 'fr', 'ko', 'tl', 'ru', 'ht', 'pt', 'hi', 'ur', 'bn', 'ja']
@@ -91,6 +91,21 @@ check('removes found details', () => {
 })
 check('does not flag doses or clinicians', () => {
   assert.deepEqual(findIdentifiers('Take 500 mg twice a day for 10 days. Dr. Smith will follow up.'), [])
+})
+
+check('pharmacy labels in capitals become normal sentences', () => {
+  assert.equal(
+    readableCase('TAKE 1 TABLET BY MOUTH TWICE DAILY WITH FOOD FOR 10 DAYS.'),
+    'Take 1 tablet by mouth twice daily with food for 10 days.',
+  )
+  assert.equal(readableCase('CALL YOUR DOCTOR IF FEVER IS OVER 101F. USE AN AED.'), 'Call your doctor if fever is over 101 F. Use an AED.')
+  assert.equal(readableCase('Take 5 ML twice a day'), 'Take 5 ML twice a day')
+  assert.equal(readableCase('SHAKE WELL. 5 ML'), 'Shake well. 5 mL')
+  assert.equal(readableCase('Do not drive.'), 'Do not drive.')
+})
+
+check('sentences split without look-behind', () => {
+  assert.deepEqual(sentencesFrom('Take 1 pill. Do not drive! Call 911?\nRest.'), ['Take 1 pill.', 'Do not drive!', 'Call 911?', 'Rest.'])
 })
 
 if (failures) {
