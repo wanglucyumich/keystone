@@ -12,6 +12,7 @@ import { findIdentifiers, removeIdentifiers, type IdentifierMatch } from '@/lib/
 import { readStored, writeStored } from '@/lib/storage'
 import type { TranslateResponse } from '@/lib/translate-types'
 import { numbersMatch, sentencesFrom, simplifyEnglish } from '@/lib/medical-translation'
+import { readPhoto } from '@/lib/photo-text'
 import {
   builtInSupports,
   googleTranslateUrl,
@@ -156,6 +157,9 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
   const [loading, setLoading] = useState(false)
   const [download, setDownload] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
+  const [photo, setPhoto] = useState<'idle' | 'reading' | 'done' | 'failed'>('idle')
+  const [photoProgress, setPhotoProgress] = useState(0)
+  const [shared, setShared] = useState(false)
   const [consentOpen, setConsentOpen] = useState(false)
   const [identifiers, setIdentifiers] = useState<IdentifierMatch[]>([])
   const [identifiersReviewed, setIdentifiersReviewed] = useState(false)
@@ -221,6 +225,7 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
     setError(null)
     setResult(null)
     setCopied(false)
+    setShared(false)
     try {
       // Keystone can optionally use a hosted translation server (NEXT_PUBLIC_TRANSLATE_API_URL).
       // Without one, everything happens on this device for free.
@@ -249,6 +254,59 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
       setLoading(false)
       setDownload(null)
     }
+  }
+
+  const fromPhoto = async (file: File | undefined) => {
+    if (!file) return
+    setPhoto('reading')
+    setPhotoProgress(0)
+    setResult(null)
+    setError(null)
+    try {
+      const found = (await readPhoto(file, setPhotoProgress)).slice(0, MAX_CHARACTERS)
+      if (!found.trim()) throw new Error('empty')
+      setText(found)
+      setIdentifiers([])
+      setIdentifiersReviewed(false)
+      setPhoto('done')
+      requestAnimationFrame(() => textareaRef.current?.focus())
+    } catch {
+      setPhoto('failed')
+    }
+  }
+
+  const resultText = () => {
+    if (!result) return ''
+    const list = (lines: string[]) => lines.map((line, index) => `${index + 1}. ${line}`).join('\n')
+    const parts = [`${t('Plain English')}:\n${list(result.plainEnglish)}`]
+    if (result.targetLanguage !== 'en' && result.translated.length)
+      parts.push(`${targetLanguage.native}:\n${list(result.translated)}`)
+    parts.push(t('Please confirm the medicine, dose, and timing with your pharmacist.'))
+    return parts.join('\n\n')
+  }
+
+  const share = async () => {
+    const body = resultText()
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: t('My medical instructions'), text: body })
+        return
+      }
+      await navigator.clipboard.writeText(body)
+      setShared(true)
+    } catch {
+      // The person closed the share sheet; nothing to do.
+    }
+  }
+
+  const print = () => {
+    document.body.dataset.print = 'results'
+    const done = () => {
+      delete document.body.dataset.print
+      window.removeEventListener('afterprint', done)
+    }
+    window.addEventListener('afterprint', done)
+    window.print()
   }
 
   const submit = (options: { skipIdentifierCheck?: boolean; textOverride?: string } = {}) => {
@@ -341,6 +399,35 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
           <small className="character-count" id="character-count">
             {text.length.toLocaleString()} / {MAX_CHARACTERS.toLocaleString()}
           </small>
+          <div className="photo-row">
+            <label className={`secondary-action photo-button ${photo === 'reading' ? 'busy' : ''}`}>
+              <Icon name="camera" size={18} />
+              <span>{photo === 'reading' ? t('Reading your photo…') : t('Use a photo of the label or paper')}</span>
+              <input
+                accept="image/*"
+                disabled={photo === 'reading'}
+                onChange={(event) => {
+                  void fromPhoto(event.target.files?.[0])
+                  event.target.value = ''
+                }}
+                type="file"
+              />
+            </label>
+            {photo === 'reading' && (
+              <span className="translation-download-bar photo-bar" aria-hidden="true">
+                <span style={{ width: `${Math.max(4, Math.round(photoProgress * 100))}%` }} />
+              </span>
+            )}
+            <p className="photo-note" role="status">
+              {photo === 'done'
+                ? t('Check that the text matches your paper and fix any mistakes before you continue.')
+                : photo === 'failed'
+                  ? t('Keystone could not read this photo. Try again in good light with the paper flat, or type the text.')
+                  : photo === 'reading'
+                    ? t('The photo stays on your device. The first time can take a minute.')
+                    : ''}
+            </p>
+          </div>
         </div>
         <div className="local-processing-note" id="identifier-tip">
           <Icon name="insurance" size={22} />
@@ -563,6 +650,19 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
                         : t('Translated automatically. It may contain mistakes.')}
                   </small>
                 </article>
+              )}
+            </div>
+            <div className="result-actions">
+              <button className="secondary-action" onClick={print} type="button">
+                <Icon name="printer" size={18} /> {t('Print in large type')}
+              </button>
+              <button className="secondary-action" onClick={() => void share()} type="button">
+                <Icon name="share" size={18} /> {t('Send to family or a caregiver')}
+              </button>
+              {shared && (
+                <small role="status">
+                  <Icon name="check" size={15} /> {t('Copied. Paste it into a text or email.')}
+                </small>
               )}
             </div>
             <div className="verification-note">

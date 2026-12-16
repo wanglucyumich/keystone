@@ -39,10 +39,14 @@ const pageForNeed = (need: number): Page =>
         : 'financial'
 
 export function Onboarding({
+  largeText,
+  onLargeText,
   onLanguage,
   onComplete,
   openLegal,
 }: {
+  largeText: boolean
+  onLargeText: (value: boolean) => void
   onLanguage: (language: LanguageCode) => void
   onComplete: (priority: Page, answers: OnboardingAnswers) => void
   openLegal: (page: Page) => void
@@ -126,6 +130,29 @@ export function Onboarding({
                   {language === item.code && <Icon name="check" size={17} />}
                 </button>
               ))}
+            </div>
+            <div className="text-size-choice" role="radiogroup" aria-labelledby="text-size-label">
+              <span id="text-size-label">{t('Text size')}</span>
+              <button
+                aria-checked={!largeText}
+                className={!largeText ? 'selected' : ''}
+                onClick={() => onLargeText(false)}
+                role="radio"
+                type="button"
+              >
+                <span aria-hidden="true" className="text-size-sample">A</span>
+                {t('Standard')}
+              </button>
+              <button
+                aria-checked={largeText}
+                className={largeText ? 'selected' : ''}
+                onClick={() => onLargeText(true)}
+                role="radio"
+                type="button"
+              >
+                <span aria-hidden="true" className="text-size-sample large">A</span>
+                {t('Larger')}
+              </button>
             </div>
             <div className="onboarding-controls">
               <button className="plain-back" onClick={() => setStep(0)} type="button">

@@ -125,6 +125,22 @@ export function HomePage({ go, priority }: { go: (page: Page) => void; priority:
           </div>
           <div className="recent-item">
             <span>
+              <Icon name="id-card" />
+            </span>
+            <div>
+              <strong>{t('My medical info for emergencies')}</strong>
+              <small>
+                {t('Keep your medicines, allergies and an emergency contact on this phone, ready to show a paramedic.')}
+              </small>
+            </div>
+            <div className="recent-item-actions">
+              <button onClick={() => go('medical-info')} type="button">
+                {t('Open')}
+              </button>
+            </div>
+          </div>
+          <div className="recent-item">
+            <span>
               <Icon name="globe" />
             </span>
             <div>

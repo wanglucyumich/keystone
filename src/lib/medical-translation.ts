@@ -87,9 +87,11 @@ const plainLanguageReplacements: Array<[RegExp, string]> = [
 
 /** Split pasted text into sentences or lines, dropping empty ones. */
 export function sentencesFrom(text: string): string[] {
+  // Mark each sentence break, then split. (No look-behind: older iPhones cannot read it.)
   return text
     .replace(/\r/g, '')
-    .split(/\n+|(?<=[.!?])\s+(?=[A-Z0-9"“(])/)
+    .replace(/([.!?])\s+(?=[A-Z0-9"“(])/g, '$1\n')
+    .split(/\n+/)
     .map((sentence) => sentence.trim())
     .filter(Boolean)
 }

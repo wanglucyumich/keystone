@@ -5,6 +5,9 @@ import { useI18n } from '../i18n/I18nProvider'
 import { msg } from '../i18n/msg'
 import { CprArt, type ArtKind } from './CprArt'
 import { Icon, type IconName } from './Icon'
+import { speak, stopSpeaking, useLanguageTag, useVoiceAvailable } from './ReadAloud'
+import { hasMedicalInfo, readMedicalInfo, type MedicalInfo } from '@/lib/medical-info'
+import { MedicalCardScreen } from './MedicalCard'
 import { useDialog } from './useDialog'
 
 // CPR and choking steps follow the 2025 American Heart Association / American Academy of
@@ -547,8 +550,27 @@ export function EmergencyModal({
 
 function NumbersPanel({ openCpr }: { openCpr: () => void }) {
   const { t } = useI18n()
+  const [info, setInfo] = useState<MedicalInfo | null>(null)
+  const [showInfo, setShowInfo] = useState(false)
+  useEffect(() => {
+    const saved = readMedicalInfo()
+    if (hasMedicalInfo(saved)) setInfo(saved)
+  }, [])
   return (
     <div className="em-numbers">
+      {info && (
+        <button className="em-cpr-shortcut em-medical-shortcut" onClick={() => setShowInfo(true)} type="button">
+          <span aria-hidden="true">
+            <Icon name="id-card" size={20} />
+          </span>
+          <span>
+            <strong>{t('Show my medical info')}</strong>
+            <small>{t('Your medicines, allergies and emergency contact, in large print for a paramedic.')}</small>
+          </span>
+          <Icon name="arrow" size={18} />
+        </button>
+      )}
+      {info && showInfo && <MedicalCardScreen info={info} onClose={() => setShowInfo(false)} />}
       <p className="em-tip">
         <Icon name="globe" size={16} />
         <span>{t('Say the name of your language in English, such as “Spanish.” 911 can connect an interpreter.')}</span>
@@ -628,10 +650,19 @@ function StepPager({
   onMove: (index: number) => void
   artAge: Age
 }) {
-  const { t } = useI18n()
+  const { t, language } = useI18n()
   const [metronome, setMetronome] = useState(false)
   useMetronome(metronome)
   const step = steps[index]
+  // Optional: read each step aloud as the person moves through them, so their hands stay free.
+  const tag = useLanguageTag(language)
+  const canSpeak = useVoiceAvailable(tag)
+  const [readSteps, setReadSteps] = useState(false)
+  const spoken = `${t(step.title)}. ${(step.legend ?? []).map((item) => t(item)).join('. ')} ${t(step.detail)}`
+  useEffect(() => {
+    if (readSteps) speak(spoken, tag)
+  }, [readSteps, spoken, tag])
+  useEffect(() => () => stopSpeaking(), [])
   const move = (next: number) => {
     setMetronome(false)
     onMove(next)
@@ -646,9 +677,25 @@ function StepPager({
       </div>
 
       <div className="em-step" aria-live="polite">
-        <span className="em-step-count">
-          {t('Step')} {index + 1} / {steps.length}
-        </span>
+        <div className="em-step-top">
+          <span className="em-step-count">
+            {t('Step')} {index + 1} / {steps.length}
+          </span>
+          {canSpeak && (
+            <button
+              aria-pressed={readSteps}
+              className={`read-aloud small ${readSteps ? 'speaking' : ''}`}
+              onClick={() => {
+                if (readSteps) stopSpeaking()
+                setReadSteps(!readSteps)
+              }}
+              type="button"
+            >
+              <Icon name={readSteps ? 'close' : 'headphones'} size={15} />
+              <span>{readSteps ? t('Stop reading') : t('Read steps aloud')}</span>
+            </button>
+          )}
+        </div>
         <h3>{t(step.title)}</h3>
         {step.art && (
           <figure className="em-figure">

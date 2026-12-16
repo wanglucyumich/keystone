@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 export type IconName =
   | 'arrow'
   | 'bill'
+  | 'calendar'
+  | 'camera'
   | 'care'
   | 'check'
   | 'chevron'
@@ -14,14 +16,18 @@ export type IconName =
   | 'heart'
   | 'home'
   | 'insurance'
+  | 'id-card'
   | 'lock'
   | 'person'
   | 'pill'
   | 'phone'
   | 'play'
+  | 'printer'
   | 'scale'
   | 'settings'
+  | 'share'
   | 'sparkle'
+  | 'text-size'
   | 'translate'
   | 'trash'
   | 'warning'
@@ -37,6 +43,18 @@ const paths: Record<IconName, ReactNode> = {
     <>
       <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
       <path d="M9 8h6M9 12h6M9 16h3" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+      <path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2" />
+    </>
+  ),
+  camera: (
+    <>
+      <path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z" />
+      <circle cx="12" cy="13" r="3.5" />
     </>
   ),
   care: (
@@ -87,6 +105,12 @@ const paths: Record<IconName, ReactNode> = {
       <path d="m9 12 2 2 4-5" />
     </>
   ),
+  'id-card': (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M7 10h2M8 9v2M13 9h5M13 12h5M7 15h11" />
+    </>
+  ),
   lock: (
     <>
       <rect x="5" y="10" width="14" height="11" rx="2" />
@@ -115,16 +139,35 @@ const paths: Record<IconName, ReactNode> = {
       <path d="m5 7-3 6a3 3 0 0 0 6 0L5 7ZM19 7l-3 6a3 3 0 0 0 6 0l-3-6Z" />
     </>
   ),
+  printer: (
+    <>
+      <path d="M7 9V3h10v6" />
+      <path d="M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" />
+      <path d="M7 14h10v7H7z" />
+    </>
+  ),
   settings: (
     <>
       <circle cx="12" cy="12" r="3" />
       <path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.5 1a7 7 0 0 0-1.8-1L14.2 3h-4.4l-.4 3a7 7 0 0 0-1.8 1L5.1 6 3 9.4 5.1 11a7 7 0 0 0 0 2L3 14.6 5.1 18l2.5-1a7 7 0 0 0 1.8 1l.4 3h4.4l.4-3a7 7 0 0 0 1.8-1l2.5 1 2.1-3.4-2.1-1.6a7 7 0 0 0 .1-1Z" />
     </>
   ),
+  share: (
+    <>
+      <path d="M12 3v12M8 7l4-4 4 4" />
+      <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+    </>
+  ),
   sparkle: (
     <>
       <path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z" />
       <path d="M19 16c.2 1.7.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5Z" />
+    </>
+  ),
+  'text-size': (
+    <>
+      <path d="m3 19 5-13 5 13M4.8 14.5h6.4" />
+      <path d="m14 19 3.5-9 3.5 9M15.2 16h4.6" />
     </>
   ),
   translate: (

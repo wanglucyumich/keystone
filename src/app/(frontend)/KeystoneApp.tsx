@@ -10,6 +10,7 @@ import { I18nProvider, useI18n } from './i18n/I18nProvider'
 import { msg } from './i18n/msg'
 import { AboutPage } from './pages/AboutPage'
 import { HomePage } from './pages/HomePage'
+import { MedicalInfoPage } from './pages/MedicalInfoPage'
 import {
   AccessibilityPage,
   HealthDataPolicyPage,
@@ -147,6 +148,8 @@ export default function App() {
     <I18nProvider language={language}>
       {!onboarded && !legalPages.includes(page) ? (
         <Onboarding
+          largeText={preferences.largeText}
+          onLargeText={(value) => setPreference('largeText', value)}
           onLanguage={changeLanguage}
           openLegal={go}
           onComplete={(nextPriority: Page, answers: OnboardingAnswers) => {
@@ -256,9 +259,23 @@ function Shell({
     go(tourStops[step].page)
   }
 
-  const languageSelect = (compact: boolean) => (
+  const textSizeButton = (
+    <button
+      aria-label={t('Larger text')}
+      aria-pressed={preferences.largeText}
+      className={`text-size-button ${preferences.largeText ? 'on' : ''}`}
+      onClick={() => setPreference('largeText', !preferences.largeText)}
+      title={t('Larger text')}
+      type="button"
+    >
+      <Icon name="text-size" size={20} />
+    </button>
+  )
+
+  const languageSelect = (compact: boolean, className?: string) => (
     <select
       aria-label={t('Interface language')}
+      className={className}
       value={language}
       onChange={(event) => onLanguage(event.target.value as LanguageCode)}
     >
@@ -325,9 +342,12 @@ function Shell({
             <Icon name="phone" size={16} />
             <span>{t('Emergency help')}</span>
           </button>
+          {textSizeButton}
           <label className="sidebar-language">
             <Icon name="globe" size={17} />
-            {languageSelect(false)}
+            {/* The short version (ES, FR…) shows when the top bar is short of room. */}
+            {languageSelect(false, 'language-full')}
+            {languageSelect(true, 'language-short')}
           </label>
         </div>
       </aside>
@@ -344,6 +364,7 @@ function Shell({
             <Icon name="phone" size={17} />
             <span>911</span>
           </button>
+          {textSizeButton}
           <label>
             <Icon name="globe" size={17} />
             {languageSelect(true)}
@@ -493,6 +514,8 @@ function PageContent({
       return <LanguageHelpPage />
     case 'about':
       return <AboutPage go={go} />
+    case 'medical-info':
+      return <MedicalInfoPage />
     default: {
       const guideId = guideIdFromPage(page)
       if (guideId) return <GuidePage id={guideId} go={go} />

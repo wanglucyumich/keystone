@@ -15,6 +15,7 @@ export const storedKeys = {
   'high-contrast': 'Higher contrast setting',
   'translation-consent': 'When you agreed to send text for translation',
   'terms-accepted': 'When you accepted the Terms of Use',
+  'medical-info': 'Your medical info card, if you made one',
 } as const
 
 export type StoredKey = keyof typeof storedKeys

@@ -1,7 +1,11 @@
 'use client'
 
+import { useRef, useState } from 'react'
+import { downloadCalendar, yearlyCalendar } from '@/lib/calendar'
 import { Icon } from '../components/Icon'
 import { ExternalLink, PageHeader } from '../components/PageHeader'
+import { PhoneText } from '../components/PhoneText'
+import { ReadAloud } from '../components/ReadAloud'
 import { useI18n } from '../i18n/I18nProvider'
 import { msg } from '../i18n/msg'
 import type { GuideId } from './guide-ids'
@@ -145,8 +149,46 @@ export function CostShortcuts({ go }: { go: Go }) {
   return <Shortcuts items={costShortcuts} go={go} />
 }
 
+/** Adds Medicare's yearly Open Enrollment dates to the person's own calendar app. */
+function MedicareReminder() {
+  const { t } = useI18n()
+  const [added, setAdded] = useState(false)
+  const description = t(
+    'Compare Medicare plans for next year and switch if a different plan suits you better. Medicare.gov or 1-800-633-4227.',
+  )
+  return (
+    <div className="guide-aside-card guide-reminder">
+      <h2>{t('Never miss Open Enrollment')}</h2>
+      <p>{t('Each year from October 15 to December 7 you can switch plans for the next year.')}</p>
+      <button
+        className="secondary-action"
+        onClick={() => {
+          downloadCalendar(
+            yearlyCalendar(
+              [
+                { month: 10, day: 15, title: t('Medicare Open Enrollment starts today'), description },
+                { month: 12, day: 7, title: t('Last day of Medicare Open Enrollment'), description },
+              ],
+              'medicare-open-enrollment',
+            ),
+            'medicare-open-enrollment.ics',
+          )
+          setAdded(true)
+        }}
+        type="button"
+      >
+        <Icon name="calendar" size={18} /> {t('Add the dates to my calendar')}
+      </button>
+      {added && (
+        <small role="status">{t('Open the file to add it. Your calendar will remind you every year.')}</small>
+      )}
+    </div>
+  )
+}
+
 export function GuidePage({ id, go }: { id: GuideId; go: Go }) {
   const { t } = useI18n()
+  const mainRef = useRef<HTMLDivElement>(null)
   const guide = getGuide(id)
   if (!guide) return null
   const category = guideCategories[guide.category]
@@ -158,9 +200,13 @@ export function GuidePage({ id, go }: { id: GuideId; go: Go }) {
         <Icon name="arrow" size={17} /> {t(category.back)}
       </button>
       <PageHeader eyebrow={t(category.label)} title={t(guide.title)} description={t(guide.summary)} />
+      <ReadAloud
+        className="guide-listen"
+        getText={() => `${t(guide.title)}. ${t(guide.summary)}\n${mainRef.current?.innerText ?? ''}`}
+      />
 
       <div className="guide-layout">
-        <div className="guide-main">
+        <div className="guide-main" ref={mainRef}>
           <section className="guide-section" aria-labelledby="guide-who">
             <h2 id="guide-who">{t('Who this is for')}</h2>
             <ul className="guide-who">
@@ -178,8 +224,12 @@ export function GuidePage({ id, go }: { id: GuideId; go: Go }) {
             <ol>
               {guide.steps.map((step) => (
                 <li key={step.title}>
-                  <strong>{t(step.title)}</strong>
-                  <span>{t(step.detail)}</span>
+                  <strong>
+                    <PhoneText text={t(step.title)} />
+                  </strong>
+                  <span>
+                    <PhoneText text={t(step.detail)} />
+                  </span>
                 </li>
               ))}
             </ol>
@@ -206,7 +256,9 @@ export function GuidePage({ id, go }: { id: GuideId; go: Go }) {
                 {guide.goodToKnow.map((item) => (
                   <li key={item}>
                     <Icon name="sparkle" size={15} />
-                    {t(item)}
+                    <span>
+                      <PhoneText text={t(item)} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -250,6 +302,8 @@ export function GuidePage({ id, go }: { id: GuideId; go: Go }) {
               </ul>
             </div>
           )}
+
+          {guide.id === 'medicare' && <MedicareReminder />}
 
           {guide.id !== 'free-enrollment-help' && guide.category === 'coverage' && (
             <button className="guide-help-link" onClick={() => go(guidePage('free-enrollment-help'))} type="button">
