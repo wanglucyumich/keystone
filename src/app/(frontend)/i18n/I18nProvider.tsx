@@ -131,22 +131,9 @@ export function I18nProvider({
           setMachineStatus('ready')
           return
         }
-        if (process.env.NEXT_PUBLIC_STATIC_SITE === 'true') {
-          setMachineStatus('unavailable')
-          return
-        }
-        return fetch(`/keystone-api/ui-strings?lang=${language}&v=${catalogVersion}`)
-          .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
-          .then((data: { strings?: Dictionary; available?: boolean }) => {
-            if (cancelled) return
-            if (data.available && data.strings) {
-              setMachine(data.strings)
-              writeCache(language, data.strings)
-              setMachineStatus('ready')
-            } else {
-              setMachineStatus('unavailable')
-            }
-          })
+        // Every language is translated in i18n/full. If a new sentence has not been translated
+        // yet, it shows in English (no paid translation service is used).
+        setMachineStatus('unavailable')
       })
       .catch(() => {
         if (!cancelled) setMachineStatus('unavailable')

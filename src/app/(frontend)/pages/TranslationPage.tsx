@@ -27,7 +27,6 @@ import { useI18n, useLanguageName } from '../i18n/I18nProvider'
 import { msg } from '../i18n/msg'
 import type { Page } from './types'
 
-const translateApiBase = (process.env.NEXT_PUBLIC_TRANSLATE_API_URL || '').replace(/\/$/, '')
 
 const CONSENT_VERSION = 'v2'
 const MAX_CHARACTERS = 3000
@@ -227,27 +226,8 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
     setCopied(false)
     setShared(false)
     try {
-      // Keystone can optionally use a hosted translation server (NEXT_PUBLIC_TRANSLATE_API_URL).
-      // Without one, everything happens on this device for free.
-      if (!translateApiBase) {
-        await translateHere(body)
-        return
-      }
-      const response = await fetch(`${translateApiBase}/keystone-api/translate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: body, targetLanguage: target, consent: true }),
-        cache: 'no-store',
-        credentials: 'omit',
-        referrerPolicy: 'no-referrer',
-      })
-      const data = (await response.json()) as TranslateResponse | { error?: ErrorCode }
-      if (!response.ok || !('translated' in data)) {
-        const code = 'error' in data && data.error && data.error in errorMessages ? data.error : 'service_error'
-        setError(code)
-        return
-      }
-      showResult({ ...data, engine: 'server' })
+      // Everything happens on this device, for free: no server and no API key.
+      await translateHere(body)
     } catch {
       setError('service_error')
     } finally {

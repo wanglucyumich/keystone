@@ -48,7 +48,11 @@ export function tidyPhotoText(raw: string) {
  */
 export async function readPhoto(file: Blob, onProgress: (fraction: number) => void): Promise<string> {
   const work = (async () => {
-    const tesseract = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ TESSERACT_URL)) as TesseractModule
+    const loaded = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ TESSERACT_URL)) as
+      | TesseractModule
+      | { default: TesseractModule }
+    // The library's browser module puts its functions under "default".
+    const tesseract = 'createWorker' in loaded ? loaded : loaded.default
     const worker = await tesseract.createWorker('eng', 1, {
       logger: (message) => {
         if (message.status === 'recognizing text') onProgress(message.progress)

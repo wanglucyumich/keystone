@@ -2,15 +2,20 @@
 
 Keystone helps people understand medical instructions in their own language, find affordable care, and get help paying for it. It has no accounts: everything it remembers stays in the visitor's browser.
 
-## Turn on translation (required)
+## No API keys, no running costs
 
-Medical translation and the automatic translation of interface text use **Google Cloud Translation**. Without a key, only the English plain-language rewrite works.
+Every feature runs free, on the visitor's own device. Nothing needs an API key or a billing account.
 
-1. Create a Google Cloud project and enable the **Cloud Translation API**. The first 500,000 characters each month are free.
-2. If you will handle patient information for a clinic or health plan, accept the **Google Cloud HIPAA Business Associate Addendum** in the Cloud console.
-3. Create an API key and **restrict it to the Cloud Translation API**.
-4. Set a **budget alert** in Google Cloud Billing.
-5. In Figma Make, add the key as a secret environment variable named `GOOGLE_TRANSLATE_API_KEY`. Never put it in a `NEXT_PUBLIC_` variable.
+| Feature | How it works |
+| --- | --- |
+| Medical translation | Chrome and Edge's built-in Translator API, or open-source OPUS-MT models run in a Web Worker with Transformers.js (`src/lib/local-translate.ts`, `public/translate-worker.js`). Otherwise the visitor can copy the plain-English text into Google Translate's free website. |
+| Photo to text | Tesseract.js OCR in the browser (`src/lib/photo-text.ts`). |
+| Read aloud | The device's own voices (Web Speech API). |
+| Feedback | A Google Form (`src/config/feedback.ts`); responses go to the owner's Google Sheet. |
+| My medical info, settings | Saved only in the browser's `localStorage`. |
+| Medicare reminder | A calendar file made in the browser (`src/lib/calendar.ts`). |
+
+The browser downloads open-source files from jsDelivr and Hugging Face the first time a feature is used. They never receive the visitor's text or photos.
 
 ## Fill in the legal details (required before launch)
 
@@ -28,9 +33,8 @@ Until the first two are set, the legal pages show a "Setup needed" notice. Have 
 ## How privacy works
 
 - Preferences, onboarding answers and consent records live in `localStorage` under `keystone-` keys. Settings → Delete my data removes them.
-- `/keystone-api/translate` translates in memory, never logs request bodies, sets `no-store`, checks the request's origin, requires consent and rate-limits by hashed IP.
-- Before sending, the browser checks for names, phone numbers, emails, dates, Social Security and record numbers and offers to remove them (`src/lib/phi-detect.ts`).
-- `/keystone-api/ui-strings` only translates the app's own fixed sentences (`i18n/catalog.generated.ts`), never user text.
+- Text, photos and medical info never leave the device.
+- Before translating, the browser checks for names, phone numbers, emails, dates, Social Security and record numbers and offers to remove them (`src/lib/phi-detect.ts`).
 - Fonts are bundled with the app. There are no analytics, ads or tracking cookies.
 - Site-wide security headers are set in `next.config.ts`.
 
@@ -38,7 +42,7 @@ Figma does not sign HIPAA Business Associate Agreements. For use by a HIPAA-cove
 
 ## Languages
 
-The interface supports 15 written languages plus an ASL access mode. Safety, consent, emergency and onboarding text is hand-written for every language in `src/app/(frontend)/i18n/locales/` and should be reviewed by native speakers. All other interface text is translated automatically by Google and cached.
+The interface supports 15 written languages plus an ASL access mode. Safety, consent, emergency and onboarding text is hand-written for every language in `src/app/(frontend)/i18n/locales/` and should be reviewed by native speakers. All other interface text is translated in `src/app/(frontend)/i18n/full/`. A sentence that has not been translated yet shows in English.
 
 After changing interface text, run:
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nProvider'
 import { msg } from '../i18n/msg'
 import { CprArt, type ArtKind } from './CprArt'
@@ -659,8 +659,14 @@ function StepPager({
   const canSpeak = useVoiceAvailable(tag)
   const [readSteps, setReadSteps] = useState(false)
   const spoken = `${t(step.title)}. ${(step.legend ?? []).map((item) => t(item)).join('. ')} ${t(step.detail)}`
+  // iPhones only allow speech that starts from a tap, so the first step is read in the tap
+  // itself; later steps are read as the person moves through them.
+  const lastSpoken = useRef('')
   useEffect(() => {
-    if (readSteps) speak(spoken, tag)
+    if (readSteps && lastSpoken.current !== spoken) {
+      lastSpoken.current = spoken
+      speak(spoken, tag)
+    }
   }, [readSteps, spoken, tag])
   useEffect(() => () => stopSpeaking(), [])
   const move = (next: number) => {
@@ -686,7 +692,13 @@ function StepPager({
               aria-pressed={readSteps}
               className={`read-aloud small ${readSteps ? 'speaking' : ''}`}
               onClick={() => {
-                if (readSteps) stopSpeaking()
+                if (readSteps) {
+                  stopSpeaking()
+                  lastSpoken.current = ''
+                } else {
+                  lastSpoken.current = spoken
+                  speak(spoken, tag)
+                }
                 setReadSteps(!readSteps)
               }}
               type="button"
