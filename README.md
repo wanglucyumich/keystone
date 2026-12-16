@@ -8,7 +8,7 @@ Every feature runs free, on the visitor's own device. Nothing needs an API key o
 
 | Feature | How it works |
 | --- | --- |
-| Medical translation | Chrome and Edge's built-in Translator API, or open-source OPUS-MT models run in a Web Worker with Transformers.js (`src/lib/local-translate.ts`, `public/translate-worker.js`). Otherwise the visitor can copy the plain-English text into Google Translate's free website. |
+| Medical translation | Chrome and Edge's built-in Translator API, or (Spanish, French, Portuguese) open-source OPUS-MT models run in a Web Worker with Transformers.js (`src/lib/local-translate.ts`, `public/translate-worker.js`). Otherwise the visitor can copy the plain-English text into Google Translate's free website. |
 | Photo to text | Tesseract.js OCR in the browser (`src/lib/photo-text.ts`). |
 | Read aloud | The device's own voices (Web Speech API). |
 | Feedback | A Google Form (`src/config/feedback.ts`); responses go to the owner's Google Sheet. |

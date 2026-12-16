@@ -27,15 +27,16 @@ const builtInCodes: Partial<Record<WrittenLanguageCode, string>> = {
   ja: 'ja',
 }
 
-/** Open-source models that run in any modern browser, including on phones. */
+/**
+ * Open-source models that run in any modern browser, including on phones.
+ * Only languages whose model was accurate on dosing instructions in testing (December 2026).
+ * The free models for Chinese, Vietnamese, Arabic, Russian and Hindi changed doses or meaning
+ * ("twice daily" became "once", "tablet" became "board"), so those use the browser's own
+ * translator where it exists, and otherwise the plain-English text plus Google Translate.
+ */
 const models: Partial<Record<WrittenLanguageCode, { id: string; prefix?: string }>> = {
   es: { id: 'Xenova/opus-mt-en-es' },
-  zh: { id: 'Xenova/opus-mt-en-zh' },
-  vi: { id: 'Xenova/opus-mt-en-vi' },
-  ar: { id: 'Xenova/opus-mt-en-ar' },
   fr: { id: 'Xenova/opus-mt-en-fr' },
-  ru: { id: 'Xenova/opus-mt-en-ru' },
-  hi: { id: 'Xenova/opus-mt-en-hi' },
   // One model covers several Romance languages; the token picks Brazilian Portuguese.
   pt: { id: 'Xenova/opus-mt-en-ROMANCE', prefix: '>>pt_BR<< ' },
 }
