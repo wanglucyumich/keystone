@@ -190,14 +190,20 @@ function translateWithModel(lines: string[], target: WrittenLanguageCode, onProg
     }
     const listen = (event: MessageEvent) => {
       const data = event.data as
-        | { id: number; type: 'progress'; fraction: number }
-        | { id: number; type: 'ready' }
+        | { id?: number; type: 'progress'; model: string; fraction: number }
+        | { id: number; type: 'ready' | 'working' }
         | { id: number; type: 'done'; lines: string[] }
         | { id: number; type: 'error'; message: string }
+      // Download progress is shared by everything waiting for that model.
+      if (data.type === 'progress') {
+        if (data.model !== model.id) return
+        touch()
+        onProgress(data.fraction)
+        return
+      }
       if (data.id !== id) return
       touch()
-      if (data.type === 'progress') onProgress(data.fraction)
-      else if (data.type === 'ready') onProgress(1)
+      if (data.type === 'ready') onProgress(1)
       else if (data.type === 'done') {
         cleanup()
         resolve(data.lines)
@@ -217,6 +223,32 @@ function translateWithModel(lines: string[], target: WrittenLanguageCode, onProg
     w.addEventListener('error', fail)
     w.postMessage({ id, model: model.id, prefix: model.prefix ?? '', lines })
   })
+}
+
+/** True when the person has asked their browser to save data, or the connection is very slow. */
+function savingData() {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } })
+    .connection
+  return Boolean(connection?.saveData) || /(^|-)2g$/.test(connection?.effectiveType ?? '')
+}
+
+const warmed = new Set<string>()
+
+/**
+ * Starts downloading a language's translation files in the background, so they are ready
+ * by the time the person presses the button. Skipped when the browser has its own
+ * translator for the language, or when the person is saving data.
+ */
+export async function prepareLanguage(target: WrittenLanguageCode) {
+  const model = models[target]
+  if (!model || warmed.has(model.id) || savingData()) return
+  if ((await localEngineFor(target)) !== 'model') return
+  warmed.add(model.id)
+  try {
+    getWorker().postMessage({ type: 'warm', model: model.id })
+  } catch {
+    warmed.delete(model.id)
+  }
 }
 
 /** Translates English lines on this device. Throws if the engine cannot run. */

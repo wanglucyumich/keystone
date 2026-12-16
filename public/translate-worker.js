@@ -9,8 +9,10 @@ import { env, pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transfo
 env.allowLocalModels = false
 
 const pipes = new Map()
+// How far each model's download has got, so a request that arrives mid-download can show it.
+const progress = new Map()
 
-function load(model, report) {
+function load(model) {
   let pending = pipes.get(model)
   if (!pending) {
     const files = new Map()
@@ -25,18 +27,40 @@ function load(model, report) {
           loaded += file.loaded
           total += file.total
         }
-        report(total ? loaded / total : 0)
+        const fraction = total ? loaded / total : 0
+        progress.set(model, fraction)
+        // Sent to every request waiting for this model, including an early "warm" download.
+        self.postMessage({ type: 'progress', model, fraction })
       },
     })
+    pending.then(
+      () => progress.set(model, 1),
+      () => {
+        pipes.delete(model)
+        progress.delete(model)
+      },
+    )
     pipes.set(model, pending)
   }
   return pending
 }
 
 self.onmessage = async ({ data }) => {
-  const { id, model, prefix = '', lines } = data
+  const { id, type, model, prefix = '', lines } = data
+  // Download ahead of time, while the person is still typing, so translating feels instant.
+  if (type === 'warm') {
+    load(model).then(
+      () => self.postMessage({ type: 'warm-done', model }),
+      () => undefined,
+    )
+    return
+  }
   try {
-    const translator = await load(model, (fraction) => self.postMessage({ id, type: 'progress', fraction }))
+    const pending = load(model)
+    if (progress.has(model) && progress.get(model) < 1) {
+      self.postMessage({ type: 'progress', model, fraction: progress.get(model) })
+    }
+    const translator = await pending
     self.postMessage({ id, type: 'ready' })
     const out = []
     for (const line of lines) {
@@ -50,7 +74,6 @@ self.onmessage = async ({ data }) => {
     }
     self.postMessage({ id, type: 'done', lines: out })
   } catch (error) {
-    pipes.delete(model)
     self.postMessage({ id, type: 'error', message: String(error?.message ?? error) })
   }
 }

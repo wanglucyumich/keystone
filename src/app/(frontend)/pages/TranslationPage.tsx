@@ -18,6 +18,7 @@ import {
   googleTranslateUrl,
   localEngineFor,
   modelAvailable,
+  prepareLanguage,
   translateOnDevice,
 } from '@/lib/local-translate'
 import { Icon } from '../components/Icon'
@@ -179,6 +180,12 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
     writeStored('target-language', code)
     setResult(null)
   }
+
+  // Start fetching the chosen language's translation files as soon as the page opens or the
+  // language changes, so most people never wait for them.
+  useEffect(() => {
+    if (target !== 'en') void prepareLanguage(target)
+  }, [target])
 
   const showResult = (value: TranslateResponse) => {
     setResult(value)
