@@ -11,7 +11,14 @@ import {
 import { findIdentifiers, removeIdentifiers, type IdentifierMatch } from '@/lib/phi-detect'
 import { readStored, writeStored } from '@/lib/storage'
 import type { TranslateResponse } from '@/lib/translate-types'
-import { sentencesFrom, simplifyEnglish } from '@/lib/medical-translation'
+import { numbersMatch, sentencesFrom, simplifyEnglish } from '@/lib/medical-translation'
+import {
+  builtInSupports,
+  googleTranslateUrl,
+  localEngineFor,
+  modelAvailable,
+  translateOnDevice,
+} from '@/lib/local-translate'
 import { Icon } from '../components/Icon'
 import { PageHeader } from '../components/PageHeader'
 import { useDialog } from '../components/useDialog'
@@ -21,7 +28,7 @@ import type { Page } from './types'
 
 const translateApiBase = (process.env.NEXT_PUBLIC_TRANSLATE_API_URL || '').replace(/\/$/, '')
 
-const CONSENT_VERSION = 'v1'
+const CONSENT_VERSION = 'v2'
 const MAX_CHARACTERS = 3000
 
 const identifierLabels = {
@@ -77,10 +84,14 @@ function ConsentDialog({
         </span>
         <h2 id="consent-title">{t('Before you translate')}</h2>
         <ul id="consent-points">
-          <li>{t('Keystone sends the text you enter to Google Cloud Translation to translate it.')}</li>
           <li>
             {t(
-              'The text is processed in memory and is not saved by Keystone. Google does not use it to train its models.',
+              'Keystone translates your text right here on your device. It is not sent to Keystone or to any translation company.',
+            )}
+          </li>
+          <li>
+            {t(
+              'The first time you translate into a language, your browser downloads the translation files it needs. After that, they are saved on your device.',
             )}
           </li>
           <li>
@@ -102,7 +113,7 @@ function ConsentDialog({
             onChange={(event) => setChecked(event.target.checked)}
             type="checkbox"
           />
-          <span>{t('I understand and agree to send this text for translation.')}</span>
+          <span>{t('I understand that machine translation can make mistakes.')}</span>
         </label>
         <div className="modal-actions">
           <button className="secondary-action" onClick={onCancel} type="button">
@@ -143,6 +154,8 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
   const [result, setResult] = useState<TranslateResponse | null>(null)
   const [error, setError] = useState<ErrorCode | null>(null)
   const [loading, setLoading] = useState(false)
+  const [download, setDownload] = useState<number | null>(null)
+  const [copied, setCopied] = useState(false)
   const [consentOpen, setConsentOpen] = useState(false)
   const [identifiers, setIdentifiers] = useState<IdentifierMatch[]>([])
   const [identifiersReviewed, setIdentifiersReviewed] = useState(false)
@@ -164,29 +177,55 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
     setResult(null)
   }
 
+  const showResult = (value: TranslateResponse) => {
+    setResult(value)
+    requestAnimationFrame(() =>
+      document.getElementById('translation-results')?.focus({ preventScroll: false }),
+    )
+  }
+
+  // Translates on this device: no server, no API key, and the text never leaves the browser.
+  const translateHere = async (body: string) => {
+    const original = sentencesFrom(body)
+    const plainEnglish = original.map(simplifyEnglish)
+    const base = { original, detectedLanguage: 'en', plainEnglish, targetLanguage: target }
+    if (target === 'en') {
+      showResult({ ...base, translated: plainEnglish, numbersVerified: true, engine: 'browser' })
+      return
+    }
+    let engine = await localEngineFor(target)
+    let translated: string[] = []
+    while (engine !== 'none') {
+      try {
+        translated = await translateOnDevice(engine, plainEnglish, target, (fraction) =>
+          setDownload(fraction < 1 ? fraction : null),
+        )
+        break
+      } catch {
+        // If the built-in translator fails, try the open-source model; then give up gracefully.
+        engine = engine === 'browser' && modelAvailable(target) ? 'model' : 'none'
+      } finally {
+        setDownload(null)
+      }
+    }
+    showResult({
+      ...base,
+      translated,
+      numbersVerified: translated.length ? numbersMatch(plainEnglish.join(' '), translated.join(' ')) : true,
+      engine,
+    })
+  }
+
   const send = async (body: string) => {
     setLoading(true)
     setError(null)
     setResult(null)
+    setCopied(false)
     try {
-      // The static copy of Keystone (GitHub Pages) has no server of its own. If it is
-      // pointed at the hosted Keystone (NEXT_PUBLIC_TRANSLATE_API_URL) it uses that server;
-      // otherwise plain English runs in the browser and other languages are not available.
-      if (process.env.NEXT_PUBLIC_STATIC_SITE === 'true' && !translateApiBase) {
-        if (target !== 'en') {
-          setError('not_configured')
-          return
-        }
-        const original = sentencesFrom(body)
-        const plain = original.map(simplifyEnglish)
-        setResult({
-          original,
-          detectedLanguage: 'en',
-          plainEnglish: plain,
-          translated: plain,
-          targetLanguage: 'en',
-          numbersVerified: true,
-        })
+      // Keystone can optionally use a hosted translation server (NEXT_PUBLIC_TRANSLATE_API_URL).
+      // Without one, everything happens on this device for free.
+      if (!translateApiBase) {
+        await translateHere(body)
         return
       }
       const response = await fetch(`${translateApiBase}/keystone-api/translate`, {
@@ -194,7 +233,7 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: body, targetLanguage: target, consent: true }),
         cache: 'no-store',
-        credentials: translateApiBase ? 'omit' : 'same-origin',
+        credentials: 'omit',
         referrerPolicy: 'no-referrer',
       })
       const data = (await response.json()) as TranslateResponse | { error?: ErrorCode }
@@ -203,14 +242,12 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
         setError(code)
         return
       }
-      setResult(data)
-      requestAnimationFrame(() =>
-        document.getElementById('translation-results')?.focus({ preventScroll: false }),
-      )
+      showResult({ ...data, engine: 'server' })
     } catch {
       setError('service_error')
     } finally {
       setLoading(false)
+      setDownload(null)
     }
   }
 
@@ -267,7 +304,7 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
         <span>
           <strong>{t('Private by design.')}</strong>{' '}
           {t(
-            'Your text is translated in memory and sent straight back to you. Keystone does not save it, log it, or link it to you.',
+            'Your text is translated right here on your device. It is never sent to Keystone or saved.',
           )}
         </span>
       </div>
@@ -280,7 +317,7 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
             </span>
             <div>
               <h2>{t('Type or paste')}</h2>
-              <p>{t('Enter instructions exactly as they were given to you, in any language.')}</p>
+              <p>{t('Enter the instructions in English, exactly as they were given to you.')}</p>
             </div>
           </div>
           <label htmlFor="instruction-text">{t('Medical instructions')}</label>
@@ -311,7 +348,7 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
             <strong>{t('Leave out personal details')}</strong>
             <p>
               {t(
-                'You only need the instructions. Keystone checks for names, phone numbers, birth dates, and record numbers before anything is sent, and offers to remove them.',
+                'You only need the instructions. Keystone checks for names, phone numbers, birth dates, and record numbers, and offers to remove them.',
               )}
             </p>
           </div>
@@ -325,7 +362,7 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
           </span>
           <div>
             <h2 id="identifier-title">{t('This text may include personal details')}</h2>
-            <p>{t('Keystone found information that could identify you. Remove it before sending?')}</p>
+            <p>{t('Keystone found information that could identify you. Remove it first?')}</p>
             <ul>
               {foundKinds.map((kind) => (
                 <li key={kind}>{t(identifierLabels[kind])}</li>
@@ -354,7 +391,7 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
                 }}
                 type="button"
               >
-                {t('Send anyway')}
+                {t('Continue anyway')}
               </button>
             </div>
           </div>
@@ -388,6 +425,16 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
           <Icon name="sparkle" size={18} /> {loading ? t('Translating…') : t('Simplify & Translate')}
         </button>
       </section>
+
+      {download !== null && (
+        <p className="translation-download" role="status">
+          <span className="translation-download-bar" aria-hidden="true">
+            <span style={{ width: `${Math.round(download * 100)}%` }} />
+          </span>
+          {t('Downloading the translation files for this language. This happens only once.')}{' '}
+          <span dir="ltr">{Math.round(download * 100)}%</span>
+        </p>
+      )}
 
       {error && (
         <p className="translation-error" role="alert">
@@ -452,7 +499,45 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
                   ))}
                 </ol>
               </article>
-              {result.targetLanguage !== 'en' && (
+              {result.targetLanguage !== 'en' && result.engine === 'none' && (
+                <article className="translated-result fallback-result">
+                  <p lang={targetLanguage.bcp47}>{targetLanguage.native}</p>
+                  <h3>{t('Translate the plain-English version')}</h3>
+                  <p className="fallback-text">
+                    {t(
+                      'This browser cannot translate into this language on your device. You can copy the plain-English version and paste it into Google Translate, a free website.',
+                    )}
+                  </p>
+                  <a
+                    className="primary-action"
+                    href={googleTranslateUrl(targetLanguage.google ?? targetLanguage.code)}
+                    onClick={() => {
+                      void navigator.clipboard
+                        ?.writeText(result.plainEnglish.join('\n'))
+                        .then(() => setCopied(true))
+                        .catch(() => undefined)
+                    }}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <Icon name="external" size={17} /> {t('Copy and open Google Translate')}
+                  </a>
+                  {copied && (
+                    <small className="fallback-copied" role="status">
+                      <Icon name="check" size={15} /> {t('Copied. Paste it into Google Translate.')}
+                    </small>
+                  )}
+                  <small className="machine-note">
+                    {t('Google will receive the text you paste. Leave out personal details.')}
+                  </small>
+                  {builtInSupports(result.targetLanguage) && (
+                    <small className="machine-note">
+                      {t('Chrome or Edge on a computer can translate into this language right on the device.')}
+                    </small>
+                  )}
+                </article>
+              )}
+              {result.targetLanguage !== 'en' && result.engine !== 'none' && (
                 <article className="translated-result">
                   <p lang={targetLanguage.bcp47}>{targetLanguage.native}</p>
                   <h3>{t('Your translation')}</h3>
@@ -471,7 +556,11 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
                     </small>
                   )}
                   <small className="machine-note">
-                    {t('Translated automatically by Google. It may contain mistakes.')}
+                    {result.engine === 'browser'
+                      ? t("Translated on your device by your browser's built-in translator. It may contain mistakes.")
+                      : result.engine === 'model'
+                        ? t('Translated on your device by an open-source translation model. It may contain mistakes.')
+                        : t('Translated automatically. It may contain mistakes.')}
                   </small>
                 </article>
               )}

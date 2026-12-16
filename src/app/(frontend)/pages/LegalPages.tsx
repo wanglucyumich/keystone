@@ -116,17 +116,22 @@ export function PrivacyPolicyPage({ go }: { go: (page: Page) => void }) {
         <h2>{t('Text you choose to translate')}</h2>
         <p>
           {t(
-            'When you select “Simplify & Translate,” the text you entered is sent over an encrypted connection to Keystone’s server. The server rewrites it in plain English, sends it to Google Cloud Translation, and returns the result to you.',
+            'When you select “Simplify & Translate,” Keystone rewrites the text in plain English and translates it on your device. The text is not sent to Keystone’s server or to a translation company.',
           )}
         </p>
         <p>
           {t(
-            'Keystone does not store this text or the result in any database, file, or log, and does not link it to you. Google processes the text only to provide the translation, under its Cloud Data Processing Addendum, and states that it does not use the text to train its models.',
+            'Depending on your browser, the translation is done by the translator built into Chrome or Edge, or by an open-source translation model (OPUS-MT) that runs in your browser. The first time you use a language, your browser downloads the files it needs from Google (for the built-in translator), Hugging Face, or jsDelivr. These downloads never include your text.',
           )}
         </p>
         <p>
           {t(
-            'Before anything is sent, Keystone asks for your agreement and checks the text for personal details such as names, phone numbers, and record numbers, so you can remove them.',
+            'Before you translate, Keystone asks for your agreement and checks the text for personal details such as names, phone numbers, and record numbers, so you can remove them.',
+          )}
+        </p>
+        <p>
+          {t(
+            'If your browser cannot translate into your language, Keystone offers to copy the plain-English version so you can paste it into Google Translate yourself. If you do, Google receives that text under its own privacy policy.',
           )}
         </p>
       </section>
@@ -135,11 +140,6 @@ export function PrivacyPolicyPage({ go }: { go: (page: Page) => void }) {
         <p>
           {t(
             'Like every website, our hosting provider receives your IP address and basic request details, such as your browser type and the time of the request, so it can deliver the app and protect it from abuse. Standard server logs never include the text you translate.',
-          )}
-        </p>
-        <p>
-          {t(
-            'To prevent overuse, Keystone briefly keeps a scrambled (hashed) version of your IP address in memory to count translation requests. It is never stored or used for anything else.',
           )}
         </p>
       </section>
@@ -154,16 +154,18 @@ export function PrivacyPolicyPage({ go }: { go: (page: Page) => void }) {
       </section>
       <section>
         <h2>{t('Service providers')}</h2>
-        <p>{t('We use two service providers, only to run Keystone:')}</p>
+        <p>{t('We use these service providers, only to run Keystone:')}</p>
         <ul>
           <li>
             <strong translate="no">Figma, Inc.</strong> — {t('hosts the Keystone website and server.')}
           </li>
           <li>
-            <strong translate="no">Google LLC</strong> —{' '}
-            {t(
-              'provides Google Cloud Translation. This service is eligible for Google’s HIPAA Business Associate Agreement.',
-            )}
+            <strong translate="no">Hugging Face, Inc.</strong> —{' '}
+            {t('hosts the open-source translation model files your browser downloads. It receives your IP address, never your text.')}
+          </li>
+          <li>
+            <strong translate="no">jsDelivr</strong> —{' '}
+            {t('delivers the translation software your browser downloads. It receives your IP address, never your text.')}
           </li>
         </ul>
       </section>
@@ -171,7 +173,7 @@ export function PrivacyPolicyPage({ go }: { go: (page: Page) => void }) {
         <h2>{t('HIPAA')}</h2>
         <p>
           {t(
-            'Keystone is offered directly to the public, not on behalf of a doctor, hospital, or health plan, so HIPAA generally does not apply to it. We still follow HIPAA-style safeguards: we collect as little as possible, keep no copies of what you translate, and use a translation service that supports HIPAA agreements.',
+            'Keystone is offered directly to the public, not on behalf of a doctor, hospital, or health plan, so HIPAA generally does not apply to it. We still follow HIPAA-style safeguards: we collect as little as possible and translate on your device, so we never receive what you translate.',
           )}
         </p>
         <p>
@@ -265,7 +267,7 @@ export function HealthDataPolicyPage() {
         <h2>{t('Who we share it with')}</h2>
         <p>
           {t(
-            'Text you translate is shared with Google LLC (Google Cloud Translation) only to perform the translation, and passes through our hosting provider, Figma, Inc. We do not share health data with any other company, affiliate, or person. We do not sell health data.',
+            'Keystone does not receive or share the text you translate, because translation happens on your device. We do not share health data with any company, affiliate, or person. We do not sell health data.',
           )}
         </p>
       </section>
@@ -273,7 +275,7 @@ export function HealthDataPolicyPage() {
         <h2>{t('Your consent')}</h2>
         <p>
           {t(
-            'Keystone asks for your agreement before sending any text for translation. You can withdraw your agreement at any time by deleting your data in Settings; Keystone will ask again before the next translation.',
+            'Keystone asks for your agreement before your first translation. You can withdraw your agreement at any time by deleting your data in Settings; Keystone will ask again before the next translation.',
           )}
         </p>
       </section>

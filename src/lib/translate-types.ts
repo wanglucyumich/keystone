@@ -13,4 +13,7 @@ export type TranslateResponse = {
   targetLanguage: WrittenLanguageCode
   /** True when every number in the plain-English version also appears in the translation. */
   numbersVerified: boolean
+  /** How the translation was made: on this device ('browser' or 'model'), by the optional
+   * hosted server, or not at all ('none', when only the plain-English version is available). */
+  engine?: 'server' | 'browser' | 'model' | 'none'
 }

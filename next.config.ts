@@ -25,16 +25,19 @@ const isDev = process.env.NODE_ENV !== 'production'
 const contentSecurityPolicy = [
   "default-src 'self'",
   // Next.js injects small inline bootstrap scripts; dev mode also needs eval for fast refresh.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  // On-device translation loads Transformers.js from jsDelivr and runs WebAssembly.
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  // The browser only talks to this app. Translation calls go server-to-server.
-  `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
+  // Translation runs on the device: the browser downloads the open-source model files from
+  // Hugging Face and the runtime from jsDelivr. Your text is never sent to either.
+  // Feedback goes to the Google Form.
+  `connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://docs.google.com${isDev ? ' ws: wss:' : ''}`,
   "media-src 'self'",
   "object-src 'none'",
   // The installable app: its service worker and manifest come from this site only.
-  "worker-src 'self'",
+  "worker-src 'self' blob:",
   "manifest-src 'self'",
   "base-uri 'self'",
   "form-action 'self'",

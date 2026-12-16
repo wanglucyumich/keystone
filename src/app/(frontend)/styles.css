@@ -5998,3 +5998,58 @@ html.contrast-high .text-link {
     min-height: 0;
   }
 }
+
+/* On-device translation: first-time download of a language's files */
+.translation-download {
+  margin: -12px 0 22px;
+  padding: 12px 15px;
+  border: 1px solid #b9d6dc;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  color: var(--navy);
+  background: var(--blue-soft);
+  font-size: 13px;
+}
+.translation-download-bar {
+  flex: 0 0 100%;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #d3e6ea;
+}
+.translation-download-bar span {
+  height: 100%;
+  border-radius: inherit;
+  display: block;
+  background: var(--teal);
+  transition: width 0.3s ease;
+}
+
+/* When this browser cannot translate a language on the device */
+.fallback-result .fallback-text {
+  margin: 0 0 16px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.fallback-result a.primary-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.fallback-result .fallback-copied {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--teal-text);
+  font-size: 13px;
+  font-weight: 700;
+}

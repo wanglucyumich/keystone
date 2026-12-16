@@ -157,7 +157,7 @@ export function Onboarding({
                   <Icon name="translate" size={19} />
                 </span>
                 {t(
-                  'Text you choose to translate is sent to our translation service, translated, and not saved.',
+                  'Text you choose to translate is translated on your device and is not sent to us.',
                 )}
               </li>
               <li>
