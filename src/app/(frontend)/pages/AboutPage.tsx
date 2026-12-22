@@ -292,6 +292,9 @@ function FeatureCarousel({ go }: { go: (page: Page) => void }) {
 
 // --- The page -------------------------------------------------------------------------------
 
+/** The founder's sign-off under the story. Hidden for now. */
+const SHOW_FOUNDER_NOTE = false
+
 export function AboutPage({ go }: { go: (page: Page) => void }) {
   const { t } = useI18n()
   const root = useRef<HTMLDivElement>(null)
@@ -387,9 +390,12 @@ export function AboutPage({ go }: { go: (page: Page) => void }) {
             )}
           </p>
         </div>
-        <p className="about-story-sign" data-reveal>
-          — {t("A note from Keystone's founder")}
-        </p>
+        {/* Founder sign-off, hidden for now. Set SHOW_FOUNDER_NOTE to true to bring it back. */}
+        {SHOW_FOUNDER_NOTE && (
+          <p className="about-story-sign" data-reveal>
+            — {t("A note from Keystone's founder")}
+          </p>
+        )}
       </section>
 
       <section className="about-stats" aria-label={t('Keystone by the numbers')}>

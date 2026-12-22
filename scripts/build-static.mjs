@@ -9,7 +9,8 @@
 // demo site always matches the code.
 
 import { execSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
@@ -77,6 +78,59 @@ const output = path.join(root, 'out-static')
 rmSync(output, { recursive: true, force: true })
 cpSync(path.join(work, 'out'), output, { recursive: true })
 writeFileSync(path.join(output, '.nojekyll'), '')
+
+// ---- Older phones -------------------------------------------------------------------------
+// Next.js builds for recent browsers only (iOS 16.4+). Keystone's users often keep phones for
+// years, so the finished scripts are rewritten for iOS 14.5+ and Chrome 87+, and a few newer
+// built-in functions are filled in before anything else runs.
+const olderPhones = ['safari14', 'ios14', 'chrome87', 'firefox90', 'edge88']
+
+function findEsbuild() {
+  const store = path.join(modules, '.pnpm')
+  const dir = existsSync(store) && readdirSync(store).find((name) => /^esbuild@\d/.test(name))
+  if (!dir) return null
+  return createRequire(path.join(store, dir, 'node_modules', 'esbuild', 'package.json'))('esbuild')
+}
+
+function walk(dir, ext) {
+  return readdirSync(dir).flatMap((name) => {
+    const full = path.join(dir, name)
+    return statSync(full).isDirectory() ? walk(full, ext) : full.endsWith(ext) ? [full] : []
+  })
+}
+
+const esbuild = findEsbuild()
+if (!esbuild) throw new Error('esbuild not found: needed to make the site work on older phones')
+let lowered = 0
+for (const file of walk(path.join(output, '_next'), '.js')) {
+  const code = readFileSync(file, 'utf8')
+  try {
+    // iOS 14 handles destructuring; esbuild's table is more cautious than needed.
+    const result = esbuild.transformSync(code, {
+      loader: 'js',
+      target: olderPhones,
+      supported: { destructuring: true },
+      charset: 'utf8',
+      legalComments: 'none',
+    })
+    writeFileSync(file, result.code)
+    lowered++
+  } catch (error) {
+    throw new Error(`Could not rewrite ${path.relative(output, file)} for older phones: ${error.message}`)
+  }
+}
+
+// Fills in functions added in iOS 15.4, before the app's own scripts load.
+const polyfills = `<script>(function(){function at(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;if(n<0||n>=this.length)return undefined;return this[n]}
+var p=[Array.prototype,String.prototype];for(var i=0;i<p.length;i++){if(!p[i].at)Object.defineProperty(p[i],'at',{value:at,writable:true,configurable:true})}
+if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(Object(o),k)};
+if(typeof globalThis==='undefined')window.globalThis=window;})();</script>`
+for (const file of walk(output, '.html')) {
+  const html = readFileSync(file, 'utf8')
+  if (!html.includes('<head>')) continue
+  writeFileSync(file, html.replace('<head>', `<head>${polyfills}`))
+}
+console.log(`Rewrote ${lowered} scripts for older phones`)
 if (!existsSync(path.join(output, 'index.html'))) throw new Error('Static build did not produce index.html')
 rmSync(work, { recursive: true, force: true })
 console.log(`Static site written to out-static/ (base path "${basePath || '/'}")`)
