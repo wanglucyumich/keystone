@@ -13,9 +13,12 @@ export const storedKeys = {
   'tour-complete': 'Whether you finished the guided tour',
   'large-text': 'Larger text setting',
   'high-contrast': 'Higher contrast setting',
-  'translation-consent': 'When you agreed to send text for translation',
+  'translation-consent': 'When you agreed to the translation notice',
   'terms-accepted': 'When you accepted the Terms of Use',
   'medical-info': 'Your medical info card, if you made one',
+  history: 'Translations you saved to your account',
+  'free-translations': 'How many free translations you have used without an account',
+  account: 'Your account sign-in on this device, and the key that unlocks your saved info',
 } as const
 
 export type StoredKey = keyof typeof storedKeys
@@ -28,12 +31,28 @@ export function readStored(key: StoredKey): string | null {
   }
 }
 
+type Listener = (key: StoredKey) => void
+const listeners = new Set<Listener>()
+
+/** Hears about every change, so a signed-in account can save it. Returns a way to stop. */
+export function onStoredChange(listener: Listener) {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+function changed(key: StoredKey) {
+  listeners.forEach((listener) => listener(key))
+}
+
 export function writeStored(key: StoredKey, value: string): void {
   try {
     window.localStorage.setItem(PREFIX + key, value)
   } catch {
     // Storage can be unavailable (private mode, blocked cookies). The app still works for this visit.
   }
+  changed(key)
 }
 
 export function removeStored(key: StoredKey): void {
@@ -42,6 +61,7 @@ export function removeStored(key: StoredKey): void {
   } catch {
     // Nothing to remove.
   }
+  changed(key)
 }
 
 /** Remove every Keystone entry, including cached interface translations and older key names. */

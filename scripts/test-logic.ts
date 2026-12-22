@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs'
 import { curatedKeys, type CuratedLocale } from '../src/app/(frontend)/i18n/curated-keys.ts'
 import { numbersMatch, readableCase, sentencesFrom, simplifyEnglish } from '../src/lib/medical-translation.ts'
 import { findIdentifiers, removeIdentifiers } from '../src/lib/phi-detect.ts'
+import { deriveKeys, lock, unlock } from '../src/lib/vault-crypto.ts'
 
 const codes = ['es', 'zh', 'vi', 'ar', 'fr', 'ko', 'tl', 'ru', 'ht', 'pt', 'hi', 'ur', 'bn', 'ja']
 let failures = 0
@@ -107,6 +108,31 @@ check('pharmacy labels in capitals become normal sentences', () => {
 check('sentences split without look-behind', () => {
   assert.deepEqual(sentencesFrom('Take 1 pill. Do not drive! Call 911?\nRest.'), ['Take 1 pill.', 'Do not drive!', 'Call 911?', 'Rest.'])
 })
+
+
+
+// Account encryption: the server gets a different secret than the key that locks the data,
+// and data locked with one password cannot be opened with another.
+const keysA = await deriveKeys('Maria@Example.com ', 'correct horse')
+const keysA2 = await deriveKeys('maria@example.com', 'correct horse')
+const keysB = await deriveKeys('maria@example.com', 'wrong horse')
+const sealed = await lock({ medicines: 'Metformin 500 mg' }, keysA.vaultKey)
+check('account keys are stable and separate', () => {
+  assert.equal(keysA.vaultKey, keysA2.vaultKey)
+  assert.equal(keysA.signInSecret, keysA2.signInSecret)
+  assert.notEqual(keysA.vaultKey, keysA.signInSecret)
+  assert.notEqual(keysA.vaultKey, keysB.vaultKey)
+  assert.ok(!sealed.includes('Metformin'))
+})
+const opened = await unlock<{ medicines: string }>(sealed, keysA.vaultKey)
+check('locked info opens with the right password', () => assert.equal(opened.medicines, 'Metformin 500 mg'))
+let wrongKeyFailed = false
+try {
+  await unlock(sealed, keysB.vaultKey)
+} catch {
+  wrongKeyFailed = true
+}
+check('locked info does not open with another password', () => assert.ok(wrongKeyFailed))
 
 if (failures) {
   console.error(`\n${failures} check(s) failed`)

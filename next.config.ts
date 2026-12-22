@@ -33,7 +33,7 @@ const contentSecurityPolicy = [
   // Translation runs on the device: the browser downloads the open-source model files from
   // Hugging Face and the runtime from jsDelivr. Your text is never sent to either.
   // Feedback goes to the Google Form.
-  `connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://docs.google.com${isDev ? ' ws: wss:' : ''}`,
+  `connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://docs.google.com https://*.supabase.co${isDev ? ' ws: wss:' : ''}`,
   "media-src 'self'",
   "object-src 'none'",
   // The installable app: its service worker and manifest come from this site only.

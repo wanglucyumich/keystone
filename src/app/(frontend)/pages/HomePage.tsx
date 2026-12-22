@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useAccount } from '@/lib/account'
 import { Icon } from '../components/Icon'
 import { useI18n } from '../i18n/I18nProvider'
 import type { Page } from './types'
@@ -13,6 +14,7 @@ function greetingFor(hour: number) {
 
 export function HomePage({ go, priority }: { go: (page: Page) => void; priority: Page }) {
   const { t } = useI18n()
+  const account = useAccount()
   const [greeting, setGreeting] = useState('Welcome back')
 
   useEffect(() => {
@@ -123,6 +125,22 @@ export function HomePage({ go, priority }: { go: (page: Page) => void; priority:
               </small>
             </div>
           </div>
+          {account.enabled && !account.session && (
+            <div className="recent-item">
+              <span>
+                <Icon name="lock" />
+              </span>
+              <div>
+                <strong>{t('Save your translations')}</strong>
+                <small>{t('A free account keeps your history and medical info, locked with your password.')}</small>
+              </div>
+              <div className="recent-item-actions">
+                <button onClick={() => go('account')} type="button">
+                  {t('Create an account')}
+                </button>
+              </div>
+            </div>
+          )}
           <div className="recent-item">
             <span>
               <Icon name="id-card" />

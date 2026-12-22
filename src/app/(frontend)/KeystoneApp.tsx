@@ -11,6 +11,7 @@ import { msg } from './i18n/msg'
 import { AboutPage } from './pages/AboutPage'
 import { HomePage } from './pages/HomePage'
 import { MedicalInfoPage } from './pages/MedicalInfoPage'
+import { AccountPage } from './pages/AccountPage'
 import {
   AccessibilityPage,
   HealthDataPolicyPage,
@@ -516,6 +517,10 @@ function PageContent({
       return <AboutPage go={go} />
     case 'medical-info':
       return <MedicalInfoPage />
+    case 'account':
+      return <AccountPage go={go} />
+    case 'sign-in':
+      return <AccountPage go={go} start="sign-in" />
     default: {
       const guideId = guideIdFromPage(page)
       if (guideId) return <GuidePage id={guideId} go={go} />

@@ -1,6 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
+import { accountsConfig } from '@/config/accounts'
 import { operator } from '@/config/operator'
 import { FeedbackForm } from '../components/FeedbackForm'
 import { Icon } from '../components/Icon'
@@ -135,6 +136,26 @@ export function PrivacyPolicyPage({ go }: { go: (page: Page) => void }) {
           )}
         </p>
       </section>
+      {accountsConfig && (
+        <section>
+          <h2>{t('If you create an account')}</h2>
+          <p>
+            {t(
+              'An account is optional. It stores your email address and a locked copy of your saved info (settings, medical info and saved translations) with our account provider, Supabase.',
+            )}
+          </p>
+          <p>
+            {t(
+              'Your saved info is encrypted on your device with a key made from your password before it is sent, and your password itself is never sent. Keystone and Supabase cannot read your saved info. If you forget your password, it cannot be recovered.',
+            )}
+          </p>
+          <p>
+            {t(
+              'You can delete your account and everything in it at any time from the account page. Without an account, you can make a few free translations; the count is kept only on your device.',
+            )}
+          </p>
+        </section>
+      )}
       <section>
         <h2>{t('Technical information')}</h2>
         <p>
@@ -149,7 +170,11 @@ export function PrivacyPolicyPage({ go }: { go: (page: Page) => void }) {
           <li>{t('We do not sell or rent your information.')}</li>
           <li>{t('We do not show ads or share information for advertising.')}</li>
           <li>{t('We do not use tracking cookies, pixels, or analytics tools.')}</li>
-          <li>{t('We do not create accounts or profiles about you.')}</li>
+          <li>
+            {accountsConfig
+              ? t('We do not build profiles about you, and we cannot read what you save to an account.')
+              : t('We do not create accounts or profiles about you.')}
+          </li>
         </ul>
       </section>
       <section>
@@ -167,6 +192,12 @@ export function PrivacyPolicyPage({ go }: { go: (page: Page) => void }) {
             <strong translate="no">jsDelivr</strong> —{' '}
             {t('delivers the translation software your browser downloads. It receives your IP address, never your text.')}
           </li>
+          {accountsConfig && (
+            <li>
+              <strong translate="no">Supabase, Inc.</strong> —{' '}
+              {t('stores accounts: email addresses and locked saved info that it cannot read.')}
+            </li>
+          )}
         </ul>
       </section>
       <section>
@@ -270,6 +301,13 @@ export function HealthDataPolicyPage() {
             'Keystone does not receive or share the text you translate, because translation happens on your device. We do not share health data with any company, affiliate, or person. We do not sell health data.',
           )}
         </p>
+        {accountsConfig && (
+          <p>
+            {t(
+              'If you create an account, your saved info is stored with Supabase in a locked form that neither Keystone nor Supabase can read.',
+            )}
+          </p>
+        )}
       </section>
       <section>
         <h2>{t('Your consent')}</h2>

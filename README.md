@@ -14,6 +14,7 @@ Every feature runs free, on the visitor's own device. Nothing needs an API key o
 | Feedback | A Google Form (`src/config/feedback.ts`); responses go to the owner's Google Sheet. |
 | My medical info, settings | Saved only in the browser's `localStorage`. |
 | Medicare reminder | A calendar file made in the browser (`src/lib/calendar.ts`). |
+| Accounts (optional) | Supabase free plan. Saved info is encrypted on the device with a key from the person's password (`src/lib/account.ts`, `src/lib/vault-crypto.ts`). Off until set up: see `docs/accounts-setup.md`. |
 
 The browser downloads open-source files from jsDelivr and Hugging Face the first time a feature is used. They never receive the visitor's text or photos.
 

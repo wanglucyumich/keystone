@@ -13,6 +13,8 @@ import { readStored, writeStored } from '@/lib/storage'
 import type { TranslateResponse } from '@/lib/translate-types'
 import { numbersMatch, readableCase, sentencesFrom, simplifyEnglish } from '@/lib/medical-translation'
 import { readPhoto } from '@/lib/photo-text'
+import { FREE_TRANSLATIONS } from '@/config/accounts'
+import { countFreeTranslation, freeTranslationsUsed, rememberTranslation, useAccount } from '@/lib/account'
 import {
   builtInSupports,
   googleTranslateUrl,
@@ -147,6 +149,37 @@ function useVoiceAvailable(bcp47: string) {
   return available
 }
 
+function LimitDialog({ onClose, onCreate, onSignIn }: { onClose: () => void; onCreate: () => void; onSignIn: () => void }) {
+  const { t, dir } = useI18n()
+  const ref = useDialog<HTMLDivElement>(onClose)
+  return (
+    <div className="modal-overlay" dir={dir}>
+      <div aria-labelledby="limit-title" aria-modal="true" className="consent-modal" ref={ref} role="dialog">
+        <span className="consent-icon" aria-hidden="true">
+          <Icon name="lock" size={24} />
+        </span>
+        <h2 id="limit-title">{t('You have used your free translations')}</h2>
+        <p>
+          {t(
+            'Create a free account to keep translating. Your translations are saved for you, locked with your password so no one else can read them.',
+          )}
+        </p>
+        <div className="modal-actions">
+          <button className="secondary-action" onClick={onSignIn} type="button">
+            {t('Sign in')}
+          </button>
+          <button className="primary-action" data-autofocus onClick={onCreate} type="button">
+            {t('Create a free account')}
+          </button>
+        </div>
+        <button className="text-link" onClick={onClose} type="button">
+          {t('Not now')}
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export function TranslationPage({ go }: { go: (page: Page) => void }) {
   const { t, language: interfaceLanguage } = useI18n()
   const languageName = useLanguageName()
@@ -187,8 +220,27 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
     if (target !== 'en') void prepareLanguage(target)
   }, [target])
 
+  // Optional accounts: without one, a few free translations; signed in, they are saved.
+  const account = useAccount()
+  const limited = account.enabled && !account.session
+  const [freeUsed, setFreeUsed] = useState(0)
+  const [limitOpen, setLimitOpen] = useState(false)
+  useEffect(() => setFreeUsed(freeTranslationsUsed()), [])
+  const freeLeft = Math.max(0, FREE_TRANSLATIONS - freeUsed)
+
   const showResult = (value: TranslateResponse) => {
     setResult(value)
+    if (account.session) {
+      rememberTranslation({
+        targetLanguage: value.targetLanguage,
+        original: value.original,
+        plainEnglish: value.plainEnglish,
+        translated: value.translated,
+      })
+    } else if (limited) {
+      countFreeTranslation()
+      setFreeUsed(freeTranslationsUsed())
+    }
     requestAnimationFrame(() =>
       document.getElementById('translation-results')?.focus({ preventScroll: false }),
     )
@@ -305,6 +357,10 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
         setIdentifiers(found)
         return
       }
+    }
+    if (limited && freeTranslationsUsed() >= FREE_TRANSLATIONS) {
+      setLimitOpen(true)
+      return
     }
     if (!hasConsent()) {
       setConsentOpen(true)
@@ -498,6 +554,14 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
         >
           <Icon name="sparkle" size={18} /> {loading ? t('Translating…') : t('Simplify & Translate')}
         </button>
+        {limited && (
+          <p className="free-left">
+            {t('Free translations left without an account:')} <strong>{freeLeft}</strong>{' '}
+            <button className="text-link" onClick={() => go('account')} type="button">
+              {t('Create a free account')}
+            </button>
+          </p>
+        )}
       </section>
 
       {download !== null && (
@@ -685,6 +749,20 @@ export function TranslationPage({ go }: { go: (page: Page) => void }) {
           </div>
         )}
       </section>
+
+      {limitOpen && (
+        <LimitDialog
+          onClose={() => setLimitOpen(false)}
+          onCreate={() => {
+            setLimitOpen(false)
+            go('account')
+          }}
+          onSignIn={() => {
+            setLimitOpen(false)
+            go('sign-in')
+          }}
+        />
+      )}
 
       {consentOpen && (
         <ConsentDialog

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { isWrittenLanguageCode, languages, writtenLanguages, type LanguageCode } from '@/lib/languages'
 import { countStoredEntries, readStored, storedKeys, writeStored } from '@/lib/storage'
+import { useAccount } from '@/lib/account'
 import { InstallAppCard } from '../components/InstallApp'
 import { Icon } from '../components/Icon'
 import { PageHeader } from '../components/PageHeader'
@@ -65,6 +66,7 @@ export function SettingsPage({
   const [target, setTarget] = useState('es')
   const [confirming, setConfirming] = useState(false)
   const [entries, setEntries] = useState(0)
+  const account = useAccount()
 
   useEffect(() => {
     const saved = readStored('target-language')
@@ -82,6 +84,43 @@ export function SettingsPage({
         )}
       />
       <div className="settings-layout">
+        {account.enabled && (
+          <section className="settings-card account-summary" aria-labelledby="account-settings">
+            <div className="settings-title">
+              <span>
+                <Icon name="lock" />
+              </span>
+              <div>
+                <h2 id="account-settings">{t('Your Keystone account')}</h2>
+                <p>
+                  {account.session ? (
+                    <>
+                      {t('Signed in as')} <bdi>{account.session.email}</bdi>
+                    </>
+                  ) : (
+                    t('Optional. Save your translations and medical info, locked with your password.')
+                  )}
+                </p>
+              </div>
+            </div>
+            <div className="account-actions">
+              {account.session ? (
+                <button className="secondary-action" onClick={() => go('account')} type="button">
+                  {t('Manage my account')}
+                </button>
+              ) : (
+                <>
+                  <button className="primary-action" onClick={() => go('account')} type="button">
+                    {t('Create an account')}
+                  </button>
+                  <button className="secondary-action" onClick={() => go('sign-in')} type="button">
+                    {t('Sign in')}
+                  </button>
+                </>
+              )}
+            </div>
+          </section>
+        )}
         <section className="settings-card" aria-labelledby="language-settings">
           <div className="settings-title">
             <span>

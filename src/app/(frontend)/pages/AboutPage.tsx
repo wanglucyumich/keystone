@@ -6,6 +6,7 @@ import { msg } from '../i18n/msg'
 import { Icon, type IconName } from '../components/Icon'
 import { guideIds } from './guide-ids'
 import type { Page } from './types'
+import { accountsConfig } from '@/config/accounts'
 
 // "About Keystone": opened from the logo. A scroll-driven story page in the spirit of a
 // product page: the arch builds itself as you scroll, numbers count up, cards tilt.
@@ -305,7 +306,8 @@ export function AboutPage({ go }: { go: (page: Page) => void }) {
   const stats: { value: number; label: string }[] = [
     { value: 15, label: msg('Languages') },
     { value: guideIds.length, label: msg('Step-by-step guides') },
-    { value: 0, label: msg('Accounts needed') },
+    // With accounts switched on, a free account is needed after a few translations.
+    accountsConfig ? { value: 0, label: msg('Cost to use Keystone') } : { value: 0, label: msg('Accounts needed') },
     { value: 0, label: msg('Ads, trackers, or data sold') },
   ]
 
@@ -321,7 +323,11 @@ export function AboutPage({ go }: { go: (page: Page) => void }) {
       title: msg('Keystone is built to be usable by everyone'),
       text: msg('Larger text, higher contrast, and screen reader support.'),
     },
-    { icon: 'sparkle', title: msg('Free to use'), text: msg('No sign-up, no ads, and no cost.') },
+    {
+      icon: 'sparkle',
+      title: msg('Free to use'),
+      text: accountsConfig ? msg('No ads and no cost. Accounts are free.') : msg('No sign-up, no ads, and no cost.'),
+    },
   ]
 
   const rebuild = () => {

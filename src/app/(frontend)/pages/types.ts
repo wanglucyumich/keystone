@@ -17,6 +17,8 @@ export type Page =
   | 'language-help'
   | 'about'
   | 'medical-info'
+  | 'account'
+  | 'sign-in'
   | GuidePage
 
 export const pages: Page[] = [
@@ -34,6 +36,8 @@ export const pages: Page[] = [
   'language-help',
   'about',
   'medical-info',
+  'account',
+  'sign-in',
   ...guideIds.map((id) => `guide/${id}` as const),
 ]
 
